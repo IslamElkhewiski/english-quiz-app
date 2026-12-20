@@ -420,12 +420,23 @@ function blankInfo(token) {
   const contraction = /n't$|'(m|re|ll|ve|d)$/.test(low);
   const base = norm(low.replace(/'s$/, ''));
   const stop = contraction || STOP.has(k) || (/'s$/.test(low) && STOP.has(base));
-  return { len: k.length, stop, num: /\d/.test(k) };
+  return { len: k.length, stop, num: /\d/.test(k) || Object.prototype.hasOwnProperty.call(NUMW, k) };
 }
+// Very common everyday words: Advanced avoids them unless a sentence has nothing better.
+const BASIC = new Set(('need take make time next right good know like went gave came back last long call open left sure once near much look looks help done show tell stay free fine now car bed sit get got put say see ask try use run eat buy pay way day end big new old few lot yet ago far low top hot cold want keep feel find give come goes going thing think good well work live love hand home head part room face case card door week year hour mind turn move play stop wait pick bring leave start check drop park walk meet call text').split(/\s+/));
 function pickBlankIdx(tokens, level, want, exclude) {
   const minLen = level === 'Beginner' ? 5 : 4;
   const info = tokens.map((t, i) => ({ i, ...blankInfo(t) })).filter(x => !(exclude && exclude.has(x.i)));
-  const tiers = [
+  const word = x => !x.stop && !x.num;
+  const basic = x => BASIC.has(norm(splitTok(tokens[x.i]).core));
+  const tiers = level === 'Advanced' ? [
+    info.filter(x => word(x) && x.len >= 6),                          // long, meaningful words first
+    info.filter(x => word(x) && x.len === 5 && !basic(x)),
+    info.filter(x => word(x) && x.len === 4 && !basic(x)),
+    info.filter(x => word(x) && x.len >= 4 && basic(x)),              // only when nothing better is left
+    info.filter(x => word(x) && x.len === 3),
+    info.filter(x => !x.stop && x.num && x.len >= 1)
+  ] : [
     info.filter(x => !x.stop && !x.num && x.len >= minLen),
     info.filter(x => !x.stop && !x.num && x.len >= 3 && x.len < minLen),
     info.filter(x => !x.stop && x.num && x.len >= 1)
