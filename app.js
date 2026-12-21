@@ -136,7 +136,7 @@ const LIBRARY = [
       { n: 96, t: "The crew kept up great performance all month even with the rush." },
       { n: 97, t: "Grouping nearby stops saves a ton of time and boosts efficiency." },
       { n: 98, t: "Hey, can you just text to confirm you got the package by the door?" },
-      { n: 99, t: "Sorry for the slight delay-traffic on the 405 slowed me down a bit." },
+      { n: 99, t: "Sorry for the slight delay—traffic on the 405 slowed me down a bit." },
       { n: 100, t: "You've got the option to swing by and grab it or have us drop it off." }
     ]
   },
@@ -156,7 +156,7 @@ const LIBRARY = [
   }
 ];
 
-const LIB_VERSION = 7;
+const LIB_VERSION = 8;
 
 function validateLibrary() {
   if (!Array.isArray(LIBRARY)) return;
@@ -296,68 +296,68 @@ const WORD_DICT = {
   selfcheckout: 'دفع ذاتي', checkin: 'تسجيل الدخول',
   // Day 4 additions (sentences 91-110)
   gotta: 'لازم (اختصار got to)',
-  wrap: 'يُنهي / يلفّ',
-  pm: 'مساءً',
-  deadline: 'الموعد النهائي',
-  safety: 'السلامة',
-  top: 'الأعلى / الأول',
+  wrap: 'يخلّص / يلفّ',
+  pm: 'مساءً / بعد الضهر',
+  deadline: 'آخر ميعاد',
+  safety: 'السلامة / الأمان',
+  top: 'أهم / فوق',
   priority: 'أولوية',
   even: 'حتى',
-  couple: 'اثنان / بضع',
-  as: 'عندما / مثل',
-  soon: 'قريبًا',
-  knock: 'يطرق / يضرب',
-  task: 'مهمة',
-  shift: 'وردية / مناوبة',
+  couple: 'اتنين / كام',
+  as: 'زي / لما',
+  soon: 'قريب',
+  knock: 'يخبط / يضرب',
+  task: 'مهمة / شغلانة',
+  shift: 'وردية',
   distribution: 'توزيع',
   center: 'مركز',
-  crew: 'طاقم / فريق',
-  kept: 'استمر / أبقى',
-  great: 'ممتاز / رائع',
+  crew: 'فريق',
+  kept: 'فضل / حافظ',
+  great: 'ممتاز / حلو أوي',
   performance: 'أداء',
   all: 'كل',
   month: 'شهر',
-  rush: 'استعجال / ضغط',
+  rush: 'استعجال / زحمة',
   group: 'يجمّع / مجموعة',
   grouping: 'تجميع',
   nearby: 'قريب',
-  ton: 'كمية كبيرة / طن',
-  boost: 'يرفع / يعزز',
+  ton: 'كتير أوي / طن',
+  boost: 'يزوّد / يقوّي',
   efficiency: 'كفاءة',
-  confirm: 'يؤكد',
-  slight: 'بسيط / طفيف',
-  slow: 'يبطئ / بطيء',
-  option: 'خيار',
-  swing: 'يمرّ / يتأرجح',
+  confirm: 'يأكّد',
+  slight: 'بسيط',
+  slow: 'يبطّئ / بطيء',
+  option: 'اختيار',
+  swing: 'يعدّي / يمرّ',
   main: 'رئيسي',
-  construction: 'أعمال بناء وتصليح',
+  construction: 'تصليحات / بناء',
   alternative: 'بديل',
-  route: 'طريق / مسار',
-  stick: 'يلتزم / عصا',
+  route: 'طريق',
+  stick: 'يلتزم / عصاية',
   same: 'نفس',
-  high: 'عالٍ',
+  high: 'عالي',
   quality: 'جودة',
   standard: 'معيار',
-  everything: 'كل شيء',
+  everything: 'كل حاجة',
   condition: 'حالة / شرط',
   single: 'واحد',
   scratch: 'خدش',
   status: 'حالة',
-  link: 'رابط',
+  link: 'لينك / رابط',
   buzz: 'يرنّ الجرس',
   gate: 'بوابة',
-  verify: 'يتحقق من',
+  verify: 'يتأكد من',
   activate: 'يفعّل',
   manager: 'مدير',
   approval: 'موافقة',
-  supply: 'مستلزمات / يزوّد',
-  category: 'فئة / تصنيف',
-  post: 'ينشر / يرسل',
-  listing: 'إعلان / قائمة',
-  list: 'قائمة',
-  without: 'بدون',
-  circle: 'يدور / دائرة',
-  made: 'صنع / وصل',
+  supply: 'مستلزمات',
+  category: 'فئة / نوع',
+  post: 'ينشر',
+  listing: 'إعلان',
+  list: 'قايمة',
+  without: 'من غير',
+  circle: 'يلفّ / دايرة',
+  made: 'عمل / وصل',
   final: 'أخير / نهائي',
   destination: 'الوجهة',
   hour: 'ساعة',
@@ -404,21 +404,21 @@ const CONTEXT_WORD_DICT = {
   80: { shoot: 'أرسل', get: 'تتجاوز' },
   81: { through: 'يتم' },
   87: { came: 'طلع' },
-  91: { wrap: 'ننهي', pm: 'مساءً' },
-  92: { top: 'الأول', run: 'نتأخر', couple: 'دقيقتين' },
-  93: { as: 'أول ما', soon: 'أول ما', knock: 'أنجز (knock out)' },
-  95: { picked: 'تولّى', shift: 'وردية' },
+  91: { wrap: 'نخلّص', pm: 'مساءً' },
+  92: { top: 'الأولى', run: 'نتأخر', couple: 'دقيقتين' },
+  93: { as: 'أول ما', soon: 'أول ما', knock: 'أخلّص (knock out)' },
+  95: { picked: 'خد', shift: 'وردية' },
   96: { kept: 'حافظ على (kept up)', rush: 'ضغط الطلبات' },
-  99: { slowed: 'أبطأني', slight: 'بسيط' },
-  100: { swing: 'تعدّي / تمرّ (swing by)', drop: 'نوصّل' },
+  99: { slowed: 'عطّلني', slight: 'بسيط' },
+  100: { swing: 'تعدّي (swing by)', drop: 'نوصّله' },
   101: { main: 'الرئيسي', route: 'طريق' },
-  102: { stick: 'نلتزم بـ', drop: 'نسلّم' },
-  103: { single: 'واحد (not a single = ولا واحد)' },
+  102: { stick: 'بنلتزم بـ', drop: 'بنسلّمه' },
+  103: { single: 'ولا واحد (not a single)' },
   105: { buzzing: 'ترنّ (الجرس)' },
-  106: { verify: 'أتأكد من', activating: 'تفعيل' },
+  106: { verify: 'أتأكد من', activating: 'أفعّل' },
   108: { pick: 'تختار', post: 'تنشر', listing: 'الإعلان' },
-  109: { pull: 'أوصل', circling: 'ألفّ وأدور', right: 'تمامًا' },
-  110: { made: 'وصلنا (made it)', rush: 'الزحمة', hour: 'ساعة الذروة', right: 'بالظبط' }
+  109: { pull: 'أوصل', circling: 'ألفّ وأدور', right: 'على طول' },
+  110: { made: 'وصلنا (made it)', rush: 'الزحمة', hour: 'ساعة الزحمة', right: 'بالظبط' }
 };
 
 const WORD_SPOKEN_ALIAS = {
@@ -438,7 +438,7 @@ const CONTRACTIONS = {
   "can't": 'لا يستطيع (اختصار cannot)', "couldn't": 'لم يستطع (اختصار could not)', "won't": 'لن (اختصار will not)',
   "wouldn't": 'لن / لم يكن (اختصار would not)', "shouldn't": 'لا ينبغي (اختصار should not)',
   "isn't": 'ليس (اختصار is not)', "aren't": 'ليسوا (اختصار are not)', "wasn't": 'لم يكن (اختصار was not)',
-  "weren't": 'لم يكونوا (اختصار were not)', "you've": 'لقد (اختصار you have)'
+  "weren't": 'لم يكونوا (اختصار were not)', "you've": 'عندك (اختصار you have)'
 };
 
 /* ===================== App state ===================== */
@@ -1159,6 +1159,31 @@ function showGuide() {
   document.getElementById('gstart').onclick = () => home();
 }
 
+/* ===================== Version note ("What's new") ===================== */
+// Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
+const APP_UPDATES = [
+  { id: 4, when: "Dec 20, 2026 · 9:24 PM", title: "Version note", items: ["New \"Last update\" note at the bottom of the home screen.", "New What's new list: every update with its date and what changed."] },
+  { id: 3, when: "Dec 20, 2026", title: "Simple Egyptian word meanings", items: ["Word meanings rewritten in simple Egyptian Arabic.", "Sentence 99 dash fixed, so each word translates on its own."] },
+  { id: 2, when: "Dec 20, 2026", title: "Missing word meanings fixed", items: ["69 words from sentences 91–110 had no meaning when tapped. Now every word in the app has one."] },
+  { id: 1, when: "Dec 20, 2026 · 4:41 PM", title: "PDF 11 added", items: ["Added PDF 11 (sentences 101–110) with its audio."] },
+  { id: 0, when: "Earlier", title: "Before this log", items: ["PDFs 01–10 with audio, fill-in quiz, dictation, and word meanings on tap."] }
+];
+(function () {
+  const st = document.createElement('style');
+  st.textContent = '.ver-note{text-align:center;margin:18px 0 8px}.ver-btn{display:inline-block;color:inherit;opacity:.55;font-size:12px;padding:8px 12px;cursor:pointer;text-decoration:underline dotted;-webkit-tap-highlight-color:transparent}.ver-btn:active{opacity:.95}.upd{margin:0 0 16px}.upd small{display:block;opacity:.6;margin:2px 0 0}.upd ul{margin:6px 0 0;padding-left:18px}';
+  document.head.appendChild(st);
+})();
+function versionFooter() {
+  const u = APP_UPDATES[0];
+  return `<div class="ver-note"><div class="ver-btn" id="verBtn" role="button" tabindex="0">Last update: ${esc(u.when)} · tap for details</div></div>`;
+}
+function showUpdates() {
+  stopAudio();
+  scrollTopApp();
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">What's new</h2><button class="sec" id="uback" type="button">Back</button></div><p class="muted" style="margin:8px 0 14px">Latest first. Every update is saved here with its date and what changed.</p>${APP_UPDATES.map(u => `<div class="upd"><b>${esc(u.title)}</b><small>${u.id ? 'Update ' + u.id + ' · ' : ''}${esc(u.when)}</small><ul>${u.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  document.getElementById('uback').onclick = () => home();
+}
+
 /* ===================== Home ===================== */
 let searchOpen = false, searchQ = '', listOpen = true;
 function fileListHtml() {
@@ -1193,6 +1218,8 @@ function home() {
   app.innerHTML = `${resumeHtml}<div class="stats"><span class="chip">🔥 Rounds <b>${prog.rounds}</b></span><span class="chip">🎯 Accuracy <b>${acc}%</b></span></div><div class="tiles"><button class="tile" id="review" type="button"><b>${emoLabel(EMOJI_ICONS.review, 'Review')}</b><span>Mix several PDFs</span></button><button class="tile alt" id="due" type="button"><b>${emoLabel(EMOJI_ICONS.due, 'Due today')}</b><span>${n} sentence${n === 1 ? '' : 's'} to review</span></button></div><div class="card"><div class="sechead"><button class="sec ico" id="arr" type="button" aria-label="Show or hide the list">${listOpen ? '▾' : '▸'}</button><h2>Your PDFs</h2><button class="sec ico" id="stg" type="button">${emoLabel(EMOJI_ICONS.search, 'Search')}</button></div><div id="sbox" style="display:${searchOpen ? 'block' : 'none'}"><input id="sq" class="field" type="search" placeholder="Search by file name…" value="${esc(searchQ)}" autocomplete="off"></div><div id="flist" style="display:${listOpen ? 'block' : 'none'}">${fileListHtml()}</div></div><div class="card"><h2>Settings</h2>${settingsHtml()}</div>`;
   bindSettings();
   bindFiles();
+  app.insertAdjacentHTML('beforeend', versionFooter());
+  const vb = document.getElementById('verBtn'); if (vb) { vb.onclick = showUpdates; vb.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') showUpdates(); }; }
   const rYes = document.getElementById('resumeYes'); if (rYes && draft) rYes.onclick = () => resumeSession(draft);
   const rNo = document.getElementById('resumeNo'); if (rNo) rNo.onclick = () => { clearSession(); home(); };
   document.getElementById('review').onclick = () => reviewSelect();
