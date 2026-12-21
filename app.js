@@ -139,10 +139,24 @@ const LIBRARY = [
       { n: 99, t: "Sorry for the slight delay-traffic on the 405 slowed me down a bit." },
       { n: 100, t: "You've got the option to swing by and grab it or have us drop it off." }
     ]
+  },
+  {
+    name: '11 · Day 4 – Workplace, Operations & Logistics – Part 2 (101–110)', tr: ["الشارع الرئيسي مقفول بسبب تصليحات، فهاخد طريق بديل من الجنب.", "إحنا بنحافظ على نفس معيار الجودة العالي في كل طلب بنسلمه.", "الحاجة وصلت في حالة ممتازة ومفيهاش أي خدش.", "تقدر تتابع حالة طلبك مباشرة من اللينك اللي اتبعت لك في الرسالة.", "بص على التعليمات المكتوبة في الملاحظات قبل ما ترن جرس البوابة.", "لازم أتأكد من رقم رخصة القيادة الأول قبل ما أفعل الحساب.", "مستني موافقة المدير بس قبل ما أطلب المستلزمات الجديدة للمكان.", "اتأكد إنك مختار الفئة المظبوطة للمنتج قبل ما تنشر الإعلان.", "ابعت لي موقعك بالظبط على الخريطة عشان أوصل لك من غير لفة.", "وصلنا للوجهة الأخيرة في ميعادنا بالظبط قبل ما الزحمة تزيد."], audio: { url: 'audio/11.mp3', segs: [[4.08, 9.89], [10.48, 15.57], [16.17, 20.18], [20.96, 25.92], [26.48, 31.73], [32.24, 38.37], [38.93, 44.75], [45.33, 50.32], [50.86, 57.2], [57.81, 63.37]] }, sentences: [
+      { n: 101, t: "Main Street is blocked off for construction, so I'm taking an alternative route." },
+      { n: 102, t: "We stick to the same high quality standard on every order we drop off." },
+      { n: 103, t: "Everything showed up in great condition with not a single scratch." },
+      { n: 104, t: "You can check your order status right from the link they texted you." },
+      { n: 105, t: "Check the delivery instruction in the notes before buzzing the gate." },
+      { n: 106, t: "I just need to verify your driver's license number before activating the account." },
+      { n: 107, t: "I'm just waiting on the manager's approval before ordering more supplies." },
+      { n: 108, t: "Make sure you pick the right category before you post the listing." },
+      { n: 109, t: "Text me your exact location so I can pull right up without circling around." },
+      { n: 110, t: "We made it to our final destination right on time before rush hour hit." }
+    ]
   }
 ];
 
-const LIB_VERSION = 6;
+const LIB_VERSION = 7;
 
 function validateLibrary() {
   if (!Array.isArray(LIBRARY)) return;
