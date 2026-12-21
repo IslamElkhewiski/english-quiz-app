@@ -32,4 +32,12 @@ process.exit(bad ? 1 : 0);
 """
 t = os.path.join(tempfile.gettempdir(), 'sq_check.js')
 open(t, 'w', encoding='utf-8').write(js)
-sys.exit(subprocess.call(['node', t]))
+rc = subprocess.call(['node', t])
+import re
+base = os.path.dirname(os.path.abspath(p))
+nums = re.findall(r"name: '(\d+) \u00b7", open(p, encoding='utf-8').read())
+miss = [n for n in nums if not os.path.exists(os.path.join(base, 'pdf', n + '.pdf'))]
+if miss: print('NOTE: original PDF not found (Settings > Original PDF will say so): ' + ', '.join('pdf/%s.pdf' % n for n in miss))
+missimg = [n for n in nums if not os.path.exists(os.path.join(base, 'pdf', n + '-1.png'))]
+if missimg: print('NOTE: page image not found (viewer will show the plain PDF, no zoom): ' + ', '.join('pdf/%s-1.png' % n for n in missimg))
+sys.exit(rc)

@@ -1154,14 +1154,52 @@ function showPdf(n) {
   stopAudio();
   scrollTopApp();
   const back = '<button class="sec" type="button" data-pback>Back</button>';
-  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">Original PDF ${esc(n)}</h2>${back}</div><div class="muted" style="margin:6px 0 10px">${esc(pdfTitle(n))}</div><div id="pbox" style="border-radius:12px;overflow:hidden;background:#fff"><iframe id="pframe" title="Original PDF ${esc(n)}" src="${pdfUrl(n)}" style="display:block;width:100%;height:78vh;border:0"></iframe></div><div id="pmsg" class="muted" style="margin-top:8px"></div><div style="margin-top:12px;text-align:center">${back}</div></div>`;
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">Original PDF ${esc(n)}</h2>${back}</div><div class="muted" style="margin:6px 0 10px">${esc(pdfTitle(n))}</div><div id="pbar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><button class="sec" id="zout" type="button" aria-label="Zoom out">\u2212</button><span id="zlab" class="muted" style="min-width:52px;text-align:center">100%</span><button class="sec" id="zin" type="button" aria-label="Zoom in">+</button><button class="sec" id="zfit" type="button">Fit</button><button class="sec" id="zsmall" type="button">Small</button><a class="sec" id="popen" href="${pdfUrl(n)}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Open in browser</a></div><div id="pscroll" style="overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;height:70vh;border-radius:12px;background:#fff"><div id="ppages" style="width:100%;margin:0 auto"></div></div><div id="pmsg" class="muted" style="margin-top:8px"></div><div class="muted" style="margin-top:6px;font-size:12px">Zoom with + / \u2212 or pinch with two fingers. "Open in browser" shows the PDF file itself (use Share \u2192 Print there). To come back from it, swipe back or reopen the app.</div><div style="margin-top:12px;text-align:center">${back}</div></div>`;
   app.querySelectorAll('[data-pback]').forEach(b => { b.onclick = () => home(); });
-  if (typeof fetch !== 'function') return;
-  fetch(pdfUrl(n), { headers: { Range: 'bytes=0-0' }, cache: 'no-store' }).then(r => {
-    if (r.status !== 404) return;
-    document.getElementById('pbox').style.display = 'none';
-    document.getElementById('pmsg').textContent = 'This PDF is not in the app folder yet (add ' + pdfUrl(n) + ' on GitHub).';
-  }).catch(() => { });
+  const sc = document.getElementById('pscroll'), box = document.getElementById('ppages'), lab = document.getElementById('zlab');
+  let zoom = 1;
+  const setZoom = z => {
+    z = Math.max(0.4, Math.min(4, z));
+    const cx = sc.scrollWidth ? (sc.scrollLeft + sc.clientWidth / 2) / sc.scrollWidth : 0.5;
+    const cy = sc.scrollHeight ? (sc.scrollTop + sc.clientHeight / 2) / sc.scrollHeight : 0;
+    zoom = z;
+    box.style.width = (zoom * 100) + '%';
+    lab.textContent = Math.round(zoom * 100) + '%';
+    sc.scrollLeft = cx * sc.scrollWidth - sc.clientWidth / 2;
+    sc.scrollTop = cy * sc.scrollHeight - sc.clientHeight / 2;
+  };
+  document.getElementById('zin').onclick = () => setZoom(zoom + 0.25);
+  document.getElementById('zout').onclick = () => setZoom(zoom - 0.25);
+  document.getElementById('zfit').onclick = () => setZoom(1);
+  document.getElementById('zsmall').onclick = () => setZoom(0.6);
+  let pz = null;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  sc.addEventListener('touchstart', e => { if (e.touches.length === 2) pz = { d: dist(e.touches), z: zoom }; }, { passive: true });
+  sc.addEventListener('touchmove', e => { if (pz && e.touches.length === 2) { e.preventDefault(); setZoom(pz.z * dist(e.touches) / pz.d); } }, { passive: false });
+  sc.addEventListener('touchend', e => { if (e.touches.length < 2) pz = null; });
+  // Pages are images pdf/NN-1.png, pdf/NN-2.png ... (made from the PDF). If page 1 is missing, show the PDF file itself.
+  let page = 1;
+  const useFile = () => {
+    document.getElementById('pbar').querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '.45'; });
+    sc.innerHTML = `<iframe title="Original PDF ${esc(n)}" src="${pdfUrl(n)}" style="display:block;width:100%;height:100%;border:0"></iframe>`;
+    document.getElementById('pmsg').textContent = 'Page images are not in the app folder yet (pdf/' + n + '-1.png), so the PDF file is shown directly. Zoom may be limited.';
+    if (typeof fetch !== 'function') return;
+    fetch(pdfUrl(n), { headers: { Range: 'bytes=0-0' }, cache: 'no-store' }).then(r => {
+      if (r.status !== 404) return;
+      sc.style.display = 'none';
+      document.getElementById('popen').style.display = 'none';
+      document.getElementById('pmsg').textContent = 'This PDF is not in the app folder yet (add ' + pdfUrl(n) + ' on GitHub).';
+    }).catch(() => { });
+  };
+  const addPage = () => {
+    const im = new Image();
+    im.alt = 'Page ' + page;
+    im.style.cssText = 'display:block;width:100%;margin:0 0 6px';
+    im.onload = () => { box.appendChild(im); page++; addPage(); };
+    im.onerror = () => { if (page === 1) useFile(); };
+    im.src = 'pdf/' + n + '-' + page + '.png';
+  };
+  addPage();
 }
 function showPdfChooser(nums) {
   stopAudio();
@@ -1183,6 +1221,7 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 10, when: "Dec 20, 2026 · 10:44 PM", title: "PDF viewer with zoom", items: ["The original PDF now opens in a viewer with zoom in (+), zoom out (\u2212), Fit, Small, and two-finger pinch.", "New Open in browser button shows the PDF file itself, where you can use Share \u2192 Print."] },
   { id: 9, when: "Dec 20, 2026 · 10:01 PM", title: "Original is now a Mode", items: ["Settings \u2192 Mode has a new choice: Original. With it selected, tapping a PDF opens its original file inside the app.", "The separate Original PDF row in Settings was removed."] },
   { id: 8, when: "Dec 20, 2026 · 9:59 PM", title: "PDF opens inside the app", items: ["Open PDF now shows the original inside the app, with a Back button at the top and bottom (it used to leave the app with no way back)."] },
   { id: 7, when: "Dec 20, 2026 · 9:40 PM", title: "All original PDFs added", items: ["The original PDFs for 01–11 are now in the app folder, so Settings → Original PDF opens any of them."] },
