@@ -294,6 +294,74 @@ const WORD_DICT = {
   // Hyphenated compounds (looked up without the hyphens)
   fiveminute: 'خمس دقائق', bumpertobumper: 'زحمة خانقة (مصد لمصد)', drivethru: 'الطلب من السيارة',
   selfcheckout: 'دفع ذاتي', checkin: 'تسجيل الدخول',
+  // Day 4 additions (sentences 91-110)
+  gotta: 'لازم (اختصار got to)',
+  wrap: 'يُنهي / يلفّ',
+  pm: 'مساءً',
+  deadline: 'الموعد النهائي',
+  safety: 'السلامة',
+  top: 'الأعلى / الأول',
+  priority: 'أولوية',
+  even: 'حتى',
+  couple: 'اثنان / بضع',
+  as: 'عندما / مثل',
+  soon: 'قريبًا',
+  knock: 'يطرق / يضرب',
+  task: 'مهمة',
+  shift: 'وردية / مناوبة',
+  distribution: 'توزيع',
+  center: 'مركز',
+  crew: 'طاقم / فريق',
+  kept: 'استمر / أبقى',
+  great: 'ممتاز / رائع',
+  performance: 'أداء',
+  all: 'كل',
+  month: 'شهر',
+  rush: 'استعجال / ضغط',
+  group: 'يجمّع / مجموعة',
+  grouping: 'تجميع',
+  nearby: 'قريب',
+  ton: 'كمية كبيرة / طن',
+  boost: 'يرفع / يعزز',
+  efficiency: 'كفاءة',
+  confirm: 'يؤكد',
+  slight: 'بسيط / طفيف',
+  slow: 'يبطئ / بطيء',
+  option: 'خيار',
+  swing: 'يمرّ / يتأرجح',
+  main: 'رئيسي',
+  construction: 'أعمال بناء وتصليح',
+  alternative: 'بديل',
+  route: 'طريق / مسار',
+  stick: 'يلتزم / عصا',
+  same: 'نفس',
+  high: 'عالٍ',
+  quality: 'جودة',
+  standard: 'معيار',
+  everything: 'كل شيء',
+  condition: 'حالة / شرط',
+  single: 'واحد',
+  scratch: 'خدش',
+  status: 'حالة',
+  link: 'رابط',
+  buzz: 'يرنّ الجرس',
+  gate: 'بوابة',
+  verify: 'يتحقق من',
+  activate: 'يفعّل',
+  manager: 'مدير',
+  approval: 'موافقة',
+  supply: 'مستلزمات / يزوّد',
+  category: 'فئة / تصنيف',
+  post: 'ينشر / يرسل',
+  listing: 'إعلان / قائمة',
+  list: 'قائمة',
+  without: 'بدون',
+  circle: 'يدور / دائرة',
+  made: 'صنع / وصل',
+  final: 'أخير / نهائي',
+  destination: 'الوجهة',
+  hour: 'ساعة',
+  pick: 'يختار / يلتقط',
   // Single letters & short tokens
   s: 'لاحقة ملكية/جمع', t: 'اختصار', m: 'أنا', d: 'كان/سوف', ll: 'سوف', ve: 'لدي', re: 'تكون'
 };
@@ -317,7 +385,7 @@ const WORD_STEMS = {
   entering: 'enter', left: 'leave', tracking: 'track', required: 'require',
   stopping: 'stop', blocking: 'block', renewed: 'renew', pulled: 'pull',
   following: 'follow', texted: 'text', called: 'call', asked: 'ask',
-  taped: 'tape', sweeping: 'sweep', doing: 'do', being: 'be', gave: 'give', came: 'come', took: 'take', saw: 'see'
+  taped: 'tape', sweeping: 'sweep', doing: 'do', being: 'be', gave: 'give', came: 'come', took: 'take', saw: 'see', kept: 'keep'
 };
 
 const CONTEXT_WORD_DICT = {
@@ -335,7 +403,22 @@ const CONTEXT_WORD_DICT = {
   79: { drop: 'أرسل' },
   80: { shoot: 'أرسل', get: 'تتجاوز' },
   81: { through: 'يتم' },
-  87: { came: 'طلع' }
+  87: { came: 'طلع' },
+  91: { wrap: 'ننهي', pm: 'مساءً' },
+  92: { top: 'الأول', run: 'نتأخر', couple: 'دقيقتين' },
+  93: { as: 'أول ما', soon: 'أول ما', knock: 'أنجز (knock out)' },
+  95: { picked: 'تولّى', shift: 'وردية' },
+  96: { kept: 'حافظ على (kept up)', rush: 'ضغط الطلبات' },
+  99: { slowed: 'أبطأني', slight: 'بسيط' },
+  100: { swing: 'تعدّي / تمرّ (swing by)', drop: 'نوصّل' },
+  101: { main: 'الرئيسي', route: 'طريق' },
+  102: { stick: 'نلتزم بـ', drop: 'نسلّم' },
+  103: { single: 'واحد (not a single = ولا واحد)' },
+  105: { buzzing: 'ترنّ (الجرس)' },
+  106: { verify: 'أتأكد من', activating: 'تفعيل' },
+  108: { pick: 'تختار', post: 'تنشر', listing: 'الإعلان' },
+  109: { pull: 'أوصل', circling: 'ألفّ وأدور', right: 'تمامًا' },
+  110: { made: 'وصلنا (made it)', rush: 'الزحمة', hour: 'ساعة الذروة', right: 'بالظبط' }
 };
 
 const WORD_SPOKEN_ALIAS = {
@@ -355,7 +438,7 @@ const CONTRACTIONS = {
   "can't": 'لا يستطيع (اختصار cannot)', "couldn't": 'لم يستطع (اختصار could not)', "won't": 'لن (اختصار will not)',
   "wouldn't": 'لن / لم يكن (اختصار would not)', "shouldn't": 'لا ينبغي (اختصار should not)',
   "isn't": 'ليس (اختصار is not)', "aren't": 'ليسوا (اختصار are not)', "wasn't": 'لم يكن (اختصار was not)',
-  "weren't": 'لم يكونوا (اختصار were not)'
+  "weren't": 'لم يكونوا (اختصار were not)', "you've": 'لقد (اختصار you have)'
 };
 
 /* ===================== App state ===================== */
@@ -589,6 +672,10 @@ function lookupBaseWordAr(word) {
     if (WORD_DICT[baseEd + 'e']) return WORD_DICT[baseEd + 'e'];
   }
   if (/^\d+$/.test(k)) return `رقم ${k}`;
+  if (/[a-z]-[a-z]/i.test(raw)) {
+    const parts = raw.split('-').filter(Boolean).map(lookupBaseWordAr);
+    if (parts.length > 1 && parts.every(p => p && !p.startsWith('كلمة ('))) return parts.join(' + ');
+  }
   return `كلمة (${word})`;
 }
 function lookupWordAr(word, sentenceNum) {
