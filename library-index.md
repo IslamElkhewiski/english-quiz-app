@@ -13,13 +13,14 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 | 07 | 07 · Day 2 – Driving & Services (61–70) | 61–70 | audio/07.mp4 (54 s) | Day2_Part2_11_to_20.pdf | ScreenRecording_12-11-2026_17-06-16_1.mp4 (audio track, first 7.4 s of silence removed) |
 | 08 | 08 · Day 3 – Communication & Daily Operations (71–80) | 71–80 | audio/08.mp4 (50 s; last seg ends at 49.2 s) | — | — |
 | 09 | 09 · Day 3 – Communication, Schedule & Daily Operations (81–90) | 81–90 | audio/09.mp3 (55 s) | — | — |
+| 10 | 10 · Day 4 – Workplace, Operations & Logistics (91–100) | 91–100 | audio/10.mp3 (60 s) | 10-_Part_1__Sentences_1-10_.pdf | 10.mp3 |
 
-**Next one to add:** 10 — sentences 91–100 — audio/10.mp3
+**Next one to add:** 11 — sentences 101–110 — audio/11.mp3
 
-## Checklist for adding the next PDF (10, 11, …)
+## Checklist for adding the next PDF (11, 12, …)
 
 1. Add the new entry at the end of `LIBRARY` in `app.js` (name, `tr`, `audio`, `sentences` – numbers continue from the last one).
-2. Put the recording in `audio/` with the same number (`audio/10.mp3`).
+2. Put the recording in `audio/` with the same number (`audio/11.mp3`).
 3. Add its row to the table above.
 4. Bump `LIB_VERSION` in `app.js` (so old saved sessions are not resumed) and `VERSION` in `sw.js` (so phones fetch the new files).
 5. If you REPLACE an existing audio file, also change `AUDIO_CACHE` in `sw.js` (e.g. `sq-audio-2`).

@@ -125,10 +125,24 @@ const LIBRARY = [
       { n: 89, t: "Management taped a notice on our door about water shutoff tomorrow." },
       { n: 90, t: "I put a reminder on my phone for street sweeping tomorrow morning." }
     ]
+  },
+  {
+    name: '10 · Day 4 – Workplace, Operations & Logistics (91–100)', tr: ["لازم نخلص الشغل ده قبل الموعد النهائي الساعة خمسة النهارده.", "سلامة الناس على الطريق دايمًا هي أولويتنا الأولى، حتى لو اتأخرنا دقيقتين.", "أول ما أخلص المهمة السريعة دي، هبعت لك رسالة على طول.", "خليني أبص على جدول مواعيدي لبكرة وأرد عليك لو فاضي الصبح.", "هو شغال الوردية الليلية في مركز التوزيع القريب من الطريق السريع.", "الفريق قدم أداء عالي جدًا الشهر ده رغم ضغط الطلبات.", "تجميع الطلبات القريبة من بعض بيوفر وقت كتير وبيرفع كفاءة الشغل.", "ممكن بس تأكد لي في رسالة إن الطرد وصلك عند الباب؟", "آسف على التأخير البسيط، الزحمة على طريق 405 عطلتني شوية.", "عندك خيار إنك تعّدي تستلمه بنفسك أو تخلينا نوصله لحد البيت."], audio: { url: 'audio/10.mp3', segs: [[1.37, 4.81], [5.44, 11.61], [12.33, 16.87], [17.49, 23.1], [23.76, 29.63], [30.21, 35.2], [35.82, 41.11], [41.81, 46.66], [47.39, 52.98], [53.65, 58.75]] }, sentences: [
+      { n: 91, t: "We gotta wrap this up before the 5 PM deadline today." },
+      { n: 92, t: "Safety on the road is always our top priority, even if we run a couple minutes late." },
+      { n: 93, t: "As soon as I knock out this quick task, I'll text you right away." },
+      { n: 94, t: "Let me check my schedule for tomorrow and let you know if I'm free in the morning." },
+      { n: 95, t: "He picked up the night shift at the distribution center right off the freeway." },
+      { n: 96, t: "The crew kept up great performance all month even with the rush." },
+      { n: 97, t: "Grouping nearby stops saves a ton of time and boosts efficiency." },
+      { n: 98, t: "Hey, can you just text to confirm you got the package by the door?" },
+      { n: 99, t: "Sorry for the slight delay-traffic on the 405 slowed me down a bit." },
+      { n: 100, t: "You've got the option to swing by and grab it or have us drop it off." }
+    ]
   }
 ];
 
-const LIB_VERSION = 5;
+const LIB_VERSION = 6;
 
 function validateLibrary() {
   if (!Array.isArray(LIBRARY)) return;
@@ -969,14 +983,6 @@ function bindExit() {
   document.getElementById('exityes').onclick = () => { stopAudio(); clearSession(); home(); };
 }
 
-let setOpen = false;   // Settings card starts collapsed (it is long)
-function settingsSummary() {
-  const m = cfg.mode;
-  return m === 'Fill blanks' ? `${cfg.count} sentences · ${cfg.words} words · ${cfg.level}` : `${m}${m === 'Read' || m === 'Browse' ? '' : ' · ' + cfg.count + ' sentences'}`;
-}
-function settingsCardHtml() {
-  return `<div class="card settings-card"><div class="sechead"><button class="sec ico" id="sarr" type="button" aria-expanded="${setOpen}" aria-controls="sbody" aria-label="Show or hide settings">${setOpen ? '▾' : '▸'}</button><div class="sh-title" id="shead"><h2>Settings</h2><span class="sh-sum" id="ssum" style="display:${setOpen ? 'none' : 'block'}">${esc(settingsSummary())}</span></div></div><div id="sbody" style="display:${setOpen ? 'block' : 'none'}">${settingsHtml()}</div></div>`;
-}
 function settingsHtml() {
   const dd = (id, vals, cur) => {
     const opts = vals.map(v => `<button type="button" role="option" aria-selected="${String(v) === String(cur)}" class="c-dd-opt${String(v) === String(cur) ? ' selected' : ''}" data-val="${esc(String(v))}">${esc(String(v))}</button>`).join('');
@@ -985,21 +991,6 @@ function settingsHtml() {
   return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div></div>`;
 }
 function bindSettings() {
-  const sarr = document.getElementById('sarr');
-  if (sarr) {
-    const toggle = () => {
-      setOpen = !setOpen;
-      if (!setOpen) closeAllDropdowns();
-      document.getElementById('sbody').style.display = setOpen ? 'block' : 'none';
-      sarr.textContent = setOpen ? '▾' : '▸';
-      sarr.setAttribute('aria-expanded', String(setOpen));
-      const sum = document.getElementById('ssum');
-      sum.textContent = settingsSummary();
-      sum.style.display = setOpen ? 'none' : 'block';
-    };
-    sarr.onclick = toggle;
-    document.getElementById('shead').onclick = toggle;
-  }
   const setDdDisabled = (id, disabled) => {
     const dd = document.getElementById(id);
     if (!dd) return;
@@ -1098,7 +1089,7 @@ function home() {
   const n = dueList().length, acc = prog.total ? Math.round(prog.ok / prog.total * 100) : 0;
   const draft = loadSession();
   const resumeHtml = draft ? `<div class="card resume-card"><div class="resume-title">Resume last quiz?</div><div class="muted">${esc(draft.baseLabel)} · Sentence ${(draft.idx || 0) + 1} of ${draft.quiz.length}</div><div class="row"><button class="main" id="resumeYes" type="button">Continue quiz</button><button class="sec" id="resumeNo" type="button">Dismiss</button></div></div>` : '';
-  app.innerHTML = `${resumeHtml}<div class="stats"><span class="chip">🔥 Rounds <b>${prog.rounds}</b></span><span class="chip">🎯 Accuracy <b>${acc}%</b></span></div><div class="tiles"><button class="tile" id="review" type="button"><b>${emoLabel(EMOJI_ICONS.review, 'Review')}</b><span>Mix several PDFs</span></button><button class="tile alt" id="due" type="button"><b>${emoLabel(EMOJI_ICONS.due, 'Due today')}</b><span>${n} sentence${n === 1 ? '' : 's'} to review</span></button></div><div class="card"><div class="sechead"><button class="sec ico" id="arr" type="button" aria-label="Show or hide the list">${listOpen ? '▾' : '▸'}</button><h2>Your PDFs</h2><button class="sec ico" id="stg" type="button">${emoLabel(EMOJI_ICONS.search, 'Search')}</button></div><div id="sbox" style="display:${searchOpen ? 'block' : 'none'}"><input id="sq" class="field" type="search" placeholder="Search by file name…" value="${esc(searchQ)}" autocomplete="off"></div><div id="flist" style="display:${listOpen ? 'block' : 'none'}">${fileListHtml()}</div></div>${settingsCardHtml()}`;
+  app.innerHTML = `${resumeHtml}<div class="stats"><span class="chip">🔥 Rounds <b>${prog.rounds}</b></span><span class="chip">🎯 Accuracy <b>${acc}%</b></span></div><div class="tiles"><button class="tile" id="review" type="button"><b>${emoLabel(EMOJI_ICONS.review, 'Review')}</b><span>Mix several PDFs</span></button><button class="tile alt" id="due" type="button"><b>${emoLabel(EMOJI_ICONS.due, 'Due today')}</b><span>${n} sentence${n === 1 ? '' : 's'} to review</span></button></div><div class="card"><div class="sechead"><button class="sec ico" id="arr" type="button" aria-label="Show or hide the list">${listOpen ? '▾' : '▸'}</button><h2>Your PDFs</h2><button class="sec ico" id="stg" type="button">${emoLabel(EMOJI_ICONS.search, 'Search')}</button></div><div id="sbox" style="display:${searchOpen ? 'block' : 'none'}"><input id="sq" class="field" type="search" placeholder="Search by file name…" value="${esc(searchQ)}" autocomplete="off"></div><div id="flist" style="display:${listOpen ? 'block' : 'none'}">${fileListHtml()}</div></div><div class="card"><h2>Settings</h2>${settingsHtml()}</div>`;
   bindSettings();
   bindFiles();
   const rYes = document.getElementById('resumeYes'); if (rYes && draft) rYes.onclick = () => resumeSession(draft);
@@ -1129,7 +1120,7 @@ function home() {
 let revSel = new Set();
 function reviewSelect() {
   scrollTopApp();
-  app.innerHTML = `<div class="card"><h2>Review — choose the PDFs to mix</h2><input id="rq" class="field" type="search" placeholder="Search by file name…" autocomplete="off"><div class="review-toolbar"><button class="sec ico" id="rall" type="button">Select all</button><button class="sec ico" id="rnone" type="button">Clear</button></div><div id="rlist"></div><p class="note" id="rcount"></p></div>${settingsCardHtml()}<div class="actions"><button class="main" id="rgo" type="button">Start review</button><button class="sec" id="rback" type="button">Back</button></div>`;
+  app.innerHTML = `<div class="card"><h2>Review — choose the PDFs to mix</h2><input id="rq" class="field" type="search" placeholder="Search by file name…" autocomplete="off"><div class="review-toolbar"><button class="sec ico" id="rall" type="button">Select all</button><button class="sec ico" id="rnone" type="button">Clear</button></div><div id="rlist"></div><p class="note" id="rcount"></p></div><div class="card"><h2>Settings</h2>${settingsHtml()}</div><div class="actions"><button class="main" id="rgo" type="button">Start review</button><button class="sec" id="rback" type="button">Back</button></div>`;
   bindSettings();
   const draw = () => {
     const f = document.getElementById('rq').value.trim().toLowerCase();
