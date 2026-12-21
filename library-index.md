@@ -26,7 +26,8 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 3. Add its row to the table above.
 4. Bump `LIB_VERSION` in `app.js` (so old saved sessions are not resumed) and `VERSION` in `sw.js` (so phones fetch the new files).
 5. If you REPLACE an existing audio file, also change `AUDIO_CACHE` in `sw.js` (e.g. `sq-audio-2`).
-6. Run `python3 check-words.py app.js`. It must print `ALL GOOD`: every word has an Arabic meaning, counts match (sentences = translations = audio segments), numbering continues. If it lists words, add them to `WORD_DICT` (and sentence-specific meanings to `CONTEXT_WORD_DICT`) in simple Egyptian Arabic, then run it again.
+5b. Add the 10 sentences' target words to `WORDS` in `app.js`: `NNN: ['word or phrase', 'Arabic meaning']` (used by Mode → Words). Take them from the PDF's word column; if it has no meaning, write a short one and say so.
+6. Run `python3 check-words.py app.js`. It must print `ALL GOOD`: every sentence has a `WORDS` entry, every word has an Arabic meaning, counts match (sentences = translations = audio segments), numbering continues. If it lists words, add them to `WORD_DICT` (and sentence-specific meanings to `CONTEXT_WORD_DICT`) in simple Egyptian Arabic, then run it again.
 7. Listen once to the new recording in the app (tap each sentence) to make sure no sentence is cut.
 8. Add a new entry at the TOP of `APP_UPDATES` in `app.js` (id + 1, date and time, short list of what changed). It shows as "Last update" on the home screen. Do this for every update, not only new PDFs.
 

@@ -158,6 +158,121 @@ const LIBRARY = [
 
 const LIB_VERSION = 8;
 
+/* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
+   Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
+const WORDS = {
+  1: ["Episode / Routine", "حلقة (من مسلسل) / روتين"],
+  2: ["Wake up / Alarm clock rings", "يستيقظ من النوم / رنين المنبه"],
+  3: ["The sun comes in through the window", "الشمس تدخل من الشباك"],
+  4: ["Lie in bed / Lying down", "يستلقي في السرير / الاستلقاء"],
+  5: ["Ceiling / Blanket / Right away", "السقف / البطانية / على الفور"],
+  6: ["Stretch a little", "يتمدد قليلًا"],
+  7: ["Sit up / Stand up", "يجلس معتدلًا / يقف"],
+  8: ["Get up / Leave the bed", "يقوم / يغادر السرير"],
+  9: ["Make the bed", "يرتّب السرير"],
+  10: ["Have a shower / Have a bath", "يستحم بالدش / يستحم في البانيو"],
+  11: ["Take a shower / Have a shower", "يأخذ دشًا (أمريكي / بريطاني)"],
+  12: ["Soap / Shampoo", "صابون / شامبو"],
+  13: ["Cleaned my teeth / Got dressed", "نظّفت أسناني / ارتديت ملابسي"],
+  14: ["Put on some makeup", "تضع بعض المكياج"],
+  15: ["Warm tea or coffee", "شاي أو قهوة دافئة"],
+  16: ["Kitchen / Living room", "المطبخ / غرفة المعيشة (الصالة)"],
+  17: ["Light lunch / Soup / Toast / Rice / Vegetables", "غداء خفيف / شوربة / توست / أرز / خضار"],
+  18: ["In a café / Catch up", "في مقهى / يتبادل الأخبار"],
+  19: ["Do the shopping / Have a late night", "يتسوق (شراء الطلبات) / يسهر حتى وقت متأخر"],
+  20: ["Our own lives / Daily routine", "حياتنا الخاصة / الروتين اليومي"],
+  21: ["To feel clean / Still sleepy", "ليشعر بالنظافة / لسه نعسان"],
+  22: ["Water wakes me up / Feel more alive / Hello to the day", "الماء يوقظني / أشعر بحيوية أكثر / ترحيب باليوم الجديد"],
+  23: ["Sweaty / Quick rinse", "متعرق / شطف سريع"],
+  24: ["Have a bath / Sit in a big tub of warm water", "حمام في البانيو / الجلوس في حوض كبير بماء دافئ"],
+  25: ["Add bubbles / Enjoy the quiet / Calming", "إضافة رغوة / الاستمتاع بالهدوء / مهدّئ"],
+  26: ["Though / A quick five-minute shower", "مع ذلك / دش سريع خمس دقائق"],
+  27: ["Cleaning and tidying / Do the housework", "تنظيف وترتيب / أعمال المنزل"],
+  28: ["Make your bed / Fix your bed", "رتّب سريرك / اضبط سريرك"],
+  29: ["Pull the blanket straight / Look tidy and fresh", "شدّ البطانية / يبدو مرتبًا ومنعشًا"],
+  30: ["Washing the dishes", "غسل الأطباق (المواعين)"],
+  31: ["Hello / Hi", "أهلًا / مرحبًا"],
+  32: ["Excuse me", "لو سمحت / عفوًا"],
+  33: ["Thank you", "شكرًا"],
+  34: ["You're welcome", "على الرحب والسعة / العفو"],
+  35: ["Where is...", "أين يقع...؟"],
+  36: ["How much is this?", "بكم هذا؟ / كم سعر هذا؟"],
+  37: ["I need help", "أحتاج مساعدة"],
+  38: ["Open / Closed", "مفتوح / مغلق"],
+  39: ["Today / Tomorrow", "اليوم / غدًا"],
+  40: ["Cash or Card", "نقدًا أو بالبطاقة"],
+  41: ["Where is the restroom?", "أين دورة المياه؟"],
+  42: ["Address", "العنوان"],
+  43: ["Phone number", "رقم الهاتف"],
+  44: ["Appointment", "موعد / حجز"],
+  45: ["ID / Identification", "بطاقة هوية / إثبات شخصية"],
+  46: ["Schedule", "جدول مواعيد"],
+  47: ["Location", "الموقع"],
+  48: ["Available", "متاح / متفرغ"],
+  49: ["Emergency", "حالة طارئة"],
+  50: ["Confirmation", "تأكيد"],
+  51: ["Grocery store", "متجر البقالة / السوبر ماركت"],
+  52: ["Aisle", "ممر (في المتجر)"],
+  53: ["Expiration date", "تاريخ انتهاء الصلاحية"],
+  54: ["Discount", "خصم / تخفيض"],
+  55: ["Receipt", "إيصال / فاتورة الشراء"],
+  56: ["Refund", "استرداد المبلغ"],
+  57: ["Delivery", "توصيل الطلب"],
+  58: ["Tracking number", "رقم تتبع الشحنة"],
+  59: ["Signature", "توقيع / إمضاء"],
+  60: ["Gas station", "محطة وقود"],
+  61: ["Traffic", "زحام المرور"],
+  62: ["Parking spot", "مكان ركن / موقف سيارة"],
+  63: ["Directions", "إرشادات الطريق / الاتجاهات"],
+  64: ["Delay", "تأخير"],
+  65: ["Neighborhood", "حي / منطقة سكنية"],
+  66: ["Driver's license", "رخصة القيادة"],
+  67: ["Insurance", "تأمين"],
+  68: ["Maintenance", "صيانة"],
+  69: ["Estimate", "تقدير تكلفة"],
+  70: ["Instructions", "تعليمات الاستخدام"],
+  71: ["Availability", "مدى التوفر / التفرغ"],
+  72: ["Reschedule", "إعادة جدولة / تغيير الموعد"],
+  73: ["Requirement", "متطلب / شرط أساسي"],
+  74: ["Policy", "سياسة / نظام التعامل"],
+  75: ["Procedure", "إجراء / خطوات تنفيذية"],
+  76: ["Feedback", "ملاحظات / تقييم"],
+  77: ["Inquiry", "استفسار / سؤال"],
+  78: ["Assistance", "مساعدة / تقديم العون"],
+  79: ["Contact info", "بيانات التواصل"],
+  80: ["Update", "تحديث / جديد المعلومات"],
+  81: ["Issue", "مشكلة"],
+  82: ["Urgent", "عاجل / طارئ"],
+  83: ["Permission", "إذن / تصريح"],
+  84: ["Document", "وثيقة / مستند"],
+  85: ["Receipt of payment", "إيصال استلام الدفع"],
+  86: ["Fee", "رسوم / تكلفة خدمة"],
+  87: ["Total amount", "المبلغ الإجمالي"],
+  88: ["Due date", "تاريخ الاستحقاق / آخر موعد"],
+  89: ["Notice", "إشعار / تنبيه"],
+  90: ["Reminder", "تذكير"],
+  91: ["Deadline", "الموعد النهائي لتسليم العمل"],
+  92: ["Priority", "أولوية / أسبقية"],
+  93: ["Task", "مهمة / تكليف عمل"],
+  94: ["Schedule", "جدول مواعيد / برنامج عمل"],
+  95: ["Shift", "وردية عمل / فترة عمل"],
+  96: ["Performance", "مستوى الأداء"],
+  97: ["Efficiency", "كفاءة / فاعلية العمل"],
+  98: ["Confirm", "تأكيد / إقرار"],
+  99: ["Delay", "تأخير / تعطيل"],
+  100: ["Option", "خيار / بديل مطروح"],
+  101: ["Alternative", "بديل آخر"],
+  102: ["Standard", "معيار / مقياس قياسي"],
+  103: ["Condition", "حالة / شرط"],
+  104: ["Status", "حالة الطلب أو المعاملة"],
+  105: ["Instruction", "تعليمات / إرشادات"],
+  106: ["Verify", "التحقق من صحة الشيء"],
+  107: ["Approval", "موافقة / اعتماد رسمية"],
+  108: ["Category", "فئة / تصنيف"],
+  109: ["Location", "موقع / مكان جغرافي"],
+  110: ["Destination", "الوجهة / المكان المقصود الوصول إليه"]
+};
+
 function validateLibrary() {
   if (!Array.isArray(LIBRARY)) return;
   LIBRARY.forEach((entry, i) => {
@@ -446,7 +561,7 @@ const app = document.getElementById('app');
 let sentences = [], quiz = [], idx = 0, answers = [], dictAnswers = [], rounds = [], mode = 'Full quiz', active = false;
 let cfg = { count: 10, words: 4, level: 'Advanced', mode: 'Fill blanks', auto: false };
 const HAS_TTS = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-const OPTS = { count: [5, 10, 20], words: [2, 3, 4], level: ['Beginner', 'Intermediate', 'Advanced'], mode: ['Fill blanks', 'Dictation', 'Read', 'Browse', 'Original'] };
+const OPTS = { count: [5, 10, 20], words: [2, 3, 4], level: ['Beginner', 'Intermediate', 'Advanced'], mode: ['Fill blanks', 'Dictation', 'Words', 'Browse', 'Original'] };
 const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const coarse = () => !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { } };
@@ -948,7 +1063,7 @@ function resumeSession(s) {
   dictAnswers = Array.isArray(s.dictAnswers) ? s.dictAnswers : [];
   rounds = [];
   active = true;
-  if (s.cfgMode && s.cfgMode !== 'Browse') cfg.mode = s.cfgMode;
+  if (s.cfgMode && s.cfgMode !== 'Browse' && OPTS.mode.includes(s.cfgMode)) cfg.mode = s.cfgMode;
   if (quiz.some(q => q.dictOnly) || cfg.mode === 'Dictation') showDict();
   else if (cfg.mode === 'Read') showRead();
   else show();
@@ -1101,7 +1216,7 @@ function bindSettings() {
   };
   const sync = () => {
     const m = cfg.mode;
-    setDdDisabled('cnt', m === 'Read' || m === 'Browse' || m === 'Original');
+    setDdDisabled('cnt', m === 'Words' || m === 'Browse' || m === 'Original');
     setDdDisabled('wds', m !== 'Fill blanks');
     setDdDisabled('lvl', m !== 'Fill blanks');
   };
@@ -1154,7 +1269,7 @@ function showPdf(n) {
   stopAudio();
   scrollTopApp();
   const back = '<button class="sec" type="button" data-pback>Back</button>';
-  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">Original PDF ${esc(n)}</h2>${back}</div><div class="muted" style="margin:6px 0 10px">${esc(pdfTitle(n))}</div><div id="pbar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><button class="sec" id="zout" type="button" aria-label="Zoom out">\u2212</button><span id="zlab" class="muted" style="min-width:52px;text-align:center">100%</span><button class="sec" id="zin" type="button" aria-label="Zoom in">+</button><button class="sec" id="zfit" type="button">Fit</button><button class="sec" id="zsmall" type="button">Small</button><a class="sec" id="popen" href="${pdfUrl(n)}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Open in browser</a></div><div id="pscroll" style="overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;height:70vh;border-radius:12px;background:#fff"><div id="ppages" style="width:100%;margin:0 auto"></div></div><div id="pmsg" class="muted" style="margin-top:8px"></div><div class="muted" style="margin-top:6px;font-size:12px">Zoom with + / \u2212 or pinch with two fingers. "Open in browser" shows the PDF file itself (use Share \u2192 Print there). To come back from it, swipe back or reopen the app.</div><div style="margin-top:12px;text-align:center">${back}</div></div>`;
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">Original PDF ${esc(n)}</h2>${back}</div><div class="muted" style="margin:6px 0 10px">${esc(pdfTitle(n))}</div><div id="pbar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><button class="sec" id="zout" type="button" aria-label="Zoom out">\u2212</button><span id="zlab" class="muted" style="min-width:52px;text-align:center">100%</span><button class="sec" id="zin" type="button" aria-label="Zoom in">+</button><button class="sec" id="zfit" type="button">Fit</button><button class="sec" id="zsmall" type="button">Small</button><button class="sec" id="pshare" type="button">Share / Print</button></div><div id="pscroll" style="overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;height:70vh;border-radius:12px;background:#fff"><div id="ppages" style="width:100%;margin:0 auto"></div></div><div id="pmsg" class="muted" style="margin-top:8px"></div><div class="muted" style="margin-top:6px;font-size:12px">Zoom with + / \u2212 or pinch with two fingers. Share / Print opens your phone\u2019s share sheet (Print, Save to Files, AirDrop\u2026) and keeps you inside the app.</div><div style="margin-top:12px;text-align:center">${back}</div></div>`;
   app.querySelectorAll('[data-pback]').forEach(b => { b.onclick = () => home(); });
   const sc = document.getElementById('pscroll'), box = document.getElementById('ppages'), lab = document.getElementById('zlab');
   let zoom = 1;
@@ -1180,14 +1295,14 @@ function showPdf(n) {
   // Pages are images pdf/NN-1.png, pdf/NN-2.png ... (made from the PDF). If page 1 is missing, show the PDF file itself.
   let page = 1;
   const useFile = () => {
-    document.getElementById('pbar').querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '.45'; });
+    ['zout', 'zin', 'zfit', 'zsmall'].forEach(id => { const b = document.getElementById(id); b.disabled = true; b.style.opacity = '.45'; });
     sc.innerHTML = `<iframe title="Original PDF ${esc(n)}" src="${pdfUrl(n)}" style="display:block;width:100%;height:100%;border:0"></iframe>`;
     document.getElementById('pmsg').textContent = 'Page images are not in the app folder yet (pdf/' + n + '-1.png), so the PDF file is shown directly. Zoom may be limited.';
     if (typeof fetch !== 'function') return;
     fetch(pdfUrl(n), { headers: { Range: 'bytes=0-0' }, cache: 'no-store' }).then(r => {
       if (r.status !== 404) return;
       sc.style.display = 'none';
-      document.getElementById('popen').style.display = 'none';
+      document.getElementById('pshare').style.display = 'none';
       document.getElementById('pmsg').textContent = 'This PDF is not in the app folder yet (add ' + pdfUrl(n) + ' on GitHub).';
     }).catch(() => { });
   };
@@ -1200,6 +1315,28 @@ function showPdf(n) {
     im.src = 'pdf/' + n + '-' + page + '.png';
   };
   addPage();
+  // Share / Print: the phone's share sheet (has Print, Save to Files...) with the PDF file; stays inside the app.
+  if (!document.getElementById('pdfprintcss')) {
+    const st = document.createElement('style');
+    st.id = 'pdfprintcss';
+    st.textContent = '@media print{body *{visibility:hidden!important}#ppages,#ppages *{visibility:visible!important}#ppages{position:absolute!important;left:0;top:0;width:100%!important}#pscroll{height:auto!important;overflow:visible!important}}';
+    document.head.appendChild(st);
+  }
+  let shareFile = null;
+  if (typeof fetch === 'function' && typeof File === 'function') {
+    fetch(pdfUrl(n)).then(r => (r.ok ? r.blob() : null)).then(bl => { if (bl) shareFile = new File([bl], n + '.pdf', { type: 'application/pdf' }); }).catch(() => { });
+  }
+  document.getElementById('pshare').onclick = () => {
+    const msg = document.getElementById('pmsg');
+    msg.textContent = '';
+    if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+      navigator.share({ files: [shareFile], title: 'Original PDF ' + n }).catch(e => { if (!e || e.name !== 'AbortError') msg.textContent = 'Could not open the share sheet. Please try again.'; });
+    } else if (page > 1) {
+      window.print();   // no share sheet here: print the page images
+    } else {
+      msg.textContent = 'Share / Print is not available for this PDF right now.';
+    }
+  };
 }
 function showPdfChooser(nums) {
   stopAudio();
@@ -1213,7 +1350,7 @@ function showGuide() {
   stopAudio();
   scrollTopApp();
   const last = String(LIBRARY.length).padStart(2, '0');
-  app.innerHTML = `<div class="card guide-hero-card"><div class="guide-top"><div><span class="guide-kicker">Quick tour</span><h2 style="margin:4px 0 0">How to use Sentence Quiz</h2></div><button class="sec ico" id="gback" type="button">Back</button></div><div class="gstrip" aria-hidden="true"><span>📚</span><i>›</i><span>✏️</span><i>›</i><span>🎧</span><i>›</i><span>🔁</span><i>›</i><span>🏆</span></div><div class="ggrid"><div class="gtile" style="--h:268"><div class="gico" aria-hidden="true">📚</div><div class="gtxt"><b>Your PDFs</b><span>Pick any set from 01 to ${last} and train with its own sentence-by-sentence audio.</span></div></div><div class="gtile" style="--h:330"><div class="gico" aria-hidden="true">🎲</div><div class="gtxt"><b>Review</b><span>Mix several PDFs in one round. Select all, Clear and live search included.</span></div></div><div class="gtile" style="--h:12"><div class="gico" aria-hidden="true">🎯</div><div class="gtxt"><b>Due today</b><span>Sentences that are ready to review, on a 1 · 3 · 7 · 14 · 30 day schedule.</span></div></div><div class="gtile" style="--h:150"><div class="gico" aria-hidden="true">✏️</div><div class="gtxt"><b>Fill blanks</b><span>Type the missing words. Wrong ones come back in the retry, with new words added.</span></div></div><div class="gtile" style="--h:200"><div class="gico" aria-hidden="true">🎧</div><div class="gtxt"><b>Dictation</b><span>Listen, then type the whole sentence. Missing and extra words are marked.</span></div></div><div class="gtile" style="--h:170"><div class="gico" aria-hidden="true">📖</div><div class="gtxt"><b>Read</b><span>Sentences play one after another, hands-free, with Auto repeat.</span></div></div><div class="gtile" style="--h:45"><div class="gico" aria-hidden="true">🔎</div><div class="gtxt"><b>Browse</b><span>See every sentence with its translation. Tap to open it.</span></div></div><div class="gtile" style="--h:38"><div class="gico" aria-hidden="true">⚡</div><div class="gtxt"><b>Speed</b><span>Slow down or speed up the voice from 0.50x to 1.50x.</span></div></div><div class="gtile" style="--h:290"><div class="gico" aria-hidden="true">👆</div><div class="gtxt"><b>Word tap</b><span>Tap any word to see its meaning in a glass bubble and hear it spoken slowly.</span></div></div><div class="gtile" style="--h:350"><div class="gico" aria-hidden="true">🔁</div><div class="gtxt"><b>Retry mistakes</b><span>Your wrong words return together with different new words for a full test.</span></div></div></div><div class="actions"><button class="main" id="gstart" type="button">Start practicing</button></div></div>`;
+  app.innerHTML = `<div class="card guide-hero-card"><div class="guide-top"><div><span class="guide-kicker">Quick tour</span><h2 style="margin:4px 0 0">How to use Sentence Quiz</h2></div><button class="sec ico" id="gback" type="button">Back</button></div><div class="gstrip" aria-hidden="true"><span>📚</span><i>›</i><span>✏️</span><i>›</i><span>🎧</span><i>›</i><span>🔁</span><i>›</i><span>🏆</span></div><div class="ggrid"><div class="gtile" style="--h:268"><div class="gico" aria-hidden="true">📚</div><div class="gtxt"><b>Your PDFs</b><span>Pick any set from 01 to ${last} and train with its own sentence-by-sentence audio.</span></div></div><div class="gtile" style="--h:330"><div class="gico" aria-hidden="true">🎲</div><div class="gtxt"><b>Review</b><span>Mix several PDFs in one round. Select all, Clear and live search included.</span></div></div><div class="gtile" style="--h:12"><div class="gico" aria-hidden="true">🎯</div><div class="gtxt"><b>Due today</b><span>Sentences that are ready to review, on a 1 · 3 · 7 · 14 · 30 day schedule.</span></div></div><div class="gtile" style="--h:150"><div class="gico" aria-hidden="true">✏️</div><div class="gtxt"><b>Fill blanks</b><span>Type the missing words. Wrong ones come back in the retry, with new words added.</span></div></div><div class="gtile" style="--h:200"><div class="gico" aria-hidden="true">🎧</div><div class="gtxt"><b>Dictation</b><span>Listen, then type the whole sentence. Missing and extra words are marked.</span></div></div><div class="gtile" style="--h:170"><div class="gico" aria-hidden="true">🔤</div><div class="gtxt"><b>Words</b><span>The key word of each sentence. Hear it, see its meaning, then open its sentence.</span></div></div><div class="gtile" style="--h:45"><div class="gico" aria-hidden="true">🔎</div><div class="gtxt"><b>Browse</b><span>See every sentence with its translation. Tap to open it.</span></div></div><div class="gtile" style="--h:38"><div class="gico" aria-hidden="true">⚡</div><div class="gtxt"><b>Speed</b><span>Slow down or speed up the voice from 0.50x to 1.50x.</span></div></div><div class="gtile" style="--h:290"><div class="gico" aria-hidden="true">👆</div><div class="gtxt"><b>Word tap</b><span>Tap any word to see its meaning in a glass bubble and hear it spoken slowly.</span></div></div><div class="gtile" style="--h:350"><div class="gico" aria-hidden="true">🔁</div><div class="gtxt"><b>Retry mistakes</b><span>Your wrong words return together with different new words for a full test.</span></div></div></div><div class="actions"><button class="main" id="gstart" type="button">Start practicing</button></div></div>`;
   document.getElementById('gback').onclick = () => home();
   document.getElementById('gstart').onclick = () => home();
 }
@@ -1221,6 +1358,8 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 12, when: "Dec 21, 2026 \u00b7 2:32 AM", title: "Words mode", items: ["Mode now has Words instead of Read.", "Pick a PDF to see its key words in order: tap Hear for the word, Sentence to open its sentence with translation and sound."] },
+  { id: 11, when: "Dec 21, 2026 · 2:21 AM", title: "No more getting stuck in the PDF", items: ["Removed Open in browser (it left the app with no way back).", "New Share / Print button opens the phone share sheet (Print, Save to Files) while you stay inside the app."] },
   { id: 10, when: "Dec 20, 2026 · 10:44 PM", title: "PDF viewer with zoom", items: ["The original PDF now opens in a viewer with zoom in (+), zoom out (\u2212), Fit, Small, and two-finger pinch.", "New Open in browser button shows the PDF file itself, where you can use Share \u2192 Print."] },
   { id: 9, when: "Dec 20, 2026 · 10:01 PM", title: "Original is now a Mode", items: ["Settings \u2192 Mode has a new choice: Original. With it selected, tapping a PDF opens its original file inside the app.", "The separate Original PDF row in Settings was removed."] },
   { id: 8, when: "Dec 20, 2026 · 9:59 PM", title: "PDF opens inside the app", items: ["Open PDF now shows the original inside the app, with a Back button at the top and bottom (it used to leave the app with no way back)."] },
@@ -1373,6 +1512,7 @@ function startQuiz(list, label, isRetry) {
   }
   mode = label;
   if (cfg.mode === 'Browse') { clearSession(); active = false; showBrowse(list.map(x => x.s)); return; }
+  if (cfg.mode === 'Words') { clearSession(); active = false; showWords(list.map(x => x.s)); return; }
   const pick = isRetry ? shuffle(list) : shuffle(list).slice(0, cfg.mode === 'Read' ? list.length : cfg.count);
   quiz = pick.map(({ s, forced, avoid, dictOnly }) => {
     const tokens = tokenize(s.t);
@@ -1530,6 +1670,42 @@ function showBrowse(items) {
     playItem({ src: s, full: s.t });
   });
   document.getElementById('lback').onclick = () => { stopAudio(); home(); };
+  bindSpeed();
+}
+
+/* ---------- Words: the key word of every sentence ---------- */
+function sayPhrase(t) {
+  const clean = String(t || '').trim();
+  if (!clean) return;
+  if (/^[A-Za-z'\u2019]+$/.test(clean)) sayWord(clean);                // one word: slow and clear
+  else say(clean.replace(/\s*\/\s*/g, ', '));                          // phrase or "a / b": short pauses
+}
+function showWords(items) {
+  stopAudio();
+  scrollTopApp();
+  const list = items.filter(s => WORDS[s.n]).sort((a, b) => a.n - b.n);
+  const rows = list.map((s, i) => {
+    const [w, ar] = WORDS[s.n];
+    return `<div class="lrow" data-num="${s.n}" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px"><span class="num">${i + 1}</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:1.12em;line-height:1.3">${esc(w)}</div><div class="tr" dir="rtl" lang="ar">${esc(ar)}</div></div><button class="sec ico" type="button" data-ws="${i}" aria-label="Hear the word">${emoLabel('🔊', 'Hear')}</button></div><div class="actions" style="margin-top:6px"><button class="sec ico" type="button" data-wsent="${i}" aria-expanded="false">${emoLabel('📝', 'Sentence')}</button></div><div class="lpanel" id="wp${i}" style="display:none"><div style="line-height:1.55;margin:8px 0">${renderClickableSentence(s.t)}</div>${s.ar ? `<div class="tr" dir="rtl" lang="ar">${esc(s.ar)}</div>` : ''}<div class="actions"><button class="sec ico" type="button" data-wlisten="${i}">${emoLabel(EMOJI_ICONS.listen, 'Listen')}</button></div></div></div>`;
+  }).join('');
+  app.innerHTML = `<div class="card"><div class="actions" style="margin-top:0"><button class="sec ico" id="wback" type="button">Back</button><button class="sec ico" id="wall" type="button">${emoLabel('📝', 'Show all sentences')}</button></div>${speedHtml()}<div class="muted" style="margin:6px 0 12px">${list.length ? list.length + ' words. Tap Hear for the word, Sentence to see it with its translation.' : 'No words for these sentences yet.'}</div><div class="lrows">${rows}</div></div>`;
+  app.querySelectorAll('.lpanel').forEach(p => bindWordPop(p, Number(p.closest('.lrow').dataset.num) || 0));   // tap a word of the sentence -> its meaning, inside the panel
+  const setOpen = (i, open) => {
+    const p = document.getElementById('wp' + i), b = app.querySelector(`[data-wsent="${i}"]`);
+    p.style.display = open ? 'block' : 'none';
+    b.setAttribute('aria-expanded', String(open));
+    b.querySelector('.em-btn-inner > span:last-child').textContent = open ? 'Hide sentence' : 'Sentence';
+  };
+  app.querySelectorAll('[data-wsent]').forEach(b => b.onclick = () => setOpen(+b.dataset.wsent, b.getAttribute('aria-expanded') !== 'true'));
+  app.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => sayPhrase(WORDS[list[+b.dataset.ws].n][0]));
+  app.querySelectorAll('[data-wlisten]').forEach(b => b.onclick = () => { const s = list[+b.dataset.wlisten]; playItem({ src: s, full: s.t }); });
+  let allOpen = false;
+  document.getElementById('wall').onclick = () => {
+    allOpen = !allOpen;
+    list.forEach((_, i) => setOpen(i, allOpen));
+    document.querySelector('#wall .em-btn-inner > span:last-child').textContent = allOpen ? 'Hide all sentences' : 'Show all sentences';
+  };
+  document.getElementById('wback').onclick = () => { stopAudio(); home(); };
   bindSpeed();
 }
 
