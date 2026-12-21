@@ -2,7 +2,7 @@
    - App files: network first (so edits show up immediately), cache as the offline fallback.
    - Audio: cached after the first play (works offline), with Range support so Safari/iOS can seek.
    When you REPLACE an audio file, change AUDIO_CACHE (e.g. 'sq-audio-2'). New audio files need nothing. */
-const VERSION = 'sq-app-11';
+const VERSION = 'sq-app-12';
 const AUDIO_CACHE = 'sq-audio-1';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon.svg'];
 

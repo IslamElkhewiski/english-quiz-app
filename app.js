@@ -1162,6 +1162,7 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 5, when: "Dec 20, 2026 · 9:30 PM", title: "Collapsible Settings", items: ["Settings is now a drop-down: tap the title to open or close it.", "When closed it shows a one-line summary of your current choices."] },
   { id: 4, when: "Dec 20, 2026 · 9:24 PM", title: "Version note", items: ["New \"Last update\" note at the bottom of the home screen.", "New What's new list: every update with its date and what changed."] },
   { id: 3, when: "Dec 20, 2026", title: "Simple Egyptian word meanings", items: ["Word meanings rewritten in simple Egyptian Arabic.", "Sentence 99 dash fixed, so each word translates on its own."] },
   { id: 2, when: "Dec 20, 2026", title: "Missing word meanings fixed", items: ["69 words from sentences 91–110 had no meaning when tapped. Now every word in the app has one."] },
@@ -1186,6 +1187,8 @@ function showUpdates() {
 
 /* ===================== Home ===================== */
 let searchOpen = false, searchQ = '', listOpen = true;
+let settingsOpen = false;
+const settingsSummary = () => `${cfg.count} sentences · ${cfg.words} words removed · ${cfg.level} · ${cfg.mode}`;
 function fileListHtml() {
   const q = searchQ.trim().toLowerCase();
   const items = LIBRARY.map((f, i) => ({ f, i })).filter(x => !q || x.f.name.toLowerCase().includes(q) || (/^\d+$/.test(q) && x.f.sentences.some(s => String(s.n) === q)));
@@ -1215,8 +1218,19 @@ function home() {
   const n = dueList().length, acc = prog.total ? Math.round(prog.ok / prog.total * 100) : 0;
   const draft = loadSession();
   const resumeHtml = draft ? `<div class="card resume-card"><div class="resume-title">Resume last quiz?</div><div class="muted">${esc(draft.baseLabel)} · Sentence ${(draft.idx || 0) + 1} of ${draft.quiz.length}</div><div class="row"><button class="main" id="resumeYes" type="button">Continue quiz</button><button class="sec" id="resumeNo" type="button">Dismiss</button></div></div>` : '';
-  app.innerHTML = `${resumeHtml}<div class="stats"><span class="chip">🔥 Rounds <b>${prog.rounds}</b></span><span class="chip">🎯 Accuracy <b>${acc}%</b></span></div><div class="tiles"><button class="tile" id="review" type="button"><b>${emoLabel(EMOJI_ICONS.review, 'Review')}</b><span>Mix several PDFs</span></button><button class="tile alt" id="due" type="button"><b>${emoLabel(EMOJI_ICONS.due, 'Due today')}</b><span>${n} sentence${n === 1 ? '' : 's'} to review</span></button></div><div class="card"><div class="sechead"><button class="sec ico" id="arr" type="button" aria-label="Show or hide the list">${listOpen ? '▾' : '▸'}</button><h2>Your PDFs</h2><button class="sec ico" id="stg" type="button">${emoLabel(EMOJI_ICONS.search, 'Search')}</button></div><div id="sbox" style="display:${searchOpen ? 'block' : 'none'}"><input id="sq" class="field" type="search" placeholder="Search by file name…" value="${esc(searchQ)}" autocomplete="off"></div><div id="flist" style="display:${listOpen ? 'block' : 'none'}">${fileListHtml()}</div></div><div class="card"><h2>Settings</h2>${settingsHtml()}</div>`;
+  app.innerHTML = `${resumeHtml}<div class="stats"><span class="chip">🔥 Rounds <b>${prog.rounds}</b></span><span class="chip">🎯 Accuracy <b>${acc}%</b></span></div><div class="tiles"><button class="tile" id="review" type="button"><b>${emoLabel(EMOJI_ICONS.review, 'Review')}</b><span>Mix several PDFs</span></button><button class="tile alt" id="due" type="button"><b>${emoLabel(EMOJI_ICONS.due, 'Due today')}</b><span>${n} sentence${n === 1 ? '' : 's'} to review</span></button></div><div class="card"><div class="sechead"><button class="sec ico" id="arr" type="button" aria-label="Show or hide the list">${listOpen ? '▾' : '▸'}</button><h2>Your PDFs</h2><button class="sec ico" id="stg" type="button">${emoLabel(EMOJI_ICONS.search, 'Search')}</button></div><div id="sbox" style="display:${searchOpen ? 'block' : 'none'}"><input id="sq" class="field" type="search" placeholder="Search by file name…" value="${esc(searchQ)}" autocomplete="off"></div><div id="flist" style="display:${listOpen ? 'block' : 'none'}">${fileListHtml()}</div></div><div class="card"><div class="sechead" id="shead" style="cursor:pointer"><button class="sec ico" id="sarr" type="button" aria-label="Show or hide settings" aria-expanded="${settingsOpen}">${settingsOpen ? '▾' : '▸'}</button><h2>Settings</h2></div><div id="ssum" class="muted" style="margin-top:6px;display:${settingsOpen ? 'none' : 'block'}">${esc(settingsSummary())}</div><div id="sbody" style="display:${settingsOpen ? 'block' : 'none'}">${settingsHtml()}</div></div>`;
   bindSettings();
+  const sArr = document.getElementById('sarr');
+  document.getElementById('shead').onclick = () => {
+    settingsOpen = !settingsOpen;
+    document.getElementById('sbody').style.display = settingsOpen ? 'block' : 'none';
+    sArr.textContent = settingsOpen ? '▾' : '▸';
+    sArr.setAttribute('aria-expanded', String(settingsOpen));
+    const sum = document.getElementById('ssum');
+    sum.textContent = settingsSummary();
+    sum.style.display = settingsOpen ? 'none' : 'block';
+    if (!settingsOpen) closeAllDropdowns();
+  };
   bindFiles();
   app.insertAdjacentHTML('beforeend', versionFooter());
   const vb = document.getElementById('verBtn'); if (vb) { vb.onclick = showUpdates; vb.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') showUpdates(); }; }
