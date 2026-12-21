@@ -446,7 +446,7 @@ const app = document.getElementById('app');
 let sentences = [], quiz = [], idx = 0, answers = [], dictAnswers = [], rounds = [], mode = 'Full quiz', active = false;
 let cfg = { count: 10, words: 4, level: 'Advanced', mode: 'Fill blanks', auto: false };
 const HAS_TTS = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-const OPTS = { count: [5, 10, 20], words: [2, 3, 4], level: ['Beginner', 'Intermediate', 'Advanced'], mode: ['Fill blanks', 'Dictation', 'Read', 'Browse'] };
+const OPTS = { count: [5, 10, 20], words: [2, 3, 4], level: ['Beginner', 'Intermediate', 'Advanced'], mode: ['Fill blanks', 'Dictation', 'Read', 'Browse', 'Original'] };
 const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const coarse = () => !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { } };
@@ -1089,7 +1089,7 @@ function settingsHtml() {
     const opts = vals.map(v => `<button type="button" role="option" aria-selected="${String(v) === String(cur)}" class="c-dd-opt${String(v) === String(cur) ? ' selected' : ''}" data-val="${esc(String(v))}">${esc(String(v))}</button>`).join('');
     return `<div class="c-dd" id="${id}" data-value="${esc(String(cur))}"><button type="button" class="c-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="c-dd-val">${esc(String(cur))}</span><span class="c-dd-arr">▾</span></button><div class="c-dd-menu" role="listbox">${opts}</div></div>`;
   };
-  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div><div class="setitem"><span>Original PDF</span>${dd('pdf', PDF_NUMS(), pdfPick)}</div><div class="setitem"><span>View it</span><a class="sec" id="pdfopen" href="${pdfUrl(pdfPick)}" target="_blank" rel="noopener" style="display:inline-block;text-align:center;text-decoration:none">Open PDF</a></div></div><div id="pdfname" class="muted" style="margin-top:8px"></div><div id="pdfstat" class="muted" style="margin-top:2px"></div>`;
+  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div></div>`;
 }
 function bindSettings() {
   const setDdDisabled = (id, disabled) => {
@@ -1101,7 +1101,7 @@ function bindSettings() {
   };
   const sync = () => {
     const m = cfg.mode;
-    setDdDisabled('cnt', m === 'Read' || m === 'Browse');
+    setDdDisabled('cnt', m === 'Read' || m === 'Browse' || m === 'Original');
     setDdDisabled('wds', m !== 'Fill blanks');
     setDdDisabled('lvl', m !== 'Fill blanks');
   };
@@ -1111,8 +1111,7 @@ function bindSettings() {
     lvl: v => { cfg.level = v; saveCfg(); },
     mde: v => { cfg.mode = v; saveCfg(); sync(); },
     tch: v => { prog.touch = v === 'Firm' ? 'firm' : 'normal'; saveProg(); },
-    dkc: v => { prog.dark = v; saveProg(); applyDarkColor(); },
-    pdf: v => { pdfPick = v; updatePdfRow(); }
+    dkc: v => { prog.dark = v; saveProg(); applyDarkColor(); }
   };
   app.querySelectorAll('.c-dd').forEach(dd => {
     const btn = dd.querySelector('.c-dd-btn'), valEl = dd.querySelector('.c-dd-val'), menu = dd.querySelector('.c-dd-menu');
@@ -1149,9 +1148,27 @@ function bindSettings() {
     });
   });
   sync();
-  const po = document.getElementById('pdfopen');
-  if (po) po.onclick = ev => { if (po.getAttribute('aria-disabled')) ev.preventDefault(); };
-  if (settingsOpen) updatePdfRow();
+}
+
+function showPdf(n) {
+  stopAudio();
+  scrollTopApp();
+  const back = '<button class="sec" type="button" data-pback>Back</button>';
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">Original PDF ${esc(n)}</h2>${back}</div><div class="muted" style="margin:6px 0 10px">${esc(pdfTitle(n))}</div><div id="pbox" style="border-radius:12px;overflow:hidden;background:#fff"><iframe id="pframe" title="Original PDF ${esc(n)}" src="${pdfUrl(n)}" style="display:block;width:100%;height:78vh;border:0"></iframe></div><div id="pmsg" class="muted" style="margin-top:8px"></div><div style="margin-top:12px;text-align:center">${back}</div></div>`;
+  app.querySelectorAll('[data-pback]').forEach(b => { b.onclick = () => home(); });
+  if (typeof fetch !== 'function') return;
+  fetch(pdfUrl(n), { headers: { Range: 'bytes=0-0' }, cache: 'no-store' }).then(r => {
+    if (r.status !== 404) return;
+    document.getElementById('pbox').style.display = 'none';
+    document.getElementById('pmsg').textContent = 'This PDF is not in the app folder yet (add ' + pdfUrl(n) + ' on GitHub).';
+  }).catch(() => { });
+}
+function showPdfChooser(nums) {
+  stopAudio();
+  scrollTopApp();
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">Original PDFs</h2><button class="sec" id="cback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Mode is set to Original. Pick a PDF to open:</p>${nums.map(n => `<button class="item" type="button" data-pn="${esc(n)}"><span class="fnum" aria-hidden="true">${esc(n)}</span><span class="ftxt"><span class="t">${esc(pdfTitle(n))}</span></span></button>`).join('')}</div>`;
+  document.getElementById('cback').onclick = () => home();
+  app.querySelectorAll('[data-pn]').forEach(b => { b.onclick = () => showPdf(b.dataset.pn); });
 }
 
 function showGuide() {
@@ -1166,6 +1183,8 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 9, when: "Dec 20, 2026 · 10:01 PM", title: "Original is now a Mode", items: ["Settings \u2192 Mode has a new choice: Original. With it selected, tapping a PDF opens its original file inside the app.", "The separate Original PDF row in Settings was removed."] },
+  { id: 8, when: "Dec 20, 2026 · 9:59 PM", title: "PDF opens inside the app", items: ["Open PDF now shows the original inside the app, with a Back button at the top and bottom (it used to leave the app with no way back)."] },
   { id: 7, when: "Dec 20, 2026 · 9:40 PM", title: "All original PDFs added", items: ["The original PDFs for 01–11 are now in the app folder, so Settings → Original PDF opens any of them."] },
   { id: 6, when: "Dec 20, 2026 · 9:35 PM", title: "Original PDF", items: ["New Settings option: pick a PDF number, tap Open PDF, and its original file opens.", "PDFs are stored in the app folder as pdf/NN.pdf. If one is missing, the app says so."] },
   { id: 5, when: "Dec 20, 2026 · 9:30 PM", title: "Collapsible Settings", items: ["Settings is now a drop-down: tap the title to open or close it.", "When closed it shows a one-line summary of your current choices."] },
@@ -1198,27 +1217,9 @@ let settingsOpen = false;
 const pdfNumOf = (e, i) => { const m = /^(\d+)/.exec(e.name); return m ? m[1] : String(i + 1).padStart(2, '0'); };
 const PDF_NUMS = () => LIBRARY.map(pdfNumOf);
 const pdfUrl = n => 'pdf/' + n + '.pdf';
-let pdfPick = PDF_NUMS()[LIBRARY.length - 1], pdfCheckSeq = 0;
 function pdfTitle(n) {
   const i = PDF_NUMS().indexOf(n);
   return i < 0 ? '' : LIBRARY[i].name.replace(/^\d+\s*\u00b7\s*/, '');
-}
-function updatePdfRow() {
-  const a = document.getElementById('pdfopen'), st = document.getElementById('pdfstat'), nm = document.getElementById('pdfname');
-  if (!a || !st || !nm) return;
-  const n = pdfPick, seq = ++pdfCheckSeq;
-  nm.textContent = pdfTitle(n);
-  a.href = pdfUrl(n);
-  a.removeAttribute('aria-disabled');
-  a.style.opacity = '';
-  st.textContent = '';
-  if (typeof fetch !== 'function') return;
-  fetch(pdfUrl(n), { headers: { Range: 'bytes=0-0' }, cache: 'no-store' }).then(r => {
-    if (seq !== pdfCheckSeq || r.status !== 404) return;
-    a.setAttribute('aria-disabled', 'true');
-    a.style.opacity = '.45';
-    st.textContent = 'This PDF is not in the app folder yet (add ' + pdfUrl(n) + ' on GitHub).';
-  }).catch(() => { });
 }
 const settingsSummary = () => `${cfg.count} sentences · ${cfg.words} words removed · ${cfg.level} · ${cfg.mode}`;
 function fileListHtml() {
@@ -1261,7 +1262,7 @@ function home() {
     const sum = document.getElementById('ssum');
     sum.textContent = settingsSummary();
     sum.style.display = settingsOpen ? 'none' : 'block';
-    if (!settingsOpen) closeAllDropdowns(); else updatePdfRow();
+    if (!settingsOpen) closeAllDropdowns();
   };
   bindFiles();
   app.insertAdjacentHTML('beforeend', versionFooter());
@@ -1326,6 +1327,11 @@ function reviewSelect() {
 
 /* ===================== Quiz flow ===================== */
 function startQuiz(list, label, isRetry) {
+  if (cfg.mode === 'Original') {   // Original mode: open the PDF itself instead of a quiz
+    const nums = [...new Set(list.map(x => { const i = LIBRARY.findIndex(e => e.sentences.some(t => t.n === x.s.n)); return i < 0 ? null : pdfNumOf(LIBRARY[i], i); }).filter(Boolean))].sort();
+    if (nums.length === 1) return showPdf(nums[0]);
+    if (nums.length) return showPdfChooser(nums);
+  }
   mode = label;
   if (cfg.mode === 'Browse') { clearSession(); active = false; showBrowse(list.map(x => x.s)); return; }
   const pick = isRetry ? shuffle(list) : shuffle(list).slice(0, cfg.mode === 'Read' ? list.length : cfg.count);

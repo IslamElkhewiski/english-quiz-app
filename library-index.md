@@ -22,7 +22,7 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 
 1. Add the new entry at the end of `LIBRARY` in `app.js` (name, `tr`, `audio`, `sentences` – numbers continue from the last one).
 2. Put the recording in `audio/` with the same number (`audio/12.mp3`).
-2b. Put the original PDF in `pdf/` with the same number (`pdf/12.pdf`) so Settings → Original PDF can open it.
+2b. Put the original PDF in `pdf/` with the same number (`pdf/12.pdf`) so Mode → Original can open it.
 3. Add its row to the table above.
 4. Bump `LIB_VERSION` in `app.js` (so old saved sessions are not resumed) and `VERSION` in `sw.js` (so phones fetch the new files).
 5. If you REPLACE an existing audio file, also change `AUDIO_CACHE` in `sw.js` (e.g. `sq-audio-2`).
@@ -32,6 +32,6 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 
 ## Original PDFs inside the app (`pdf/NN.pdf`)
 
-All 11 original PDFs are stored in the `pdf/` folder next to `app.js`, named by their number (`pdf/01.pdf` … `pdf/11.pdf`). Settings → Original PDF opens them.
+All 11 original PDFs are stored in the `pdf/` folder next to `app.js`, named by their number (`pdf/01.pdf` … `pdf/11.pdf`). Set Settings → Mode → **Original**, then tap a PDF in the list to open its original file inside the app.
 Files uploaded for 01–03 and 10 had slightly different names than the first ones listed in the table above (`Everyday_Spoken_Routine___Part_1__Items_1_10_.pdf`, `…Part_2__Items_11_20_.pdf`, `…Part_3__Items_21_30_.pdf`, `10.pdf`); they are the same PDFs, now stored under the numbers.
 For every new PDF, also save its original as `pdf/NN.pdf` (checklist step 2b).
