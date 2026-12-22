@@ -712,7 +712,7 @@ function pickVoice() {
 }
 if (HAS_TTS && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', refreshVoices);
 
-function say(text, done) {
+function say(text) {
   if (!HAS_TTS || !text) return;
   try {
     speechSynthesis.cancel();
@@ -721,7 +721,6 @@ function say(text, done) {
     if (v) u.voice = v;
     u.lang = v ? v.lang : 'en-US';
     u.rate = voiceCfg.rate;
-    if (done) u.onend = done;
     speechSynthesis.speak(u);
   } catch (e) { }
 }
@@ -960,7 +959,7 @@ function playItem(q) {
   const tok = audioTok, a = getAu(), [s, e] = q.src.a;
   const startPos = Math.max(0, s - 0.15, Math.min(q.src.pe || 0, s));   // never start inside the previous sentence
   a.muted = false;
-  const fallback = () => { if (tok === audioTok) say(q.full, q.done); };
+  const fallback = () => { if (tok === audioTok) say(q.full); };
   const begin = () => {
     if (tok !== audioTok) return;
     const canSeek = !!(a.seekable && a.seekable.length && a.seekable.end(a.seekable.length - 1) >= e - 0.1);
@@ -986,7 +985,7 @@ function playItem(q) {
           if (tok !== audioTok || a.paused || a.currentTime >= e) {
             clearInterval(audioTimer);
             audioTimer = null;
-            if (tok === audioTok) { try { a.pause(); } catch (err) { } if (q.done && a.currentTime >= e) q.done(); }
+            if (tok === audioTok) { try { a.pause(); } catch (err) { } }
           }
         }, 25);
       }).catch(fallback);
@@ -1359,7 +1358,6 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
-  { id: 14, when: "Dec 21, 2026", title: "Words from your recording", items: ["In Words mode, Hear now plays many words of PDF 01 from your own recording."] },
   { id: 13, when: "Dec 21, 2026", title: "Faster and smoother", items: ["Scrolling and taps are lighter on the phone.", "On a slow connection the app opens from the saved copy."] },
   { id: 12, when: "Dec 21, 2026 \u00b7 2:32 AM", title: "Words mode", items: ["Mode now has Words instead of Read.", "Pick a PDF to see its key words in order: tap Hear for the word, Sentence to open its sentence with translation and sound."] },
   { id: 11, when: "Dec 21, 2026 · 2:21 AM", title: "No more getting stuck in the PDF", items: ["Removed Open in browser (it left the app with no way back).", "New Share / Print button opens the phone share sheet (Print, Save to Files) while you stay inside the app."] },
@@ -1683,32 +1681,6 @@ function sayPhrase(t) {
   if (/^[A-Za-z'\u2019]+$/.test(clean)) sayWord(clean);                // one word: slow and clear
   else say(clean.replace(/\s*\/\s*/g, ', '));                          // phrase or "a / b": short pauses
 }
-// Words cut from the recording (seconds), keyed by sentence number then by the part of the WORDS entry. Parts not listed use the phone voice.
-const WORD_CLIPS = {
-  1: { episode: [1.54, 2.09], routine: [7.25, 7.82] },
-  2: { 'wake up': [9.86, 10.36], 'alarm clock rings': [11.99, 13.46] },
-  3: { 'the sun comes in through the window': [20.06, 21.86] },
-  4: { 'lie in bed': [29.05, 29.72] },
-  5: { ceiling: [34.49, 35.25], blanket: [35.93, 36.77] },
-  6: { 'stretch a little': [40.69, 41.79] },
-  7: { 'sit up': [46.45, 46.91], 'stand up': [48.3, 49.15] },
-  9: { 'make the bed': [59.38, 60.2] }
-};
-function hearWord(item) {
-  const text = WORDS[item.n][0], clips = WORD_CLIPS[item.n];
-  if (!clips || !item.u) { sayPhrase(text); return; }
-  const parts = text.split('/').map(p => p.trim());
-  const play = i => {
-    if (i >= parts.length) return;
-    const p = parts[i], c = clips[p.toLowerCase()];
-    let tok = 0;
-    const next = () => setTimeout(() => { if (tok === audioTok) play(i + 1); }, 350);
-    if (c) playItem({ src: { u: item.u, a: c, pe: c[0] }, full: p, done: next });
-    else { stopAudio(); say(p, next); }
-    tok = audioTok;
-  };
-  play(0);
-}
 function showWords(items) {
   stopAudio();
   scrollTopApp();
@@ -1726,7 +1698,7 @@ function showWords(items) {
     b.querySelector('.em-btn-inner > span:last-child').textContent = open ? 'Hide sentence' : 'Sentence';
   };
   app.querySelectorAll('[data-wsent]').forEach(b => b.onclick = () => setOpen(+b.dataset.wsent, b.getAttribute('aria-expanded') !== 'true'));
-  app.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => hearWord(list[+b.dataset.ws]));
+  app.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => sayPhrase(WORDS[list[+b.dataset.ws].n][0]));
   app.querySelectorAll('[data-wlisten]').forEach(b => b.onclick = () => { const s = list[+b.dataset.wlisten]; playItem({ src: s, full: s.t }); });
   let allOpen = false;
   document.getElementById('wall').onclick = () => {
