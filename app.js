@@ -712,7 +712,13 @@ function pickVoice() {
 }
 if (HAS_TTS && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', refreshVoices);
 
+// Sentences without a recording use the app voice (own key, or the shared voice file); otherwise the phone voice.
 function say(text) {
+  if (!text) return;
+  if (hasAppVoice(text)) { elevenSay(text, () => phoneSay(text)); return; }
+  phoneSay(text);
+}
+function phoneSay(text) {
   if (!HAS_TTS || !text) return;
   try {
     speechSynthesis.cancel();
@@ -731,11 +737,13 @@ const ELEVEN_API = 'https://api.elevenlabs.io/v1/';
 function elevenCfg() { try { return JSON.parse(localStorage.getItem(ELEVEN_KEY)) || {}; } catch (e) { return {}; } }
 const elevenOn = () => { const c = elevenCfg(); return !!(c.key && c.voice); };
 /* Shared voice: voice-words.json (made with the owner's key) lets anyone hear the Words list in the same voice, with no key. */
-let sharedVoice = null;
+let sharedVoice = null, sharedAll = false;
+// "All sentences": the app voice replaces the recordings too (the recordings stay, and are used if the voice fails).
+const appVoiceForAll = t => (elevenOn() ? !!elevenCfg().all : sharedAll && hasAppVoice(t));
 const voiceKey = t => String(t).toLowerCase().replace(/\.+$/, '').trim();
 const phraseText = t => String(t || '').trim().replace(/\s*\/\s*/g, '. ');
 function loadSharedVoice() {
-  fetch('voice-words.json').then(r => (r.ok ? r.json() : null)).then(d => { if (d && d.clips) sharedVoice = d.clips; }).catch(() => { });
+  fetch('voice-words.json').then(r => (r.ok ? r.json() : null)).then(d => { if (d && d.clips) { sharedVoice = d.clips; sharedAll = !!d.all; } }).catch(() => { });
 }
 const hasAppVoice = t => elevenOn() || !!(sharedVoice && sharedVoice[voiceKey(t)]);
 async function voiceBlob(text) {
@@ -745,14 +753,16 @@ async function voiceBlob(text) {
   return new Blob([bytes], { type: 'audio/mpeg' });
 }
 async function makeVoiceFile(progress, alive) {
-  const texts = [...new Set(Object.values(WORDS).map(w => phraseText(w[0])))], clips = {};
+  const all = !!elevenCfg().all;
+  const spokenSentences = LIBRARY.filter(e => all || !e.audio).flatMap(e => e.sentences.map(s => s.t));
+  const texts = [...new Set(Object.values(WORDS).map(w => phraseText(w[0])).concat(spokenSentences))], clips = {};
   for (let i = 0; i < texts.length; i++) {
     if (!alive()) return null;
     progress(i + 1, texts.length);
     const blob = await elevenBlob(texts[i]);   // already saved words are not charged again
     clips[voiceKey(texts[i])] = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(blob); });
   }
-  return new File([JSON.stringify({ by: 'ElevenLabs', clips })], 'voice-words.json', { type: 'application/json' });
+  return new File([JSON.stringify({ by: 'ElevenLabs', all, clips })], 'voice-words.json', { type: 'application/json' });
 }
 function saveVoiceFile(file) {
   if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => { }); return; }
@@ -765,7 +775,7 @@ async function elevenBlob(text) {
   const c = elevenCfg(), id = 'https://tts.local/' + c.voice + '/' + encodeURIComponent(text);
   let store = null;
   try { store = await caches.open(ELEVEN_CACHE); const hit = await store.match(id); if (hit) return await hit.blob(); } catch (e) { }
-  const r = await fetch(ELEVEN_API + 'text-to-speech/' + encodeURIComponent(c.voice), {
+  const r = await fetch(ELEVEN_API + 'text-to-speech/' + encodeURIComponent(c.voice) + '?output_format=mp3_44100_64', {   // smaller files
     method: 'POST', headers: { 'xi-api-key': c.key, 'Content-Type': 'application/json' },
     body: JSON.stringify({ text, model_id: 'eleven_flash_v2_5' })
   });
@@ -786,7 +796,7 @@ function elevenSay(text, fallback) {
     a.muted = false;
     a.dataset.src = 'tts';
     a.src = elevenUrl;
-    a.playbackRate = voiceCfg.rate;
+    a.defaultPlaybackRate = a.playbackRate = voiceCfg.rate;   // loading a new file resets the rate to the default one
     return a.play();
   }).catch(err => { if (tok === audioTok) fallback(err); });
 }
@@ -804,13 +814,14 @@ function showVoiceSetup() {
   stopAudio();
   scrollTopApp();
   const c = elevenCfg();
-  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words are spoken with your ElevenLabs voice. The key stays on this device only.</p><div id="eguide"></div><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p><h2 style="margin:18px 0 6px">Share my voice</h2><p class="muted" style="margin:0 0 10px">Makes one file with the Words list in your voice. Upload it next to app.js so everyone hears it. Voice by ElevenLabs (elevenlabs.io).</p><div class="actions"><button class="main" id="emake" type="button">Make voice file</button><button class="sec" id="esave" type="button" style="display:none">Save voice-words.json</button></div><p class="muted" id="emsg2" role="status"></p></div>`;
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words, and sentences without a recording, are spoken with your ElevenLabs voice. The key stays on this device only.</p><div id="eguide"></div><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><label style="display:flex;align-items:center;gap:10px;margin:12px 0;font-weight:700"><input type="checkbox" id="eall" style="width:22px;height:22px"${c.all ? ' checked' : ''}> Use this voice for all sentences</label><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p><h2 style="margin:18px 0 6px">Share my voice</h2><p class="muted" style="margin:0 0 10px">Makes one file with the Words list, and any sentences that have no recording, in your voice. Upload it next to app.js so everyone hears it. Voice by ElevenLabs (elevenlabs.io).</p><div class="actions"><button class="main" id="emake" type="button">Make voice file</button><button class="sec" id="esave" type="button" style="display:none">Save voice-words.json</button></div><p class="muted" id="emsg2" role="status"></p></div>`;
   const $ = id => document.getElementById(id), msg = t => { $('emsg').textContent = t; };
   const save = () => {
     const o = $('evoice').selectedOptions[0];
-    if (o) safeSetStorage(ELEVEN_KEY, JSON.stringify({ key: $('ekey').value.trim(), voice: o.value, name: o.textContent }));
+    if (o) safeSetStorage(ELEVEN_KEY, JSON.stringify({ key: $('ekey').value.trim(), voice: o.value, name: o.textContent, all: $('eall').checked }));
   };
   $('eback').onclick = () => home();
+  $('eall').onchange = () => { safeSetStorage(ELEVEN_KEY, JSON.stringify(Object.assign(elevenCfg(), { all: $('eall').checked }))); msg($('eall').checked ? 'All sentences use this voice.' : 'Sentences use your recordings.'); };
   $('eload').onclick = () => {
     const key = $('ekey').value.trim();
     if (!key) return msg('Paste your API key first.');
@@ -841,7 +852,7 @@ function showVoiceSetup() {
     if (!elevenOn()) { out.textContent = 'Load voices and choose one first.'; return; }
     btn.disabled = true;
     try {
-      const file = await makeVoiceFile((i, n) => { out.textContent = 'Word ' + i + ' of ' + n; }, () => btn.isConnected);
+      const file = await makeVoiceFile((i, n) => { out.textContent = 'Item ' + i + ' of ' + n; }, () => btn.isConnected);
       if (!file) return;
       out.textContent = 'Ready. Tap Save.';
       $('esave').style.display = '';
@@ -1085,9 +1096,10 @@ function stopAudio() {
   if (HAS_TTS) { try { speechSynthesis.cancel(); } catch (e) { } }
 }
 
-function playItem(q) {
+function playItem(q, recordingOnly) {
   const url = q.src && q.src.u;
   stopAudio();
+  if (!recordingOnly && url && q.src.a && appVoiceForAll(q.full)) { elevenSay(q.full, () => playItem(q, true)); return; }
   if (!(url && q.src.a)) { say(q.full); return; }
   const tok = audioTok, a = getAu(), [s, e] = q.src.a;
   const startPos = Math.max(0, s - 0.15, Math.min(q.src.pe || 0, s));   // never start inside the previous sentence
@@ -1527,6 +1539,8 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 20, when: "Dec 21, 2026", title: "One voice everywhere", items: ["App voice has a new choice: use this voice for all sentences. Your recordings stay."] },
+  { id: 19, when: "Dec 21, 2026", title: "PDFs without a recording", items: ["A new PDF can be added without audio: the app voice reads its sentences.", "Speed now works with the app voice."] },
   { id: 18, when: "Dec 21, 2026", title: "Arabic help and shared voice", items: ["How to use and the App voice guide now have an Arabic button, with new cards for the latest features.", "You can make a voice file so everyone hears the Words list in the same voice."] },
   { id: 17, when: "Dec 21, 2026", title: "New open and close buttons", items: ["New animated arrows for the lists.", "The phone Voice list is hidden while App voice is on."] },
   { id: 16, when: "Dec 21, 2026", title: "App voice guide", items: ["App voice screen now explains, step by step, how to get your own key."] },
@@ -1859,7 +1873,7 @@ function phonePhrase(t) {
   const clean = String(t || '').trim();
   if (!clean) return;
   if (/^[A-Za-z'\u2019]+$/.test(clean)) sayWord(clean);                // one word: slow and clear
-  else say(clean.replace(/\s*\/\s*/g, ', '));                          // phrase or "a / b": short pauses
+  else phoneSay(clean.replace(/\s*\/\s*/g, ', '));                          // phrase or "a / b": short pauses
 }
 function showWords(items) {
   stopAudio();
