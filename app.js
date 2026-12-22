@@ -724,11 +724,89 @@ function say(text) {
     speechSynthesis.speak(u);
   } catch (e) { }
 }
+/* ===================== App voice (ElevenLabs) for single words and Words mode ===================== */
+// The key is typed by the user and stays on this device. It is never written in the code.
+const ELEVEN_KEY = 'sentencequiz-eleven', ELEVEN_CACHE = 'tts-words';   // cache name must not start with "sq-" (sw.js deletes those)
+const ELEVEN_API = 'https://api.elevenlabs.io/v1/';
+function elevenCfg() { try { return JSON.parse(localStorage.getItem(ELEVEN_KEY)) || {}; } catch (e) { return {}; } }
+const elevenOn = () => { const c = elevenCfg(); return !!(c.key && c.voice); };
+async function elevenBlob(text) {
+  const c = elevenCfg(), id = 'https://tts.local/' + c.voice + '/' + encodeURIComponent(text);
+  let store = null;
+  try { store = await caches.open(ELEVEN_CACHE); const hit = await store.match(id); if (hit) return await hit.blob(); } catch (e) { }
+  const r = await fetch(ELEVEN_API + 'text-to-speech/' + encodeURIComponent(c.voice), {
+    method: 'POST', headers: { 'xi-api-key': c.key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, model_id: 'eleven_flash_v2_5' })
+  });
+  if (!r.ok) throw new Error('ElevenLabs error ' + r.status);
+  const blob = await r.blob();
+  try { if (store) await store.put(id, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } })); } catch (e) { }
+  return blob;
+}
+let elevenUrl = null;
+function elevenSay(text, fallback) {
+  stopAudio();
+  const tok = audioTok;
+  return elevenBlob(text).then(blob => {
+    if (tok !== audioTok) return;
+    const a = getAu();
+    if (elevenUrl) URL.revokeObjectURL(elevenUrl);
+    elevenUrl = URL.createObjectURL(blob);
+    a.muted = false;
+    a.dataset.src = 'tts';
+    a.src = elevenUrl;
+    a.playbackRate = voiceCfg.rate;
+    return a.play();
+  }).catch(err => { if (tok === audioTok) fallback(err); });
+}
+function showVoiceSetup() {
+  stopAudio();
+  scrollTopApp();
+  const c = elevenCfg();
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words are spoken with your ElevenLabs voice. The key stays on this device only.</p><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p></div>`;
+  const $ = id => document.getElementById(id), msg = t => { $('emsg').textContent = t; };
+  const save = () => {
+    const o = $('evoice').selectedOptions[0];
+    if (o) safeSetStorage(ELEVEN_KEY, JSON.stringify({ key: $('ekey').value.trim(), voice: o.value, name: o.textContent }));
+  };
+  $('eback').onclick = () => home();
+  $('eload').onclick = () => {
+    const key = $('ekey').value.trim();
+    if (!key) return msg('Paste your API key first.');
+    msg('Loading…');
+    fetch(ELEVEN_API + 'voices', { headers: { 'xi-api-key': key } })
+      .then(r => { if (!r.ok) throw new Error('ElevenLabs error ' + r.status); return r.json(); })
+      .then(d => {
+        const sel = $('evoice');
+        sel.innerHTML = d.voices.map(v => `<option value="${esc(v.voice_id)}">${esc(v.name)}</option>`).join('');
+        if (d.voices.some(v => v.voice_id === c.voice)) sel.value = c.voice;
+        sel.style.display = 'block';
+        sel.onchange = () => { save(); msg('Saved. Tap Test to hear it.'); };
+        save();
+        msg('Choose a voice, then tap Test.');
+      })
+      .catch(e => msg('Could not load voices. ' + e.message));
+  };
+  $('etest').onclick = () => {
+    if (!elevenOn()) return msg('Load voices first.');
+    unlockAudio();
+    msg('Loading…');
+    let failed = false;
+    elevenSay('Episode. Routine.', e => { failed = true; msg('Test failed. ' + e.message); }).then(() => { if (!failed) msg('Saved.'); });
+  };
+  $('eoff').onclick = () => { try { localStorage.removeItem(ELEVEN_KEY); } catch (e) { } showVoiceSetup(); };
+}
+
 function sayWord(text) {
   if (!HAS_TTS || !text) return;
   const clean = String(text).trim().toLowerCase().replace(/^[^a-z0-9\u00e0-\u00ff']+|[^a-z0-9\u00e0-\u00ff']+$/g, '');
   if (!clean) return;
   const spoken = WORD_SPOKEN_ALIAS[clean] || clean;
+  if (elevenOn()) { elevenSay(spoken, () => phoneWord(clean, spoken)); return; }
+  phoneWord(clean, spoken);
+}
+function phoneWord(clean, spoken) {
+  if (!HAS_TTS) return;
   clearTimeout(wordSayTimer);
   wordSayTimer = setTimeout(() => {
     try {
@@ -1218,7 +1296,7 @@ function settingsHtml() {
     const opts = vals.map(v => `<button type="button" role="option" aria-selected="${String(v) === String(cur)}" class="c-dd-opt${String(v) === String(cur) ? ' selected' : ''}" data-val="${esc(String(v))}">${esc(String(v))}</button>`).join('');
     return `<div class="c-dd" id="${id}" data-value="${esc(String(cur))}"><button type="button" class="c-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="c-dd-val">${esc(String(cur))}</span><span class="c-dd-arr">▾</span></button><div class="c-dd-menu" role="listbox">${opts}</div></div>`;
   };
-  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div><div class="setitem"><span>Voice</span>${dd('vce', voices.map(x => x[0]), voiceNow)}</div></div>`;
+  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div><div class="setitem"><span>Voice</span>${dd('vce', voices.map(x => x[0]), voiceNow)}</div></div><div class="actions"><button class="sec ico" id="elv" type="button">App voice (ElevenLabs)</button></div>`;
 }
 function bindSettings() {
   const setDdDisabled = (id, disabled) => {
@@ -1277,6 +1355,7 @@ function bindSettings() {
       };
     });
   });
+  document.getElementById('elv').onclick = () => showVoiceSetup();
   sync();
 }
 
@@ -1373,6 +1452,7 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 15, when: "Dec 21, 2026", title: "App voice", items: ["Settings has App voice (ElevenLabs): your own key, one voice for words, saved on the phone after the first play."] },
   { id: 14, when: "Dec 21, 2026", title: "Choose the voice", items: ["New Voice list in Settings: pick the phone voice used by Hear."] },
   { id: 13, when: "Dec 21, 2026", title: "Faster and smoother", items: ["Scrolling and taps are lighter on the phone.", "On a slow connection the app opens from the saved copy."] },
   { id: 12, when: "Dec 21, 2026 \u00b7 2:32 AM", title: "Words mode", items: ["Mode now has Words instead of Read.", "Pick a PDF to see its key words in order: tap Hear for the word, Sentence to open its sentence with translation and sound."] },
@@ -1692,6 +1772,11 @@ function showBrowse(items) {
 
 /* ---------- Words: the key word of every sentence ---------- */
 function sayPhrase(t) {
+  const whole = String(t || '').trim();
+  if (whole && elevenOn()) { elevenSay(whole.replace(/\s*\/\s*/g, '. '), () => phonePhrase(whole)); return; }
+  phonePhrase(whole);
+}
+function phonePhrase(t) {
   const clean = String(t || '').trim();
   if (!clean) return;
   if (/^[A-Za-z'\u2019]+$/.test(clean)) sayWord(clean);                // one word: slow and clear
