@@ -1358,6 +1358,7 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 13, when: "Dec 21, 2026", title: "Faster and smoother", items: ["Scrolling and taps are lighter on the phone.", "On a slow connection the app opens from the saved copy."] },
   { id: 12, when: "Dec 21, 2026 \u00b7 2:32 AM", title: "Words mode", items: ["Mode now has Words instead of Read.", "Pick a PDF to see its key words in order: tap Hear for the word, Sentence to open its sentence with translation and sound."] },
   { id: 11, when: "Dec 21, 2026 · 2:21 AM", title: "No more getting stuck in the PDF", items: ["Removed Open in browser (it left the app with no way back).", "New Share / Print button opens the phone share sheet (Print, Save to Files) while you stay inside the app."] },
   { id: 10, when: "Dec 20, 2026 · 10:44 PM", title: "PDF viewer with zoom", items: ["The original PDF now opens in a viewer with zoom in (+), zoom out (\u2212), Fit, Small, and two-finger pinch.", "New Open in browser button shows the PDF file itself, where you can use Share \u2192 Print."] },

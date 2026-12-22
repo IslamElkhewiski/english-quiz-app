@@ -2,7 +2,7 @@
    - App files: network first (so edits show up immediately), cache as the offline fallback.
    - Audio: cached after the first play (works offline), with Range support so Safari/iOS can seek.
    When you REPLACE an audio file, change AUDIO_CACHE (e.g. 'sq-audio-2'). New audio files need nothing. */
-const VERSION = 'sq-app-19';
+const VERSION = 'sq-app-20';
 const AUDIO_CACHE = 'sq-audio-1';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon.svg'];
 
@@ -24,23 +24,25 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     if (/\/audio\/[^/]+\.(mp3|mp4|m4a|wav|ogg)$/i.test(url.pathname)) e.respondWith(audioResponse(req));
-    else e.respondWith(networkFirst(req));
+    else e.respondWith(networkFirst(e));
   } else if (/(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
     e.respondWith(staleWhileRevalidate(req));
   }
 });
 
-async function networkFirst(req) {
-  const cache = await caches.open(VERSION);
-  try {
-    const res = await fetch(req, { cache: 'no-cache' });
-    if (res && res.status === 200) cache.put(req, res.clone());
+const NET_WAIT = 2500;   // slow connection: open from the cache after this, and keep updating it in the background
+
+async function networkFirst(e) {
+  const req = e.request;
+  const net = caches.open(VERSION).then(cache => {
+    const res = fetch(req, { cache: 'no-cache' });
+    e.waitUntil(res.then(r => (r.status === 200 ? cache.put(req, r.clone()) : null)).catch(() => { }));
     return res;
-  } catch (err) {
-    const hit = (await cache.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await cache.match('index.html') : null);
-    if (hit) return hit;
-    throw err;
-  }
+  });
+  const cache = await caches.open(VERSION);
+  const hit = (await cache.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await cache.match('index.html') : null);
+  if (!hit) return net;
+  return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(() => ok(hit), NET_WAIT))]);
 }
 
 async function staleWhileRevalidate(req) {
