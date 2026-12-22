@@ -730,6 +730,37 @@ const ELEVEN_KEY = 'sentencequiz-eleven', ELEVEN_CACHE = 'tts-words';   // cache
 const ELEVEN_API = 'https://api.elevenlabs.io/v1/';
 function elevenCfg() { try { return JSON.parse(localStorage.getItem(ELEVEN_KEY)) || {}; } catch (e) { return {}; } }
 const elevenOn = () => { const c = elevenCfg(); return !!(c.key && c.voice); };
+/* Shared voice: voice-words.json (made with the owner's key) lets anyone hear the Words list in the same voice, with no key. */
+let sharedVoice = null;
+const voiceKey = t => String(t).toLowerCase().replace(/\.+$/, '').trim();
+const phraseText = t => String(t || '').trim().replace(/\s*\/\s*/g, '. ');
+function loadSharedVoice() {
+  fetch('voice-words.json').then(r => (r.ok ? r.json() : null)).then(d => { if (d && d.clips) sharedVoice = d.clips; }).catch(() => { });
+}
+const hasAppVoice = t => elevenOn() || !!(sharedVoice && sharedVoice[voiceKey(t)]);
+async function voiceBlob(text) {
+  if (elevenOn()) return elevenBlob(text);
+  const bin = atob(sharedVoice[voiceKey(text)]), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: 'audio/mpeg' });
+}
+async function makeVoiceFile(progress, alive) {
+  const texts = [...new Set(Object.values(WORDS).map(w => phraseText(w[0])))], clips = {};
+  for (let i = 0; i < texts.length; i++) {
+    if (!alive()) return null;
+    progress(i + 1, texts.length);
+    const blob = await elevenBlob(texts[i]);   // already saved words are not charged again
+    clips[voiceKey(texts[i])] = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(blob); });
+  }
+  return new File([JSON.stringify({ by: 'ElevenLabs', clips })], 'voice-words.json', { type: 'application/json' });
+}
+function saveVoiceFile(file) {
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => { }); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
+  a.click();
+}
 async function elevenBlob(text) {
   const c = elevenCfg(), id = 'https://tts.local/' + c.voice + '/' + encodeURIComponent(text);
   let store = null;
@@ -747,7 +778,7 @@ let elevenUrl = null;
 function elevenSay(text, fallback) {
   stopAudio();
   const tok = audioTok;
-  return elevenBlob(text).then(blob => {
+  return voiceBlob(text).then(blob => {
     if (tok !== audioTok) return;
     const a = getAu();
     if (elevenUrl) URL.revokeObjectURL(elevenUrl);
@@ -759,11 +790,21 @@ function elevenSay(text, fallback) {
     return a.play();
   }).catch(err => { if (tok === audioTok) fallback(err); });
 }
+let guideLang = 'en';
+const VOICE_GUIDE = {
+  en: "<ol style=\"line-height:1.8;padding-left:22px\"><li>Open <b>elevenlabs.io</b> in your browser and create a free account.</li><li>Open the menu, tap <b>Developers</b>, then <b>API Keys</b>.</li><li>Tap <b>Create API Key</b> and give it any name, for example “Sentence Quiz”.</li><li>Keep <b>Restrict Key</b> on.</li><li>Find <b>Text to Speech</b> and choose <b>Access</b>.</li><li>Find <b>Voices</b> and choose <b>Read</b>.</li><li>Leave everything else on <b>No Access</b>.</li><li>Tap <b>Create Key</b> and copy the key right away. It is shown only once.</li><li>Come back to this screen, paste the key in the box and tap <b>Load voices</b>.</li><li>Choose a voice, then tap <b>Test</b>.</li></ol><p><b>Good to know</b></p><ul style=\"line-height:1.8;padding-left:22px\"><li>Your key is like a password. Do not send it to anyone.</li><li>Each person uses their own account and their own free credits.</li><li>A word needs internet the first time. After that it is saved on your phone.</li><li>If something goes wrong, the app uses the phone voice.</li><li>“No Permissions Selected” means you skipped steps 5 and 6. Tap Cancel and set them.</li><li>Error 401: check that you copied the whole key and set steps 5 and 6.</li><li>If one voice does not work on the free plan, try another one.</li></ul>",
+  ar: "<ol><li>افتح <b>elevenlabs.io</b> من المتصفح واعمل حساب مجاني.</li><li>من القايمة افتح <b>Developers</b> ثم <b>API Keys</b>.</li><li>دوس <b>Create API Key</b> واكتب أي اسم، مثلا <b>Sentence Quiz</b>.</li><li>سيب <b>Restrict Key</b> شغال.</li><li>في <b>Text to Speech</b> اختار <b>Access</b>.</li><li>في <b>Voices</b> اختار <b>Read</b>.</li><li>سيب الباقي كله على <b>No Access</b>.</li><li>دوس <b>Create Key</b> وانسخ المفتاح فورا، لأنه بيظهر مرة واحدة بس.</li><li>ارجع للشاشة دي، الصق المفتاح ودوس <b>Load voices</b>.</li><li>اختار الصوت ودوس <b>Test</b>.</li></ol><p><b>خد بالك</b></p><ul><li>المفتاح زي كلمة السر، ما تبعتوش لأي حد.</li><li>كل شخص بيستخدم حسابه ورصيده.</li><li>كل كلمة محتاجة نت أول مرة بس، وبعدها بتتحفظ على الموبايل.</li><li>لو حصل أي خطأ، التطبيق بيرجع لصوت الموبايل.</li><li>لو ظهرت <b>No Permissions Selected</b> دوس Cancel وظبط الخطوتين 5 و 6.</li><li>لو ظهر <b>error 401</b> اتأكد إنك نسخت المفتاح كله وظبطت الخطوتين 5 و 6.</li><li>لو صوت معين ما اشتغلش في الخطة المجانية، جرب غيره.</li></ul>"
+};
+function renderVoiceGuide(open) {
+  const box = document.getElementById('eguide'), ar = guideLang === 'ar';
+  box.innerHTML = `<details style="margin:0 0 14px"${open ? ' open' : ''}><summary style="cursor:pointer;font-weight:700">How to use this (step by step)</summary><div class="actions"><button class="sec ico" type="button" id="elang">${ar ? 'English' : 'العربية'}</button></div><div class="vguide${ar ? ' ar' : ''}" dir="${ar ? 'rtl' : 'ltr'}" lang="${guideLang}">${VOICE_GUIDE[guideLang]}</div></details>`;
+  document.getElementById('elang').onclick = () => { guideLang = ar ? 'en' : 'ar'; renderVoiceGuide(true); };
+}
 function showVoiceSetup() {
   stopAudio();
   scrollTopApp();
   const c = elevenCfg();
-  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words are spoken with your ElevenLabs voice. The key stays on this device only.</p><details style="margin:0 0 14px"><summary style="cursor:pointer;font-weight:700">How to use this (step by step)</summary><ol style="line-height:1.8;padding-left:22px"><li>Open <b>elevenlabs.io</b> in your browser and create a free account.</li><li>Open the menu, tap <b>Developers</b>, then <b>API Keys</b>.</li><li>Tap <b>Create API Key</b> and give it any name, for example “Sentence Quiz”.</li><li>Keep <b>Restrict Key</b> on.</li><li>Find <b>Text to Speech</b> and choose <b>Access</b>.</li><li>Find <b>Voices</b> and choose <b>Read</b>.</li><li>Leave everything else on <b>No Access</b>.</li><li>Tap <b>Create Key</b> and copy the key right away. It is shown only once.</li><li>Come back to this screen, paste the key in the box and tap <b>Load voices</b>.</li><li>Choose a voice, then tap <b>Test</b>.</li></ol><p><b>Good to know</b></p><ul style="line-height:1.8;padding-left:22px"><li>Your key is like a password. Do not send it to anyone.</li><li>Each person uses their own account and their own free credits.</li><li>A word needs internet the first time. After that it is saved on your phone.</li><li>If something goes wrong, the app uses the phone voice.</li><li>“No Permissions Selected” means you skipped steps 5 and 6. Tap Cancel and set them.</li><li>Error 401: check that you copied the whole key and set steps 5 and 6.</li><li>If one voice does not work on the free plan, try another one.</li></ul></details><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p></div>`;
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words are spoken with your ElevenLabs voice. The key stays on this device only.</p><div id="eguide"></div><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p><h2 style="margin:18px 0 6px">Share my voice</h2><p class="muted" style="margin:0 0 10px">Makes one file with the Words list in your voice. Upload it next to app.js so everyone hears it. Voice by ElevenLabs (elevenlabs.io).</p><div class="actions"><button class="main" id="emake" type="button">Make voice file</button><button class="sec" id="esave" type="button" style="display:none">Save voice-words.json</button></div><p class="muted" id="emsg2" role="status"></p></div>`;
   const $ = id => document.getElementById(id), msg = t => { $('emsg').textContent = t; };
   const save = () => {
     const o = $('evoice').selectedOptions[0];
@@ -794,6 +835,20 @@ function showVoiceSetup() {
     let failed = false;
     elevenSay('Episode. Routine.', e => { failed = true; msg('Test failed. ' + e.message); }).then(() => { if (!failed) msg('Saved.'); });
   };
+  renderVoiceGuide(false);
+  $('emake').onclick = async () => {
+    const out = $('emsg2'), btn = $('emake');
+    if (!elevenOn()) { out.textContent = 'Load voices and choose one first.'; return; }
+    btn.disabled = true;
+    try {
+      const file = await makeVoiceFile((i, n) => { out.textContent = 'Word ' + i + ' of ' + n; }, () => btn.isConnected);
+      if (!file) return;
+      out.textContent = 'Ready. Tap Save.';
+      $('esave').style.display = '';
+      $('esave').onclick = () => saveVoiceFile(file);
+    } catch (e) { out.textContent = 'Stopped. ' + e.message + '. Tap Make again to continue.'; }
+    btn.disabled = false;
+  };
   $('eoff').onclick = () => { try { localStorage.removeItem(ELEVEN_KEY); } catch (e) { } showVoiceSetup(); };
 }
 
@@ -802,7 +857,7 @@ function sayWord(text) {
   const clean = String(text).trim().toLowerCase().replace(/^[^a-z0-9\u00e0-\u00ff']+|[^a-z0-9\u00e0-\u00ff']+$/g, '');
   if (!clean) return;
   const spoken = WORD_SPOKEN_ALIAS[clean] || clean;
-  if (elevenOn()) { elevenSay(spoken, () => phoneWord(clean, spoken)); return; }
+  if (hasAppVoice(spoken)) { elevenSay(spoken, () => phoneWord(clean, spoken)); return; }
   phoneWord(clean, spoken);
 }
 function phoneWord(clean, spoken) {
@@ -1296,7 +1351,7 @@ function settingsHtml() {
     const opts = vals.map(v => `<button type="button" role="option" aria-selected="${String(v) === String(cur)}" class="c-dd-opt${String(v) === String(cur) ? ' selected' : ''}" data-val="${esc(String(v))}">${esc(String(v))}</button>`).join('');
     return `<div class="c-dd" id="${id}" data-value="${esc(String(cur))}"><button type="button" class="c-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="c-dd-val">${esc(String(cur))}</span><span class="c-dd-arr">▾</span></button><div class="c-dd-menu" role="listbox">${opts}</div></div>`;
   };
-  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div><div class="setitem"><span>Voice</span>${dd('vce', voices.map(x => x[0]), voiceNow)}</div></div><div class="actions"><button class="sec ico" id="elv" type="button">App voice (ElevenLabs)</button></div>`;
+  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div>${elevenOn() ? '' : `<div class="setitem"><span>Voice</span>${dd('vce', voices.map(x => x[0]), voiceNow)}</div>`}</div><div class="actions"><button class="sec ico" id="elv" type="button">App voice (ElevenLabs)</button></div>`;
 }
 function bindSettings() {
   const setDdDisabled = (id, disabled) => {
@@ -1444,7 +1499,27 @@ function showGuide() {
   stopAudio();
   scrollTopApp();
   const last = String(LIBRARY.length).padStart(2, '0');
-  app.innerHTML = `<div class="card guide-hero-card"><div class="guide-top"><div><span class="guide-kicker">Quick tour</span><h2 style="margin:4px 0 0">How to use Sentence Quiz</h2></div><button class="sec ico" id="gback" type="button">Back</button></div><div class="gstrip" aria-hidden="true"><span>📚</span><i>›</i><span>✏️</span><i>›</i><span>🎧</span><i>›</i><span>🔁</span><i>›</i><span>🏆</span></div><div class="ggrid"><div class="gtile" style="--h:268"><div class="gico" aria-hidden="true">📚</div><div class="gtxt"><b>Your PDFs</b><span>Pick any set from 01 to ${last} and train with its own sentence-by-sentence audio.</span></div></div><div class="gtile" style="--h:330"><div class="gico" aria-hidden="true">🎲</div><div class="gtxt"><b>Review</b><span>Mix several PDFs in one round. Select all, Clear and live search included.</span></div></div><div class="gtile" style="--h:12"><div class="gico" aria-hidden="true">🎯</div><div class="gtxt"><b>Due today</b><span>Sentences that are ready to review, on a 1 · 3 · 7 · 14 · 30 day schedule.</span></div></div><div class="gtile" style="--h:150"><div class="gico" aria-hidden="true">✏️</div><div class="gtxt"><b>Fill blanks</b><span>Type the missing words. Wrong ones come back in the retry, with new words added.</span></div></div><div class="gtile" style="--h:200"><div class="gico" aria-hidden="true">🎧</div><div class="gtxt"><b>Dictation</b><span>Listen, then type the whole sentence. Missing and extra words are marked.</span></div></div><div class="gtile" style="--h:170"><div class="gico" aria-hidden="true">🔤</div><div class="gtxt"><b>Words</b><span>The key word of each sentence. Hear it, see its meaning, then open its sentence.</span></div></div><div class="gtile" style="--h:45"><div class="gico" aria-hidden="true">🔎</div><div class="gtxt"><b>Browse</b><span>See every sentence with its translation. Tap to open it.</span></div></div><div class="gtile" style="--h:38"><div class="gico" aria-hidden="true">⚡</div><div class="gtxt"><b>Speed</b><span>Slow down or speed up the voice from 0.50x to 1.50x.</span></div></div><div class="gtile" style="--h:290"><div class="gico" aria-hidden="true">👆</div><div class="gtxt"><b>Word tap</b><span>Tap any word to see its meaning in a glass bubble and hear it spoken slowly.</span></div></div><div class="gtile" style="--h:350"><div class="gico" aria-hidden="true">🔁</div><div class="gtxt"><b>Retry mistakes</b><span>Your wrong words return together with different new words for a full test.</span></div></div></div><div class="actions"><button class="main" id="gstart" type="button">Start practicing</button></div></div>`;
+  const tiles = [
+    [268, "📚", "Your PDFs", `Pick any set from 01 to ${last} and train with its own sentence-by-sentence audio.`, `اختار أي ملف من 01 إلى ${last} واتدرب عليه بتسجيل صوتي لكل جملة.`],
+    [330, "🎲", "Review", "Mix several PDFs in one round. Select all, Clear and live search included.", "اخلط كذا PDF في جولة واحدة، ومعاها Select all و Clear وبحث فوري."],
+    [12, "🎯", "Due today", "Sentences that are ready to review, on a 1 · 3 · 7 · 14 · 30 day schedule.", "الجمل اللي جه ميعاد مراجعتها، على نظام 1 · 3 · 7 · 14 · 30 يوم."],
+    [150, "✏️", "Fill blanks", "Type the missing words. Wrong ones come back in the retry, with new words added.", "اكتب الكلمات الناقصة. الغلط بيرجعلك تاني في الإعادة مع كلمات جديدة."],
+    [200, "🎧", "Dictation", "Listen, then type the whole sentence. Missing and extra words are marked.", "اسمع واكتب الجملة كلها، والكلمات الناقصة أو الزيادة بتتعلّم."],
+    [170, "🔤", "Words", "The key word of each sentence. Hear it, see its meaning, then open its sentence.", "أهم كلمة في كل جملة: اسمعها، شوف معناها، وافتح جملتها."],
+    [45, "🔎", "Browse", "See every sentence with its translation. Tap to open it.", "شوف كل الجمل بترجمتها، ودوس على الجملة تفتحها."],
+    [38, "⚡", "Speed", "Slow down or speed up the voice from 0.50x to 1.50x.", "بطّأ الصوت أو سرّعه من 0.50x إلى 1.50x."],
+    [290, "👆", "Word tap", "Tap any word to see its meaning in a glass bubble and hear it spoken slowly.", "دوس على أي كلمة تشوف معناها وتسمعها ببطء."],
+    [350, "🔁", "Retry mistakes", "Your wrong words return together with different new words for a full test.", "الكلمات اللي غلطت فيها ترجع مع كلمات جديدة في اختبار كامل."],
+    [215, "📄", "Original", "Settings, then Mode, then Original: open the PDF page inside the app, zoom, share or print.", "من Settings ثم Mode ثم Original: افتح صفحة الـ PDF جوه التطبيق، كبّر، شارك أو اطبع."],
+    [255, "⚙️", "Settings", "Tap the arrow to open it. Choose the number of sentences, words removed, level, mode and look.", "دوس على السهم تفتحها. اختار عدد الجمل والكلمات المشالة والمستوى والوضع والشكل."],
+    [310, "🗣️", "Voice", "Pick a phone voice. This list is hidden while App voice is on.", "اختار صوت من أصوات الموبايل. القايمة دي بتختفي لما App voice يكون شغال."],
+    [265, "🎙️", "App voice", "Use your own ElevenLabs key for a natural voice in Words. Open it from Settings for the full steps.", "استخدم مفتاح ElevenLabs بتاعك عشان صوت طبيعي للكلمات. افتحها من Settings وهتلاقي الخطوات كاملة."],
+    [190, "📤", "Share my voice", "Inside App voice: make the voice file and upload it, so everyone hears the Words list in your voice. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملف الصوت وارفعه، والكل هيسمع كلمات Words بصوتك. الصوت من ElevenLabs (elevenlabs.io)."],
+    [100, "🆕", "What's new", "At the bottom of the home screen: the last update and what changed.", "تحت في الصفحة الرئيسية: آخر تحديث وإيه اللي اتغير."],
+  ];
+  const ar = guideLang === 'ar';
+  app.innerHTML = `<div class="card guide-hero-card"><div class="guide-top"><div><span class="guide-kicker">Quick tour</span><h2 style="margin:4px 0 0">How to use Sentence Quiz</h2></div><div style="display:flex;gap:8px"><button class="sec ico" id="glang" type="button">${ar ? 'English' : 'العربية'}</button><button class="sec ico" id="gback" type="button">Back</button></div></div><div class="gstrip" aria-hidden="true"><span>📚</span><i>›</i><span>✏️</span><i>›</i><span>🎧</span><i>›</i><span>🔁</span><i>›</i><span>🏆</span></div><div class="ggrid">${tiles.map(([h, ico, t, en, arT]) => `<div class="gtile" style="--h:${h}"><div class="gico" aria-hidden="true">${ico}</div><div class="gtxt${ar ? ' ar' : ''}" dir="${ar ? 'rtl' : 'ltr'}"><b dir="ltr">${t}</b><span>${ar ? arT : en}</span></div></div>`).join('')}</div><div class="actions"><button class="main" id="gstart" type="button">Start practicing</button></div></div>`;
+  document.getElementById('glang').onclick = () => { guideLang = ar ? 'en' : 'ar'; showGuide(); };
   document.getElementById('gback').onclick = () => home();
   document.getElementById('gstart').onclick = () => home();
 }
@@ -1452,6 +1527,8 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 18, when: "Dec 21, 2026", title: "Arabic help and shared voice", items: ["How to use and the App voice guide now have an Arabic button, with new cards for the latest features.", "You can make a voice file so everyone hears the Words list in the same voice."] },
+  { id: 17, when: "Dec 21, 2026", title: "New open and close buttons", items: ["New animated arrows for the lists.", "The phone Voice list is hidden while App voice is on."] },
   { id: 16, when: "Dec 21, 2026", title: "App voice guide", items: ["App voice screen now explains, step by step, how to get your own key."] },
   { id: 15, when: "Dec 21, 2026", title: "App voice", items: ["Settings has App voice (ElevenLabs): your own key, one voice for words, saved on the phone after the first play."] },
   { id: 14, when: "Dec 21, 2026", title: "Choose the voice", items: ["New Voice list in Settings: pick the phone voice used by Hear."] },
@@ -1527,7 +1604,7 @@ function home() {
   const n = dueList().length, acc = prog.total ? Math.round(prog.ok / prog.total * 100) : 0;
   const draft = loadSession();
   const resumeHtml = draft ? `<div class="card resume-card"><div class="resume-title">Resume last quiz?</div><div class="muted">${esc(draft.baseLabel)} · Sentence ${(draft.idx || 0) + 1} of ${draft.quiz.length}</div><div class="row"><button class="main" id="resumeYes" type="button">Continue quiz</button><button class="sec" id="resumeNo" type="button">Dismiss</button></div></div>` : '';
-  app.innerHTML = `${resumeHtml}<div class="stats"><span class="chip">🔥 Rounds <b>${prog.rounds}</b></span><span class="chip">🎯 Accuracy <b>${acc}%</b></span></div><div class="tiles"><button class="tile" id="review" type="button"><b>${emoLabel(EMOJI_ICONS.review, 'Review')}</b><span>Mix several PDFs</span></button><button class="tile alt" id="due" type="button"><b>${emoLabel(EMOJI_ICONS.due, 'Due today')}</b><span>${n} sentence${n === 1 ? '' : 's'} to review</span></button></div><div class="card"><div class="sechead"><button class="sec ico" id="arr" type="button" aria-label="Show or hide the list">${listOpen ? '▾' : '▸'}</button><h2>Your PDFs</h2><button class="sec ico" id="stg" type="button">${emoLabel(EMOJI_ICONS.search, 'Search')}</button></div><div id="sbox" style="display:${searchOpen ? 'block' : 'none'}"><input id="sq" class="field" type="search" placeholder="Search by file name…" value="${esc(searchQ)}" autocomplete="off"></div><div id="flist" style="display:${listOpen ? 'block' : 'none'}">${fileListHtml()}</div></div><div class="card"><div class="sechead" id="shead" style="cursor:pointer"><button class="sec ico" id="sarr" type="button" aria-label="Show or hide settings" aria-expanded="${settingsOpen}">${settingsOpen ? '▾' : '▸'}</button><h2>Settings</h2></div><div id="ssum" class="muted" style="margin-top:6px;display:${settingsOpen ? 'none' : 'block'}">${esc(settingsSummary())}</div><div id="sbody" style="display:${settingsOpen ? 'block' : 'none'}">${settingsHtml()}</div></div>`;
+  app.innerHTML = `${resumeHtml}<div class="stats"><span class="chip">🔥 Rounds <b>${prog.rounds}</b></span><span class="chip">🎯 Accuracy <b>${acc}%</b></span></div><div class="tiles"><button class="tile" id="review" type="button"><b>${emoLabel(EMOJI_ICONS.review, 'Review')}</b><span>Mix several PDFs</span></button><button class="tile alt" id="due" type="button"><b>${emoLabel(EMOJI_ICONS.due, 'Due today')}</b><span>${n} sentence${n === 1 ? '' : 's'} to review</span></button></div><div class="card"><div class="sechead"><button class="sec ico" id="arr" type="button" aria-label="Show or hide the list" aria-expanded="${listOpen}">${listOpen ? '▾' : '▸'}</button><h2>Your PDFs</h2><button class="sec ico" id="stg" type="button">${emoLabel(EMOJI_ICONS.search, 'Search')}</button></div><div id="sbox" style="display:${searchOpen ? 'block' : 'none'}"><input id="sq" class="field" type="search" placeholder="Search by file name…" value="${esc(searchQ)}" autocomplete="off"></div><div id="flist" style="display:${listOpen ? 'block' : 'none'}">${fileListHtml()}</div></div><div class="card"><div class="sechead" id="shead" style="cursor:pointer"><button class="sec ico" id="sarr" type="button" aria-label="Show or hide settings" aria-expanded="${settingsOpen}">${settingsOpen ? '▾' : '▸'}</button><h2>Settings</h2></div><div id="ssum" class="muted" style="margin-top:6px;display:${settingsOpen ? 'none' : 'block'}">${esc(settingsSummary())}</div><div id="sbody" style="display:${settingsOpen ? 'block' : 'none'}">${settingsHtml()}</div></div>`;
   bindSettings();
   const sArr = document.getElementById('sarr');
   document.getElementById('shead').onclick = () => {
@@ -1558,12 +1635,13 @@ function home() {
   document.getElementById('stg').onclick = () => {
     searchOpen = !searchOpen;
     document.getElementById('sbox').style.display = searchOpen ? 'block' : 'none';
-    if (searchOpen) { listOpen = true; document.getElementById('flist').style.display = 'block'; document.getElementById('arr').textContent = '▾'; sq.focus(); }
+    if (searchOpen) { listOpen = true; document.getElementById('flist').style.display = 'block'; document.getElementById('arr').textContent = '▾'; sq.focus(); document.getElementById('arr').setAttribute('aria-expanded', 'true'); }
   };
   document.getElementById('arr').onclick = () => {
     listOpen = !listOpen;
     document.getElementById('flist').style.display = listOpen ? 'block' : 'none';
     document.getElementById('arr').textContent = listOpen ? '▾' : '▸';
+    document.getElementById('arr').setAttribute('aria-expanded', String(listOpen));
   };
   sq.oninput = () => { searchQ = sq.value; document.getElementById('flist').innerHTML = fileListHtml(); bindFiles(); };
 }
@@ -1774,7 +1852,7 @@ function showBrowse(items) {
 /* ---------- Words: the key word of every sentence ---------- */
 function sayPhrase(t) {
   const whole = String(t || '').trim();
-  if (whole && elevenOn()) { elevenSay(whole.replace(/\s*\/\s*/g, '. '), () => phonePhrase(whole)); return; }
+  if (whole && hasAppVoice(phraseText(whole))) { elevenSay(phraseText(whole), () => phonePhrase(whole)); return; }
   phonePhrase(whole);
 }
 function phonePhrase(t) {
@@ -1981,3 +2059,4 @@ home();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { }); });
 }
+if (!elevenOn()) loadSharedVoice();

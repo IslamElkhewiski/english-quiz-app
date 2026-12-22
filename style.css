@@ -1398,3 +1398,30 @@ button:hover .em-ico,
 .settings-card .sh-sum{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .settings-card .sechead{margin-bottom:0}
 .settings-card #sbody{margin-top:12px}
+
+/* Open / close buttons: gradient orb with a drawn arrow that flips */
+button#arr, button#sarr, .c-dd-arr {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0; flex: none; font-size: 0; line-height: 0; padding: 0;
+    color: var(--on-dk, #fff); border: 0; border-radius: 50%;
+    background: linear-gradient(135deg, rgb(var(--dk, 139, 141, 255)), rgb(var(--dk2, 176, 125, 255)));
+    box-shadow: 0 4px 14px rgba(var(--dk, 139, 141, 255), .4), inset 0 1px 0 rgba(255, 255, 255, .35)
+}
+button#arr, button#sarr { width: 44px; height: 44px; min-width: 44px; min-height: 44px }
+.c-dd-arr { width: 26px; height: 26px }
+button#arr::before, button#sarr::before, .c-dd-arr::before {
+    content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 3px 3px 0; border-radius: 2px;
+    transform: translateY(-2px) rotate(45deg); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1)
+}
+.c-dd-arr::before { width: 7px; height: 7px; border-width: 0 2px 2px 0 }
+button#arr[aria-expanded="true"]::before, button#sarr[aria-expanded="true"]::before { transform: translateY(2px) rotate(225deg) }
+button#arr[aria-expanded="true"], button#sarr[aria-expanded="true"] {
+    box-shadow: 0 0 0 4px rgba(var(--dk, 139, 141, 255), .22), 0 4px 14px rgba(var(--dk, 139, 141, 255), .4)
+}
+
+/* Arabic help text */
+.gtxt.ar, .vguide.ar { font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; text-align: right; line-height: 1.9 }
+.gtxt.ar span { font-size: 14px; font-weight: 600 }
+.gtxt.ar b { text-align: right }
+.vguide { line-height: 1.8 }
+.vguide ol, .vguide ul { padding-inline-start: 22px }
+.vguide.ar { font-size: 15.5px; font-weight: 600 }
