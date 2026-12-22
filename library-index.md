@@ -15,8 +15,9 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 | 09 | 09 · Day 3 – Communication, Schedule & Daily Operations (81–90) | 81–90 | audio/09.mp3 (55 s) | Day3_Part2_11_to_20.pdf | — |
 | 10 | 10 · Day 4 – Workplace, Operations & Logistics (91–100) | 91–100 | audio/10.mp3 (60 s) | 10-_Part_1__Sentences_1-10_.pdf | 10.mp3 |
 | 11 | 11 · Day 4 – Workplace, Operations & Logistics – Part 2 (101–110) | 101–110 | audio/11.mp3 (65 s) | 11.pdf | 11.mp3 |
+| 12 | 12 · Day 5 – Finance, Transactions & Official Documentation (111–120) | 111–120 | — (audio/12.mp3 not added yet) | 12.pdf | — |
 
-**Next one to add:** 12 — sentences 111–120 — audio/12.mp3
+**Next one to add:** 13 — sentences 121–130 — audio/13.mp3
 
 ## Checklist for adding the next PDF (12, 13, …)
 

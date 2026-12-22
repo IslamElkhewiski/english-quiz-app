@@ -153,10 +153,24 @@ const LIBRARY = [
       { n: 109, t: "Text me your exact location so I can pull right up without circling around." },
       { n: 110, t: "We made it to our final destination right on time before rush hour hit." }
     ]
+  },
+  {
+    name: '12 · Day 5 – Finance, Transactions & Official Documentation (111–120)', tr: ["تقدر تحمّل كشف حساب البنك الشهري بتاعك على طول من الأبليكيشن.", "بص على رصيد حسابك الأول قبل ما تسحب مبلغ كبير.", "الأبليكيشن بيبعت لك إشعار مع كل معاملة مالية بتتم على كارتك بالوقت والتاريخ.", "أنا هعدّي على ماكينة الصراف عشان أعمل إيداع كاش قبل ما البنك يقفل.", "في حد أقصى يومي للسحب النقدي من ماكينة الصراف، فخلي بالك من ده.", "أول ما ينزل لي الشغل، هحوّل شوية فلوس لحساب التوفير بتاعي.", "أول ما تخلّص الشغل، ابعت لي الفاتورة على الإيميل عشان أحوّل لك فلوسك.", "احتفظ بإيصالاتك وسجّل كل مصاريف شغلك عشان تريح نفسك وقت الضرايب.", "بنحاول ما نعدّيش الميزانية الشهرية للبنزين والصيانة.", "الحاجة طلعت مكسورة، بس المحل رجّع لي فلوسي كاملة من غير أي مشكلة."], sentences: [
+      { n: 111, t: "You can pull up your monthly bank statement right from the app." },
+      { n: 112, t: "Check your account balance first before pulling out a big chunk of cash." },
+      { n: 113, t: "The app texts you a quick alert for every transaction on your card." },
+      { n: 114, t: "I'm swinging by the ATM to make a cash deposit before it gets late." },
+      { n: 115, t: "There's a daily limit on ATM withdrawals, so just keep that in mind." },
+      { n: 116, t: "As soon as I get paid, I'll transfer some money over to my savings account." },
+      { n: 117, t: "Once you wrap up the job, email me the invoice so I can pay you out." },
+      { n: 118, t: "Hold onto your receipts and track every work expense to make tax season easier." },
+      { n: 119, t: "We're trying to stick to our monthly budget for gas and maintenance." },
+      { n: 120, t: "The item showed up broken, so the store gave me a full refund with no hassle." }
+    ]
   }
 ];
 
-const LIB_VERSION = 8;
+const LIB_VERSION = 9;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -270,7 +284,17 @@ const WORDS = {
   107: ["Approval", "موافقة / اعتماد رسمية"],
   108: ["Category", "فئة / تصنيف"],
   109: ["Location", "موقع / مكان جغرافي"],
-  110: ["Destination", "الوجهة / المكان المقصود الوصول إليه"]
+  110: ["Destination", "الوجهة / المكان المقصود الوصول إليه"],
+  111: ["Statement", "كشف حساب / بيان مالي"],
+  112: ["Balance", "الرصيد المتبقي"],
+  113: ["Transaction", "معاملة مالية / حركة حساب"],
+  114: ["Deposit", "إيداع مالي / مبلغ تأمين"],
+  115: ["Withdrawal", "سحب أموال"],
+  116: ["Transfer", "تحويل أموال"],
+  117: ["Invoice", "فاتورة مطالبات / فاتورة تجارية"],
+  118: ["Expense", "مصروف / تكلفة تشغيلية"],
+  119: ["Budget", "ميزانية محدودة / مخصص مالي"],
+  120: ["Refund", "استرداد أموال"]
 };
 
 function validateLibrary() {
@@ -478,7 +502,9 @@ const WORD_DICT = {
   hour: 'ساعة',
   pick: 'يختار / يلتقط',
   // Single letters & short tokens
-  s: 'لاحقة ملكية/جمع', t: 'اختصار', m: 'أنا', d: 'كان/سوف', ll: 'سوف', ve: 'لدي', re: 'تكون'
+  s: 'لاحقة ملكية/جمع', t: 'اختصار', m: 'أنا', d: 'كان/سوف', ll: 'سوف', ve: 'لدي', re: 'تكون',
+  // PDF 12
+  monthly: 'شهري', bank: 'بنك', statement: 'كشف حساب', app: 'أبليكيشن', balance: 'رصيد', chunk: 'حتة كبيرة / مبلغ', alert: 'تنبيه / إشعار', transaction: 'معاملة مالية', atm: 'ماكينة الصراف', deposit: 'إيداع', limit: 'حد أقصى', withdrawals: 'عمليات سحب', mind: 'بال / عقل', paid: 'مدفوع / قبض', transfer: 'يحوّل', money: 'فلوس', savings: 'مدخرات / توفير', job: 'شغل / مهمة', invoice: 'فاتورة', onto: 'على / بـ', expense: 'مصروف', season: 'موسم', easier: 'أسهل', budget: 'ميزانية', broken: 'مكسور', full: 'كامل', hassle: 'وجع دماغ / مشكلة'
 };
 
 const WORD_STEMS = {
@@ -533,7 +559,17 @@ const CONTEXT_WORD_DICT = {
   106: { verify: 'أتأكد من', activating: 'أفعّل' },
   108: { pick: 'تختار', post: 'تنشر', listing: 'الإعلان' },
   109: { pull: 'أوصل', circling: 'ألفّ وأدور', right: 'على طول' },
-  110: { made: 'وصلنا (made it)', rush: 'الزحمة', hour: 'ساعة الزحمة', right: 'بالظبط' }
+  110: { made: 'وصلنا (made it)', rush: 'الزحمة', hour: 'ساعة الزحمة', right: 'بالظبط' },
+  111: { pull: 'تحمّل / تطلّع', up: '(pull up = تطلّع)', right: 'على طول' },
+  112: { check: 'بص على', account: 'حساب البنك', pulling: 'تسحب', out: '(pull out = تسحب)', chunk: 'مبلغ' },
+  113: { texts: 'يبعت رسالة', quick: 'سريع', card: 'الكارت (البنكي)' },
+  114: { swinging: 'هعدّي', by: '(swing by = أعدّي على)', late: 'متأخر' },
+  115: { keep: 'خلّي', mind: '(keep in mind = خلي بالك)' },
+  116: { paid: 'أقبض', over: '(transfer over = أحوّل)' },
+  117: { wrap: 'تخلّص', up: '(wrap up = تخلّص)', pay: 'أدفع لك', out: '(pay out = أدفع المستحق)' },
+  118: { hold: 'احتفظ', onto: '(hold onto = احتفظ بـ)', track: 'سجّل وتابع', work: 'الشغل', season: 'موسم الضرايب' },
+  119: { stick: 'نلتزم', gas: 'البنزين' },
+  120: { showed: 'وصلت / طلعت', up: '(show up = توصل)', store: 'المحل', gave: 'رجّع لي / ادّاني' }
 };
 
 const WORD_SPOKEN_ALIAS = {
@@ -1539,6 +1575,7 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 21, when: "Dec 22, 2026 · 2:48 AM", title: "PDF 12 added", items: ["Added PDF 12 (sentences 111–120): Finance and transactions. No recording yet."] },
   { id: 20, when: "Dec 21, 2026", title: "One voice everywhere", items: ["App voice has a new choice: use this voice for all sentences. Your recordings stay."] },
   { id: 19, when: "Dec 21, 2026", title: "PDFs without a recording", items: ["A new PDF can be added without audio: the app voice reads its sentences.", "Speed now works with the app voice."] },
   { id: 18, when: "Dec 21, 2026", title: "Arabic help and shared voice", items: ["How to use and the App voice guide now have an Arabic button, with new cards for the latest features.", "You can make a voice file so everyone hears the Words list in the same voice."] },
