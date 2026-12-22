@@ -692,7 +692,7 @@ function refreshVoices() {
 }
 function enVoices() { return refreshVoices().filter(v => /^en/i.test(v.lang)); }
 function voiceScore(v) {
-  const n = v.name || '';
+  const n = (v.name || '') + ' ' + (v.voiceURI || '');
   let sc = 0;
   if (/en[-_]US/i.test(v.lang)) sc += 30; else if (/en[-_](GB|AU|CA|IE)/i.test(v.lang)) sc += 12;
   if (/natural|neural|online/i.test(n)) sc += 60;
@@ -705,7 +705,7 @@ function voiceScore(v) {
 }
 function pickVoice() {
   const l = enVoices();
-  const chosen = l.find(v => v.name === voiceCfg.name);
+  const chosen = l.find(v => v.voiceURI === voiceCfg.name);
   if (chosen) return chosen;
   if (!bestVoice || !l.includes(bestVoice)) bestVoice = l.slice().sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
   return bestVoice;
@@ -1031,6 +1031,7 @@ function loadCfg() {
   const c = prog.cfg || {};
   Object.keys(OPTS).forEach(k => { if (OPTS[k].includes(c[k])) cfg[k] = c[k]; });
   if (typeof prog.rate === 'number' && prog.rate >= 0.5 && prog.rate <= 1.5) voiceCfg.rate = prog.rate;
+  if (typeof prog.voice === 'string') voiceCfg.name = prog.voice;
 }
 function saveCfg() { prog.cfg = { count: cfg.count, words: cfg.words, level: cfg.level, mode: cfg.mode }; saveProg(); }
 loadCfg();
@@ -1199,12 +1200,25 @@ function bindExit() {
   document.getElementById('exityes').onclick = () => { stopAudio(); clearSession(); home(); };
 }
 
+// Voice list for Settings: [label, voiceURI]. The quality is read from the URI, because iOS can give two voices the same name.
+function voiceChoices() {
+  const seen = {};
+  return [['Auto', '']].concat(enVoices().map(v => {
+    const q = /(premium|enhanced|compact)/i.exec(v.voiceURI || '');
+    let label = v.name + ' · ' + v.lang + (q && !v.name.toLowerCase().includes(q[1].toLowerCase()) ? ' · ' + q[1] : '');
+    seen[label] = (seen[label] || 0) + 1;
+    if (seen[label] > 1) label += ' (' + seen[label] + ')';
+    return [label, v.voiceURI];
+  }));
+}
+
 function settingsHtml() {
+  const voices = voiceChoices(), voiceNow = (voices.find(x => x[1] === voiceCfg.name) || voices[0])[0];
   const dd = (id, vals, cur) => {
     const opts = vals.map(v => `<button type="button" role="option" aria-selected="${String(v) === String(cur)}" class="c-dd-opt${String(v) === String(cur) ? ' selected' : ''}" data-val="${esc(String(v))}">${esc(String(v))}</button>`).join('');
     return `<div class="c-dd" id="${id}" data-value="${esc(String(cur))}"><button type="button" class="c-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="c-dd-val">${esc(String(cur))}</span><span class="c-dd-arr">▾</span></button><div class="c-dd-menu" role="listbox">${opts}</div></div>`;
   };
-  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div></div>`;
+  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div><div class="setitem"><span>Voice</span>${dd('vce', voices.map(x => x[0]), voiceNow)}</div></div>`;
 }
 function bindSettings() {
   const setDdDisabled = (id, disabled) => {
@@ -1226,6 +1240,7 @@ function bindSettings() {
     lvl: v => { cfg.level = v; saveCfg(); },
     mde: v => { cfg.mode = v; saveCfg(); sync(); },
     tch: v => { prog.touch = v === 'Firm' ? 'firm' : 'normal'; saveProg(); },
+    vce: v => { voiceCfg.name = (voiceChoices().find(x => x[0] === v) || ['', ''])[1]; prog.voice = voiceCfg.name; saveProg(); say('This is the voice you selected.'); },
     dkc: v => { prog.dark = v; saveProg(); applyDarkColor(); }
   };
   app.querySelectorAll('.c-dd').forEach(dd => {
@@ -1358,6 +1373,7 @@ function showGuide() {
 /* ===================== Version note ("What's new") ===================== */
 // Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
 const APP_UPDATES = [
+  { id: 14, when: "Dec 21, 2026", title: "Choose the voice", items: ["New Voice list in Settings: pick the phone voice used by Hear."] },
   { id: 13, when: "Dec 21, 2026", title: "Faster and smoother", items: ["Scrolling and taps are lighter on the phone.", "On a slow connection the app opens from the saved copy."] },
   { id: 12, when: "Dec 21, 2026 \u00b7 2:32 AM", title: "Words mode", items: ["Mode now has Words instead of Read.", "Pick a PDF to see its key words in order: tap Hear for the word, Sentence to open its sentence with translation and sound."] },
   { id: 11, when: "Dec 21, 2026 · 2:21 AM", title: "No more getting stuck in the PDF", items: ["Removed Open in browser (it left the app with no way back).", "New Share / Print button opens the phone share sheet (Print, Save to Files) while you stay inside the app."] },
