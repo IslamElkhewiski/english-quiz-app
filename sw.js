@@ -2,9 +2,9 @@
    - App files: network first (so edits show up immediately), cache as the offline fallback.
    - Audio: cached after the first play (works offline), with Range support so Safari/iOS can seek.
    When you REPLACE an audio file, change AUDIO_CACHE (e.g. 'sq-audio-2'). New audio files need nothing. */
-const VERSION = 'sq-app-31';
+const VERSION = 'sq-app-32';
 const AUDIO_CACHE = 'sq-audio-1';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon.svg'];
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL).then(() => Promise.all(['icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'].map(u => c.add(u).catch(() => { }))))).then(() => self.skipWaiting()));

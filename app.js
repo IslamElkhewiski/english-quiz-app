@@ -827,7 +827,7 @@ let elevenUrl = null;
 function elevenSay(text, fallback) {
   stopAudio();
   const tok = audioTok;
-  if (elevenOn()) { lastVoice = text; const f = document.getElementById('fixv'); if (f) f.hidden = false; }
+  if (elevenOn()) { lastVoice = text; }
   return voiceBlob(text).then(blob => {
     if (tok !== audioTok) return;
     const a = getAu();
@@ -841,17 +841,25 @@ function elevenSay(text, fallback) {
   }).catch(err => { if (tok === audioTok) fallback(err); });
 }
 let guideLang = 'en';
-(function () {   // "Fix voice": make the last clip again if it sounded wrong
+(function () {   // "Fix voice": shows next to the Listen button you tapped, then hides
+  const SHOW_MS = 3000, LISTEN = '[data-say],[data-lp],[data-ws],[data-wlisten],#pl';
   const b = document.createElement('button');
-  b.id = 'fixv'; b.type = 'button'; b.hidden = true; b.className = 'sec'; b.textContent = '🔄 Fix voice';
-  b.style.cssText = 'position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50';
+  b.id = 'fixv'; b.type = 'button'; b.className = 'sec ico'; b.textContent = '🔄 Fix voice';
+  let timer = 0;
+  const hideLater = () => { clearTimeout(timer); timer = setTimeout(() => b.remove(), SHOW_MS); };
+  document.addEventListener('click', e => {
+    const src = e.target.closest(LISTEN);
+    if (!src || b.disabled) return;
+    b.remove(); lastVoice = '';
+    setTimeout(() => { if (lastVoice && src.isConnected) { b.textContent = '🔄 Fix voice'; src.after(b); hideLater(); } }, 0);
+  }, true);
   b.onclick = async () => {
-    b.disabled = true; b.textContent = 'Making…';
-    try { await elevenBlob(lastVoice, true); elevenSay(lastVoice, () => { }); b.textContent = '🔄 Fix voice'; }
-    catch (e) { b.textContent = 'Failed, tap again'; }
-    b.disabled = false;
+    clearTimeout(timer); b.disabled = true; b.textContent = 'Making…';
+    const text = lastVoice;
+    try { await elevenBlob(text, true); elevenSay(text, () => { }); b.textContent = '✓ Fixed'; }
+    catch (err) { b.textContent = 'Failed, tap again'; }
+    b.disabled = false; hideLater();
   };
-  document.body.appendChild(b);
 })();
 const VOICE_GUIDE = {
   en: "<ol style=\"line-height:1.8;padding-left:22px\"><li>Open <b>elevenlabs.io</b> in your browser and create a free account.</li><li>Open the menu, tap <b>Developers</b>, then <b>API Keys</b>.</li><li>Tap <b>Create API Key</b> and give it any name, for example “Sentence Quiz”.</li><li>Keep <b>Restrict Key</b> on.</li><li>Find <b>Text to Speech</b> and choose <b>Access</b>.</li><li>Find <b>Voices</b> and choose <b>Read</b>.</li><li>Leave everything else on <b>No Access</b>.</li><li>Tap <b>Create Key</b> and copy the key right away. It is shown only once.</li><li>Come back to this screen, paste the key in the box and tap <b>Load voices</b>.</li><li>Choose a voice, then tap <b>Test</b>.</li></ol><p><b>Good to know</b></p><ul style=\"line-height:1.8;padding-left:22px\"><li>Your key is like a password. Do not send it to anyone.</li><li>Each person uses their own account and their own free credits.</li><li>A word needs internet the first time. After that it is saved on your phone.</li><li>If something goes wrong, the app uses the phone voice.</li><li>“No Permissions Selected” means you skipped steps 5 and 6. Tap Cancel and set them.</li><li>Error 401: check that you copied the whole key and set steps 5 and 6.</li><li>If one voice does not work on the free plan, try another one.</li></ul>",
@@ -1590,7 +1598,7 @@ function showGuide() {
 
 /* ===================== Last update + Refresh ===================== */
 // The date comes from the server (GitHub Pages), so it changes by itself after every upload.
-const APP_FILES = ['./', 'index.html', 'style.css', 'app.js'];
+const APP_FILES = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js'];
 let loadedStamp = 0;
 async function serverStamp() {
   try {
