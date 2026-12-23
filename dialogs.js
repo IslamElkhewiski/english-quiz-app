@@ -147,7 +147,7 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
       body.append(turn);
     });
     const tabs = $('div', 'tabs', ...Object.keys(DIALOGS).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
-    const head = $('div', 'head', $('div', 'top', $('h2', '', DIALOGS[level].title), btn('✕', () => { halt(); box.remove(); })), tabs,
+    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', DIALOGS[level].title), $('small', '', 'Topics from files 01–10')), btn('✕', () => { halt(); box.remove(); })), tabs,
       $('div', 'tools', btn('▶ Play all', () => role ? acting(all) : play(all), 'go'), btn('■ Stop', halt), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')), $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
     const [icon, place, colors] = SCENE[level], cover = $('div', 'cover', $('div', 'icon', icon), $('b', '', place));
     cover.style.background = 'linear-gradient(135deg,' + colors + ')';
