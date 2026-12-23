@@ -27,6 +27,7 @@
     </script>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +63,17 @@
             <p class="muted">Sentence Quiz needs JavaScript to run.</p>
         </noscript>
     </main>
+    <script>
+        /* If the code ever fails, show a way out instead of a frozen screen. */
+        addEventListener('error', function (e) {
+            if (!e.message || document.getElementById('oops')) return;
+            var b = document.createElement('button');
+            b.id = 'oops'; b.textContent = 'Something went wrong. Tap to restart';
+            b.style.cssText = 'position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:99;padding:14px';
+            b.onclick = function () { try { localStorage.removeItem('sentencequiz-active-session'); } catch (x) { } location.reload(); };
+            document.body.appendChild(b);
+        });
+    </script>
     <script src="app.js" defer></script>
 </body>
 

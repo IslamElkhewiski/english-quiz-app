@@ -1425,3 +1425,5 @@ button#arr[aria-expanded="true"], button#sarr[aria-expanded="true"] {
 .vguide { line-height: 1.8 }
 .vguide ol, .vguide ul { padding-inline-start: 22px }
 .vguide.ar { font-size: 15.5px; font-weight: 600 }
+
+@media (pointer: coarse) { *, *::before, *::after { will-change: auto !important } body::before, body::after { animation: none !important } }

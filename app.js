@@ -37,13 +37,13 @@ const LIBRARY = [
       { n: 25, t: "I add bubbles to the water and enjoy the quiet. It's really calming after a long week." },
       { n: 26, t: "I don't have time for a bath every day, though, so a quick five-minute shower works just fine." },
       { n: 27, t: "On Saturday morning, I start cleaning and tidying so I can get the housework done early." },
-      { n: 28, t: "My mom always tells me, \"Make your bed before you leave your room.\" She means I should fix your bed so the room looks neat." },
+      { n: 28, t: "My mom always tells me, \"Make your bed before you leave your room.\" She means I should fix my bed so the room looks neat." },
       { n: 29, t: "I pull the blanket straight and fix the pillows, so my room looks tidy and fresh." },
       { n: 30, t: "Right after dinner, I finish washing the dishes so the sink stays empty and the kitchen stays clean." }
     ]
   },
   {
-    name: '04 · California Life (31–40)', tr: ["أهلاً، كيف تسير الأمور اليوم؟ أنا فقط آخذ قهوة سريعة.", "لو سمحت، هل يمكنني المرور بجانبك لأصل إلى الممر؟", "شكرًا جزيلاً لك على إمساك الباب لي، أنا أقدر ذلك.", "على الرحب والسعة! أتمنى لك يومًا سعيدًا وقيادة آمنة.", "أين تقع أقرب محطة وقود بأسعار معقولة في هذه المنطقة؟", "كم يبلغ إجمالي سعر هذا بعد إضافة ضريبة مبيعات كاليفورنيا؟", "أحتاج إلى مساعدة في معرفة أي مخرج على الطريق السريع يتجه نحو وسط المدينة.", "هل خدمة الطلب من السيارة لا تزال مفتوحة في وقت متأخر الليلة، أم أغلقوا مبكرًا؟", "الزحام على طريق 405 جنوني اليوم، لذا سأقضي مشاويري غدًا.", "هل تقبلون الدفع عبر أبل باي، أم الدفع نقدًا أو بالبطاقة فقط؟"], audio: { url: 'audio/04.mp4', segs: [[0, 4.2], [5.05, 9.9], [10.7, 15.35], [16.3, 20.4], [21.15, 26.1], [26.95, 31.6], [32.4, 37.7], [38.35, 43.6], [44.35, 50.65], [51.5, 56.1]] }, sentences: [
+    name: '04 · California Life (31–40)', tr: ["أهلًا، إيه الأخبار النهارده؟ أنا بس باخد قهوة على السريع.", "لو سمحت، ممكن أعدي من جنبك عشان أوصل للممر؟", "شكرًا جدًا إنك مسكت لي الباب، بجد متشكر.", "العفو! يومك سعيد وسوق بأمان.", "فين أقرب بنزينة أسعارها معقولة هنا؟", "الحساب كله هيبقى كام بعد ضريبة المبيعات بتاعة كاليفورنيا؟", "محتاج مساعدة أعرف أنهي مخرج على الطريق السريع بيودي على وسط البلد.", "الـ drive-thru لسه فاتح الليلة دي، ولا قفلوا بدري؟", "الزحمة على طريق 405 جنان النهارده، فهقضي مشاويري بكرة.", "بتقبلوا Apple Pay، ولا كاش أو كارت بس؟"], audio: { url: 'audio/04.mp4', segs: [[0, 4.2], [5.05, 9.9], [10.7, 15.35], [16.3, 20.4], [21.15, 26.1], [26.95, 31.6], [32.4, 37.7], [38.35, 43.6], [44.35, 50.65], [51.5, 56.1]] }, sentences: [
       { n: 31, t: "Hey, how's it going today? Just grabbing a quick coffee." },
       { n: 32, t: "Excuse me, can I squeeze right past you to get to the aisle?" },
       { n: 33, t: "Thank you so much for holding the door for me, I appreciate it." },
@@ -57,7 +57,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '05 · California Life (41–50)', tr: ["عذرًا، أين توجد دورة المياه، وهل أحتاج إلى رقم سري للدخول؟", "أرسل لي عنوان الشارع الدقيق في رسالة نصية لأضعه في نظام الملاحة.", "ما هو أفضل رقم هاتف للتواصل معك عليه إذا تأخرت عن الموعد؟", "حجزت موعدًا في الصباح الباكر في إدارة المرور حتى لا أنتظر في الطابور.", "تأكد من أن معك رخصة قيادة كاليفورنيا أو إثبات هوية ساري المفعول.", "دعني أراجع جدول مواعيدي للأسبوع القادم لأرى متى أكون متفرغًا للقاء.", "أرسل لي دبوس الموقع الخاص بك على الخريطة لأعرف أين أوقف السيارة.", "هل يوجد أي موقف سيارات متاح في الشارع بالقرب من المبنى الآن؟", "في حالة حدوث طارئ خطير على الطريق توقف على جانب الطريق واتصل بـ 911.", "وصلني للتو تأكيد برسالة نصية بأن طلبي الإلكتروني جاهز للاستلام."], audio: { url: 'audio/05.mp4', segs: [[0, 4.37], [5.71, 10.99], [12.24, 16.23], [17.27, 22.52], [23.8, 29.02], [30.1, 34.78], [36.16, 40.15], [41.29, 45.98], [47.21, 53.1], [54.46, 60.2]] }, sentences: [
+    name: '05 · California Life (41–50)', tr: ["لو سمحت، فين الحمام؟ وهل محتاج كود عشان أدخل؟", "ابعت لي عنوان الشارع بالظبط في رسالة عشان أحطه على الـ GPS.", "إيه أحسن رقم أكلمك عليه لو اتأخرت؟", "حجزت ميعاد الصبح بدري في الـ DMV عشان ما أقفش في طابور.", "اتأكد إن معاك رخصة كاليفورنيا أو إثبات شخصية ساري.", "خليني أشوف جدولي الأسبوع الجاي وأعرف أنا فاضي إمتى نتقابل.", "ابعت لي اللوكيشن على الخريطة عشان أعرف أركن فين.", "في أي مكان ركن في الشارع جنب المبنى دلوقتي؟", "لو حصل طارئ خطير على الطريق، اركن على جنب واتصل بـ 911.", "لسه واصلني رسالة تأكيد إن الأوردر الأونلاين جاهز للاستلام."], audio: { url: 'audio/05.mp4', segs: [[0, 4.37], [5.71, 10.99], [12.24, 16.23], [17.27, 22.52], [23.8, 29.02], [30.1, 34.78], [36.16, 40.15], [41.29, 45.98], [47.21, 53.1], [54.46, 60.2]] }, sentences: [
       { n: 41, t: "Excuse me, where is the restroom, and do I need a key code?" },
       { n: 42, t: "Text me the exact street address so I can plug it into my GPS." },
       { n: 43, t: "What's the best phone number to reach you at if I'm running late?" },
@@ -170,7 +170,7 @@ const LIBRARY = [
   }
 ];
 
-const LIB_VERSION = 9;
+const LIB_VERSION = 10;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -687,25 +687,23 @@ function blankInfo(token) {
 // Very common everyday words: Advanced avoids them unless a sentence has nothing better.
 const BASIC = new Set(('need take make time next right good know like went gave came back last long call open left sure once near much look looks help done show tell stay free fine now car bed sit get got put say see ask try use run eat buy pay way day end big new old few lot yet ago far low top hot cold want keep feel find give come goes going thing think good well work live love hand home head part room face case card door week year hour mind turn move play stop wait pick bring leave start check drop park walk meet call text').split(/\s+/));
 function pickBlankIdx(tokens, level, want, exclude) {
-  const minLen = level === 'Beginner' ? 5 : 4;
   const info = tokens.map((t, i) => ({ i, ...blankInfo(t) })).filter(x => !(exclude && exclude.has(x.i)));
   const word = x => !x.stop && !x.num;
   const basic = x => BASIC.has(norm(splitTok(tokens[x.i]).core));
-  const tiers = level === 'Advanced' ? [
-    info.filter(x => word(x) && x.len >= 6),                          // long, meaningful words first
-    info.filter(x => word(x) && x.len === 5 && !basic(x)),
-    info.filter(x => word(x) && x.len === 4 && !basic(x)),
-    info.filter(x => word(x) && x.len >= 4 && basic(x)),              // only when nothing better is left
-    info.filter(x => word(x) && x.len === 3),
-    info.filter(x => !x.stop && x.num && x.len >= 1)
-  ] : [
-    info.filter(x => !x.stop && !x.num && x.len >= minLen),
-    info.filter(x => !x.stop && !x.num && x.len >= 3 && x.len < minLen),
-    info.filter(x => !x.stop && x.num && x.len >= 1)
+  const pickW = f => info.filter(x => word(x) && f(x));
+  const num = info.filter(x => !x.stop && x.num && x.len >= 1);
+  const tiers = level === 'Beginner' ? [          // short, everyday words
+    pickW(x => x.len >= 3 && x.len <= 5 && basic(x)), pickW(x => x.len >= 3 && x.len <= 5), pickW(x => x.len === 6), pickW(x => x.len > 6), num
+  ] : level === 'Intermediate' ? [                // medium words
+    pickW(x => x.len >= 4 && x.len <= 6 && !basic(x)), pickW(x => x.len >= 4 && x.len <= 6), pickW(x => x.len > 6), pickW(x => x.len === 3), num
+  ] : [                                           // long, less common words
+    pickW(x => x.len >= 7), pickW(x => x.len >= 5 && !basic(x)), pickW(x => x.len === 4 && !basic(x)), pickW(x => x.len >= 4), pickW(x => x.len === 3), num
   ];
   const out = [];
   for (const tier of tiers) {
-    for (const x of shuffle(tier)) { if (out.length < want) out.push(x.i); }
+    const sh = shuffle(tier), near = i => out.includes(i - 1) || out.includes(i + 1);
+    for (const x of sh) { if (out.length < want && !out.includes(x.i) && !near(x.i)) out.push(x.i); }   // avoid two blanks side by side
+    for (const x of sh) { if (out.length < want && !out.includes(x.i)) out.push(x.i); }
     if (out.length >= want) break;
   }
   if (!out.length && !exclude) {
@@ -807,16 +805,21 @@ function saveVoiceFile(file) {
   a.download = file.name;
   a.click();
 }
-async function elevenBlob(text) {
+// How tricky items are read aloud (only the request changes, the text on screen does not).
+const SAY_AS = [[/\b0?7:30\b/g, 'seven thirty'], [/\b0?7:45\b/g, 'seven forty five'], [/\b405\b/g, 'four oh five'], [/\b911\b/g, 'nine one one'], [/\bDMV\b/g, 'D M V'], [/\bGPS\b/g, 'G P S'], [/\bUK\b/g, 'U K'], [/drive-thru/gi, 'drive through']];
+const spokenText = t => SAY_AS.reduce((a, [r, w]) => a.replace(r, w), String(t));
+let lastVoice = '';
+async function elevenBlob(text, redo) {
   const c = elevenCfg(), id = 'https://tts.local/' + c.voice + '/' + encodeURIComponent(text);
   let store = null;
-  try { store = await caches.open(ELEVEN_CACHE); const hit = await store.match(id); if (hit) return await hit.blob(); } catch (e) { }
+  try { store = await caches.open(ELEVEN_CACHE); const hit = redo ? null : await store.match(id); if (hit) return await hit.blob(); } catch (e) { }
   const r = await fetch(ELEVEN_API + 'text-to-speech/' + encodeURIComponent(c.voice) + '?output_format=mp3_44100_64', {   // smaller files
     method: 'POST', headers: { 'xi-api-key': c.key, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, model_id: 'eleven_flash_v2_5' })
+    body: JSON.stringify({ text: spokenText(text), model_id: redo ? 'eleven_multilingual_v2' : 'eleven_flash_v2_5', voice_settings: { stability: 0.7, similarity_boost: 0.8 } })
   });
   if (!r.ok) throw new Error('ElevenLabs error ' + r.status);
   const blob = await r.blob();
+  if (blob.size < 800) throw new Error('ElevenLabs sent an empty clip');
   try { if (store) await store.put(id, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } })); } catch (e) { }
   return blob;
 }
@@ -824,6 +827,7 @@ let elevenUrl = null;
 function elevenSay(text, fallback) {
   stopAudio();
   const tok = audioTok;
+  if (elevenOn()) { lastVoice = text; const f = document.getElementById('fixv'); if (f) f.hidden = false; }
   return voiceBlob(text).then(blob => {
     if (tok !== audioTok) return;
     const a = getAu();
@@ -837,6 +841,18 @@ function elevenSay(text, fallback) {
   }).catch(err => { if (tok === audioTok) fallback(err); });
 }
 let guideLang = 'en';
+(function () {   // "Fix voice": make the last clip again if it sounded wrong
+  const b = document.createElement('button');
+  b.id = 'fixv'; b.type = 'button'; b.hidden = true; b.className = 'sec'; b.textContent = '🔄 Fix voice';
+  b.style.cssText = 'position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50';
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = 'Making…';
+    try { await elevenBlob(lastVoice, true); elevenSay(lastVoice, () => { }); b.textContent = '🔄 Fix voice'; }
+    catch (e) { b.textContent = 'Failed, tap again'; }
+    b.disabled = false;
+  };
+  document.body.appendChild(b);
+})();
 const VOICE_GUIDE = {
   en: "<ol style=\"line-height:1.8;padding-left:22px\"><li>Open <b>elevenlabs.io</b> in your browser and create a free account.</li><li>Open the menu, tap <b>Developers</b>, then <b>API Keys</b>.</li><li>Tap <b>Create API Key</b> and give it any name, for example “Sentence Quiz”.</li><li>Keep <b>Restrict Key</b> on.</li><li>Find <b>Text to Speech</b> and choose <b>Access</b>.</li><li>Find <b>Voices</b> and choose <b>Read</b>.</li><li>Leave everything else on <b>No Access</b>.</li><li>Tap <b>Create Key</b> and copy the key right away. It is shown only once.</li><li>Come back to this screen, paste the key in the box and tap <b>Load voices</b>.</li><li>Choose a voice, then tap <b>Test</b>.</li></ol><p><b>Good to know</b></p><ul style=\"line-height:1.8;padding-left:22px\"><li>Your key is like a password. Do not send it to anyone.</li><li>Each person uses their own account and their own free credits.</li><li>A word needs internet the first time. After that it is saved on your phone.</li><li>If something goes wrong, the app uses the phone voice.</li><li>“No Permissions Selected” means you skipped steps 5 and 6. Tap Cancel and set them.</li><li>Error 401: check that you copied the whole key and set steps 5 and 6.</li><li>If one voice does not work on the free plan, try another one.</li></ul>",
   ar: "<ol><li>افتح <b>elevenlabs.io</b> من المتصفح واعمل حساب مجاني.</li><li>من القايمة افتح <b>Developers</b> ثم <b>API Keys</b>.</li><li>دوس <b>Create API Key</b> واكتب أي اسم، مثلا <b>Sentence Quiz</b>.</li><li>سيب <b>Restrict Key</b> شغال.</li><li>في <b>Text to Speech</b> اختار <b>Access</b>.</li><li>في <b>Voices</b> اختار <b>Read</b>.</li><li>سيب الباقي كله على <b>No Access</b>.</li><li>دوس <b>Create Key</b> وانسخ المفتاح فورا، لأنه بيظهر مرة واحدة بس.</li><li>ارجع للشاشة دي، الصق المفتاح ودوس <b>Load voices</b>.</li><li>اختار الصوت ودوس <b>Test</b>.</li></ol><p><b>خد بالك</b></p><ul><li>المفتاح زي كلمة السر، ما تبعتوش لأي حد.</li><li>كل شخص بيستخدم حسابه ورصيده.</li><li>كل كلمة محتاجة نت أول مرة بس، وبعدها بتتحفظ على الموبايل.</li><li>لو حصل أي خطأ، التطبيق بيرجع لصوت الموبايل.</li><li>لو ظهرت <b>No Permissions Selected</b> دوس Cancel وظبط الخطوتين 5 و 6.</li><li>لو ظهر <b>error 401</b> اتأكد إنك نسخت المفتاح كله وظبطت الخطوتين 5 و 6.</li><li>لو صوت معين ما اشتغلش في الخطة المجانية، جرب غيره.</li></ul>"
@@ -1097,7 +1113,7 @@ const unlockOnce = () => {
 };
 ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, unlockOnce, true));
 
-const MAX_BLOB_CACHE = 6, blobCache = new Map();
+const MAX_BLOB_CACHE = 3, blobCache = new Map();
 async function blobFor(url) {
   if (blobCache.has(url)) {
     const u = blobCache.get(url);
@@ -1247,7 +1263,6 @@ function resumeSession(s) {
   active = true;
   if (s.cfgMode && s.cfgMode !== 'Browse' && OPTS.mode.includes(s.cfgMode)) cfg.mode = s.cfgMode;
   if (quiz.some(q => q.dictOnly) || cfg.mode === 'Dictation') showDict();
-  else if (cfg.mode === 'Read') showRead();
   else show();
 }
 document.addEventListener('visibilitychange', () => {
@@ -1543,12 +1558,13 @@ function showPdfChooser(nums) {
   app.querySelectorAll('[data-pn]').forEach(b => { b.onclick = () => showPdf(b.dataset.pn); });
 }
 
+const GUIDE_MORE = [["Start in 3 steps", "ابدأ في 3 خطوات", "Open Settings, choose Mode and Level, then tap a PDF.", "افتح Settings، اختار الوضع والمستوى، وبعدين دوس على ملف."], ["A library that keeps growing", "مكتبة بتكبر على طول", "New PDFs can be added at any time. Each gets the next number (01, 02, 03 and onwards) and sentence numbers continue. Review, Search, Words and Due today include them automatically.", "تقدر تضيف ملفات جديدة في أي وقت. كل ملف بياخد الرقم اللي بعده (01 و02 و03 وهكذا)، وترقيم الجمل بيكمل، و Review والبحث و Words و Due today بيشملوه لوحدهم."], ["Levels", "المستويات", "Beginner removes short everyday words. Intermediate removes medium words. Advanced removes long, less common words. Choose 2, 3 or 4 blanks. Each round picks again.", "Beginner بيشيل كلمات قصيرة وسهلة. Intermediate كلمات متوسطة. Advanced كلمات طويلة وأقل شيوعًا. اختار 2 أو 3 أو 4 فراغات، وكل جولة بيختار من جديد."], ["Fill blanks", "املأ الفراغات", "Type the missing words and tap Check. Enter jumps to the next blank. Hint shows the first letter. Translate shows the Arabic. Capitals and punctuation are not mistakes.", "اكتب الكلمات الناقصة ودوس Check. زرار Enter بينقلك للفراغ اللي بعده. Hint بيوريك أول حرف، و Translate الترجمة. الحروف الكبيرة والترقيم مش غلط."], ["Dictation", "الإملاء", "Listen as many times as you like, then type the whole sentence. Missing and extra words are listed.", "اسمع أي عدد مرات واكتب الجملة كلها، وهتظهر لك الكلمات الناقصة والزيادة."], ["Mistakes and review", "الأخطاء والمراجعة", "Retry mistakes tests your wrong words plus new ones. A sentence you got wrong comes back in Due today after 1 day, then 3, 7, 14 and 30 days.", "Retry mistakes بيختبرك في الغلط ومعاه كلمات جديدة. الجملة اللي غلطت فيها بترجع في Due today بعد يوم، ثم 3 و7 و14 و30 يوم."], ["Voice and Fix voice", "الصوت وتصليحه", "With App voice on, a Fix voice button appears after a clip plays. Tap it if a word sounded wrong: a new, higher quality clip replaces it on this device. It uses ElevenLabs credits.", "لما App voice يكون شغال، بيظهر زرار Fix voice بعد تشغيل الصوت. لو كلمة طلعت غلط دوس عليه، وهيتعمل صوت جديد بجودة أعلى مكانه على الجهاز ده. ده بيستهلك من رصيد ElevenLabs."], ["Updates and Refresh", "التحديث", "The bottom of the home screen shows the date and time of the last upload. The app checks when you come back to it. Refresh loads the newest version now. GitHub can take a few minutes to publish.", "تحت في الصفحة الرئيسية تاريخ ووقت آخر رفع. التطبيق بيتأكد لما ترجع له، و Refresh بيجيب أحدث نسخة فورًا. GitHub ممكن ياخد كام دقيقة عشان ينشر."], ["Phone and computer", "الموبايل والكمبيوتر", "iPhone: open in Safari, Share, Add to Home Screen. Computer: use the install icon in Chrome or Edge. Recordings work offline after the first play.", "على الآيفون: افتحه في Safari ثم Share ثم Add to Home Screen. على الكمبيوتر: دوس علامة التثبيت في Chrome أو Edge. التسجيلات بتشتغل من غير نت بعد أول تشغيل."]];
 function showGuide() {
   stopAudio();
   scrollTopApp();
   const last = String(LIBRARY.length).padStart(2, '0');
   const tiles = [
-    [268, "📚", "Your PDFs", `Pick any set from 01 to ${last} and train with its own sentence-by-sentence audio.`, `اختار أي ملف من 01 إلى ${last} واتدرب عليه بتسجيل صوتي لكل جملة.`],
+    [268, "📚", "Your PDFs", `${last} sets now and more can be added. Train with its own sentence-by-sentence audio.`, `عندك ${last} ملف دلوقتي وتقدر تزود. اتدرب بتسجيل صوتي لكل جملة.`],
     [330, "🎲", "Review", "Mix several PDFs in one round. Select all, Clear and live search included.", "اخلط كذا PDF في جولة واحدة، ومعاها Select all و Clear وبحث فوري."],
     [12, "🎯", "Due today", "Sentences that are ready to review, on a 1 · 3 · 7 · 14 · 30 day schedule.", "الجمل اللي جه ميعاد مراجعتها، على نظام 1 · 3 · 7 · 14 · 30 يوم."],
     [150, "✏️", "Fill blanks", "Type the missing words. Wrong ones come back in the retry, with new words added.", "اكتب الكلمات الناقصة. الغلط بيرجعلك تاني في الإعادة مع كلمات جديدة."],
@@ -1563,55 +1579,50 @@ function showGuide() {
     [310, "🗣️", "Voice", "Pick a phone voice. This list is hidden while App voice is on.", "اختار صوت من أصوات الموبايل. القايمة دي بتختفي لما App voice يكون شغال."],
     [265, "🎙️", "App voice", "Use your own ElevenLabs key for a natural voice in Words. Open it from Settings for the full steps.", "استخدم مفتاح ElevenLabs بتاعك عشان صوت طبيعي للكلمات. افتحها من Settings وهتلاقي الخطوات كاملة."],
     [190, "📤", "Share my voice", "Inside App voice: make the voice file and upload it, so everyone hears the Words list in your voice. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملف الصوت وارفعه، والكل هيسمع كلمات Words بصوتك. الصوت من ElevenLabs (elevenlabs.io)."],
-    [100, "🆕", "What's new", "At the bottom of the home screen: the last update and what changed.", "تحت في الصفحة الرئيسية: آخر تحديث وإيه اللي اتغير."],
+    [100, "🆕", "Refresh", "At the bottom of the home screen: last update time and a Refresh button.", "تحت في الصفحة الرئيسية: وقت آخر تحديث وزرار Refresh."],
   ];
   const ar = guideLang === 'ar';
-  app.innerHTML = `<div class="card guide-hero-card"><div class="guide-top"><div><span class="guide-kicker">Quick tour</span><h2 style="margin:4px 0 0">How to use Sentence Quiz</h2></div><div style="display:flex;gap:8px"><button class="sec ico" id="glang" type="button">${ar ? 'English' : 'العربية'}</button><button class="sec ico" id="gback" type="button">Back</button></div></div><div class="gstrip" aria-hidden="true"><span>📚</span><i>›</i><span>✏️</span><i>›</i><span>🎧</span><i>›</i><span>🔁</span><i>›</i><span>🏆</span></div><div class="ggrid">${tiles.map(([h, ico, t, en, arT]) => `<div class="gtile" style="--h:${h}"><div class="gico" aria-hidden="true">${ico}</div><div class="gtxt${ar ? ' ar' : ''}" dir="${ar ? 'rtl' : 'ltr'}"><b dir="ltr">${t}</b><span>${ar ? arT : en}</span></div></div>`).join('')}</div><div class="actions"><button class="main" id="gstart" type="button">Start practicing</button></div></div>`;
+  app.innerHTML = `<div class="card guide-hero-card"><div class="guide-top"><div><span class="guide-kicker">Quick tour</span><h2 style="margin:4px 0 0">How to use Sentence Quiz</h2></div><div style="display:flex;gap:8px"><button class="sec ico" id="glang" type="button">${ar ? 'English' : 'العربية'}</button><button class="sec ico" id="gback" type="button">Back</button></div></div><div class="gstrip" aria-hidden="true"><span>📚</span><i>›</i><span>✏️</span><i>›</i><span>🎧</span><i>›</i><span>🔁</span><i>›</i><span>🏆</span></div><div class="ggrid">${tiles.map(([h, ico, t, en, arT]) => `<div class="gtile" style="--h:${h}"><div class="gico" aria-hidden="true">${ico}</div><div class="gtxt${ar ? ' ar' : ''}" dir="${ar ? 'rtl' : 'ltr'}"><b dir="ltr">${t}</b><span>${ar ? arT : en}</span></div></div>`).join('')}</div><h2 style="margin:20px 0 8px" dir="${ar ? 'rtl' : 'ltr'}">${ar ? 'الشرح بالتفصيل' : 'Full guide'}</h2>${GUIDE_MORE.map(g => `<details style="margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:10px" dir="${ar ? 'rtl' : 'ltr'}"><summary style="cursor:pointer;font-weight:700">${g[ar ? 1 : 0]}</summary><p style="margin:8px 0 0">${g[ar ? 3 : 2]}</p></details>`).join('')}<div class="actions"><button class="main" id="gstart" type="button">Start practicing</button></div></div>`;
   document.getElementById('glang').onclick = () => { guideLang = ar ? 'en' : 'ar'; showGuide(); };
   document.getElementById('gback').onclick = () => home();
   document.getElementById('gstart').onclick = () => home();
 }
 
-/* ===================== Version note ("What's new") ===================== */
-// Newest first. For EVERY update add a new entry at the TOP (id + 1, date, time, what changed).
-const APP_UPDATES = [
-  { id: 21, when: "Dec 22, 2026 · 2:48 AM", title: "PDF 12 added", items: ["Added PDF 12 (sentences 111–120): Finance and transactions. No recording yet."] },
-  { id: 20, when: "Dec 21, 2026", title: "One voice everywhere", items: ["App voice has a new choice: use this voice for all sentences. Your recordings stay."] },
-  { id: 19, when: "Dec 21, 2026", title: "PDFs without a recording", items: ["A new PDF can be added without audio: the app voice reads its sentences.", "Speed now works with the app voice."] },
-  { id: 18, when: "Dec 21, 2026", title: "Arabic help and shared voice", items: ["How to use and the App voice guide now have an Arabic button, with new cards for the latest features.", "You can make a voice file so everyone hears the Words list in the same voice."] },
-  { id: 17, when: "Dec 21, 2026", title: "New open and close buttons", items: ["New animated arrows for the lists.", "The phone Voice list is hidden while App voice is on."] },
-  { id: 16, when: "Dec 21, 2026", title: "App voice guide", items: ["App voice screen now explains, step by step, how to get your own key."] },
-  { id: 15, when: "Dec 21, 2026", title: "App voice", items: ["Settings has App voice (ElevenLabs): your own key, one voice for words, saved on the phone after the first play."] },
-  { id: 14, when: "Dec 21, 2026", title: "Choose the voice", items: ["New Voice list in Settings: pick the phone voice used by Hear."] },
-  { id: 13, when: "Dec 21, 2026", title: "Faster and smoother", items: ["Scrolling and taps are lighter on the phone.", "On a slow connection the app opens from the saved copy."] },
-  { id: 12, when: "Dec 21, 2026 \u00b7 2:32 AM", title: "Words mode", items: ["Mode now has Words instead of Read.", "Pick a PDF to see its key words in order: tap Hear for the word, Sentence to open its sentence with translation and sound."] },
-  { id: 11, when: "Dec 21, 2026 · 2:21 AM", title: "No more getting stuck in the PDF", items: ["Removed Open in browser (it left the app with no way back).", "New Share / Print button opens the phone share sheet (Print, Save to Files) while you stay inside the app."] },
-  { id: 10, when: "Dec 20, 2026 · 10:44 PM", title: "PDF viewer with zoom", items: ["The original PDF now opens in a viewer with zoom in (+), zoom out (\u2212), Fit, Small, and two-finger pinch.", "New Open in browser button shows the PDF file itself, where you can use Share \u2192 Print."] },
-  { id: 9, when: "Dec 20, 2026 · 10:01 PM", title: "Original is now a Mode", items: ["Settings \u2192 Mode has a new choice: Original. With it selected, tapping a PDF opens its original file inside the app.", "The separate Original PDF row in Settings was removed."] },
-  { id: 8, when: "Dec 20, 2026 · 9:59 PM", title: "PDF opens inside the app", items: ["Open PDF now shows the original inside the app, with a Back button at the top and bottom (it used to leave the app with no way back)."] },
-  { id: 7, when: "Dec 20, 2026 · 9:40 PM", title: "All original PDFs added", items: ["The original PDFs for 01–11 are now in the app folder, so Settings → Original PDF opens any of them."] },
-  { id: 6, when: "Dec 20, 2026 · 9:35 PM", title: "Original PDF", items: ["New Settings option: pick a PDF number, tap Open PDF, and its original file opens.", "PDFs are stored in the app folder as pdf/NN.pdf. If one is missing, the app says so."] },
-  { id: 5, when: "Dec 20, 2026 · 9:30 PM", title: "Collapsible Settings", items: ["Settings is now a drop-down: tap the title to open or close it.", "When closed it shows a one-line summary of your current choices."] },
-  { id: 4, when: "Dec 20, 2026 · 9:24 PM", title: "Version note", items: ["New \"Last update\" note at the bottom of the home screen.", "New What's new list: every update with its date and what changed."] },
-  { id: 3, when: "Dec 20, 2026", title: "Simple Egyptian word meanings", items: ["Word meanings rewritten in simple Egyptian Arabic.", "Sentence 99 dash fixed, so each word translates on its own."] },
-  { id: 2, when: "Dec 20, 2026", title: "Missing word meanings fixed", items: ["69 words from sentences 91–110 had no meaning when tapped. Now every word in the app has one."] },
-  { id: 1, when: "Dec 20, 2026 · 4:41 PM", title: "PDF 11 added", items: ["Added PDF 11 (sentences 101–110) with its audio."] },
-  { id: 0, when: "Earlier", title: "Before this log", items: ["PDFs 01–10 with audio, fill-in quiz, dictation, and word meanings on tap."] }
-];
-(function () {
-  const st = document.createElement('style');
-  st.textContent = '.ver-note{text-align:center;margin:18px 0 8px}.ver-btn{display:inline-block;color:inherit;opacity:.55;font-size:12px;padding:8px 12px;cursor:pointer;text-decoration:underline dotted;-webkit-tap-highlight-color:transparent}.ver-btn:active{opacity:.95}.upd{margin:0 0 16px}.upd small{display:block;opacity:.6;margin:2px 0 0}.upd ul{margin:6px 0 0;padding-left:18px}';
-  document.head.appendChild(st);
-})();
-function versionFooter() {
-  const u = APP_UPDATES[0];
-  return `<div class="ver-note"><div class="ver-btn" id="verBtn" role="button" tabindex="0">Last update: ${esc(u.when)} · tap for details</div></div>`;
+/* ===================== Last update + Refresh ===================== */
+// The date comes from the server (GitHub Pages), so it changes by itself after every upload.
+const APP_FILES = ['./', 'index.html', 'style.css', 'app.js'];
+let loadedStamp = 0;
+async function serverStamp() {
+  try {
+    const all = await Promise.all(APP_FILES.map(f => fetch(f, { method: 'HEAD', cache: 'no-store' })));
+    return Math.max(0, ...all.map(r => (r.ok && Date.parse(r.headers.get('Last-Modified'))) || 0));
+  } catch (e) { return 0; }
 }
-function showUpdates() {
-  stopAudio();
-  scrollTopApp();
-  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">What's new</h2><button class="sec" id="uback" type="button">Back</button></div><p class="muted" style="margin:8px 0 14px">Latest first. Every update is saved here with its date and what changed.</p>${APP_UPDATES.map(u => `<div class="upd"><b>${esc(u.title)}</b><small>${u.id ? 'Update ' + u.id + ' · ' : ''}${esc(u.when)}</small><ul>${u.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`;
-  document.getElementById('uback').onclick = () => home();
+function showStamp() {
+  const el = document.getElementById('verWhen');
+  if (el) el.textContent = loadedStamp ? new Date(loadedStamp).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : 'unknown';
+}
+async function refreshApp() {
+  const b = document.getElementById('refreshBtn');
+  if (!(await serverStamp())) { if (b) b.textContent = 'No connection'; return; }
+  try {
+    for (const k of await caches.keys()) {
+      if (!k.startsWith('sq-app')) continue;
+      const c = await caches.open(k);
+      for (const f of APP_FILES) await c.delete(f, { ignoreSearch: true });
+    }
+  } catch (e) { }
+  location.reload();
+}
+async function checkUpdate() {
+  const t = await serverStamp();
+  if (!t) return;
+  if (!loadedStamp) { loadedStamp = t; showStamp(); }
+  else if (t > loadedStamp && document.getElementById('verWhen')) refreshApp();   // only from the home screen, never mid-quiz
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
+function versionFooter() {
+  return `<div style="text-align:center;margin:18px 0 8px"><div class="muted" style="font-size:13px;margin-bottom:8px">Last update: <span id="verWhen">…</span></div><button class="sec" id="refreshBtn" type="button">🔄 Refresh</button></div>`;
 }
 
 /* ===================== Home ===================== */
@@ -1670,7 +1681,8 @@ function home() {
   };
   bindFiles();
   app.insertAdjacentHTML('beforeend', versionFooter());
-  const vb = document.getElementById('verBtn'); if (vb) { vb.onclick = showUpdates; vb.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') showUpdates(); }; }
+  document.getElementById('refreshBtn').onclick = refreshApp;
+  showStamp();
   const rYes = document.getElementById('resumeYes'); if (rYes && draft) rYes.onclick = () => resumeSession(draft);
   const rNo = document.getElementById('resumeNo'); if (rNo) rNo.onclick = () => { clearSession(); home(); };
   document.getElementById('review').onclick = () => reviewSelect();
@@ -1740,7 +1752,7 @@ function startQuiz(list, label, isRetry) {
   mode = label;
   if (cfg.mode === 'Browse') { clearSession(); active = false; showBrowse(list.map(x => x.s)); return; }
   if (cfg.mode === 'Words') { clearSession(); active = false; showWords(list.map(x => x.s)); return; }
-  const pick = isRetry ? shuffle(list) : shuffle(list).slice(0, cfg.mode === 'Read' ? list.length : cfg.count);
+  const pick = isRetry ? shuffle(list) : shuffle(list).slice(0, cfg.count);
   quiz = pick.map(({ s, forced, avoid, dictOnly }) => {
     const tokens = tokenize(s.t);
     let rem;
@@ -1764,8 +1776,7 @@ function startQuiz(list, label, isRetry) {
   dictAnswers = [];
   active = true;
   saveSession();
-  if (cfg.mode === 'Read') showRead();
-  else if (cfg.mode === 'Dictation' || quiz.every(q => q.dictOnly)) showDict();
+  if (cfg.mode === 'Dictation' || quiz.every(q => q.dictOnly)) showDict();
   else show();
 }
 
@@ -1816,7 +1827,6 @@ function show() {
   const q = quiz[idx];
   if (!q) return home();
   if (q.dictOnly || cfg.mode === 'Dictation') return showDict();
-  if (cfg.mode === 'Read') return showRead();
   saveSession();
   const remList = q.tokens.map((_, i) => i).filter(i => q.rem.has(i));
   let sent = '';
@@ -1939,30 +1949,6 @@ function showWords(items) {
   };
   document.getElementById('wback').onclick = () => { stopAudio(); home(); };
   bindSpeed();
-}
-
-function showRead() {
-  scrollTopApp();
-  shownAt = Date.now();
-  saveSession();
-  const q = quiz[idx];
-  if (!q) return home();
-  app.innerHTML = `${qhead(q)}<div class="card"><div class="sentence">${renderClickableSentence(q.full)}</div>${q.src.ar ? `<div class="tr" dir="rtl" lang="ar">${esc(q.src.ar)}</div>` : ''}<div class="actions"><button class="main" id="next" type="button">${idx === quiz.length - 1 ? 'Finish' : 'Next'}</button>${soundOn(q) ? `<button class="sec ico" type="button" data-say="${idx}">${emoLabel(EMOJI_ICONS.listen, 'Listen')}</button><button class="sec ico" id="auto" type="button">${emoLabel(EMOJI_ICONS.loop, 'Auto: ' + (cfg.auto ? 'On' : 'Off'), cfg.auto ? 'em-spin' : '')}</button>` : ''}</div>${soundOn(q) ? speedHtml() : ''}${exitHtml()}</div>`;
-  bindWordPop(app.querySelector('.card'), q.num);
-  bindExtras(q);
-  const ab = document.getElementById('auto');
-  if (ab) ab.onclick = () => {
-    cfg.auto = !cfg.auto;
-    ab.innerHTML = emoLabel(EMOJI_ICONS.loop, 'Auto: ' + (cfg.auto ? 'On' : 'Off'), cfg.auto ? 'em-spin' : '');
-    if (cfg.auto) playItem(q); else stopAudio();
-  };
-  document.getElementById('next').onclick = () => {
-    if (Date.now() - shownAt < guardMs()) return;
-    idx++;
-    if (idx < quiz.length) showRead();
-    else { stopAudio(); clearSession(); home(); }
-  };
-  if (cfg.auto && soundOn(q)) playItem(q);
 }
 
 /* ---------- Dictation ---------- */
@@ -2111,3 +2097,4 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { }); });
 }
 if (!elevenOn()) loadSharedVoice();
+checkUpdate();

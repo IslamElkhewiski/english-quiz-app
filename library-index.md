@@ -30,11 +30,11 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 5b. Add the 10 sentences' target words to `WORDS` in `app.js`: `NNN: ['word or phrase', 'Arabic meaning']` (used by Mode → Words). Take them from the PDF's word column; if it has no meaning, write a short one and say so.
 6. Run `python3 check-words.py app.js`. It must print `ALL GOOD`: every sentence has a `WORDS` entry, every word has an Arabic meaning, counts match (sentences = translations = audio segments), numbering continues. If it lists words, add them to `WORD_DICT` (and sentence-specific meanings to `CONTEXT_WORD_DICT`) in simple Egyptian Arabic, then run it again.
 7. Listen once to the new recording in the app (tap each sentence) to make sure no sentence is cut.
-8. Add a new entry at the TOP of `APP_UPDATES` in `app.js` (id + 1, date and time, short list of what changed). It shows as "Last update" on the home screen. Do this for every update, not only new PDFs.
+8. The "Last update" date on the home screen changes by itself after upload.
 
 ## Original PDFs inside the app (`pdf/NN.pdf`)
 
-All 11 original PDFs are stored in the `pdf/` folder next to `app.js`, named by their number (`pdf/01.pdf` … `pdf/11.pdf`). Set Settings → Mode → **Original**, then tap a PDF in the list to open its original file inside the app.
+The original PDFs for 01–11 are stored (add pdf/12.pdf if missing) in the `pdf/` folder next to `app.js`, named by their number (`pdf/01.pdf` … `pdf/11.pdf`). Set Settings → Mode → **Original**, then tap a PDF in the list to open its original file inside the app.
 Files uploaded for 01–03 and 10 had slightly different names than the first ones listed in the table above (`Everyday_Spoken_Routine___Part_1__Items_1_10_.pdf`, `…Part_2__Items_11_20_.pdf`, `…Part_3__Items_21_30_.pdf`, `10.pdf`); they are the same PDFs, now stored under the numbers.
 For every new PDF, also save its original as `pdf/NN.pdf` (checklist step 2b).
 The in-app viewer (zoom, Fit, Small, pinch) shows page images made from each PDF: `pdf/NN-1.png` (and `NN-2.png`, … for more pages), rendered at 200 dpi with `pdftoppm -r 200 -png -singlefile`. If the images are missing, the viewer falls back to showing the PDF file itself (no zoom buttons). Ask Claude to make the images together with the PDF.
