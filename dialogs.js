@@ -1,76 +1,152 @@
-/* Dialogues: one connected story for every 10 files. Add the next one to DIALOGS. [brackets] = blank. */
-const DIALOGS = [{ title: 'Files 01–10 · A busy day', lines: [
-['Maya','Hi, Sam! You look [sleepy]. Did you [wake up] late?','أهلًا يا سام! شكلك نعسان. صحيت متأخر؟'],
-['Sam','Yes. My [alarm] clock rang, but I stayed in [bed].','أيوه. المنبه رن بس فضلت في السرير.'],
-['Maya','Did you still take a [shower]?','برضه أخدت دش؟'],
-['Sam','A [quick] one. Then I [got dressed] and made some [coffee].','دش سريع. وبعدين لبست وعملت قهوة.'],
-['Maya','Good. What is on your [schedule] [today]?','كويس. إيه جدولك النهارده؟'],
-['Sam','I have a [delivery] at ten and an [appointment] at two.','عندي توصيلة الساعة عشرة وميعاد الساعة اتنين.'],
-['Maya','Do you have the [address]?','معاك العنوان؟'],
-['Sam','Yes, and the [phone number]. But I [need help] with the [directions].','أيوه، ورقم التليفون. بس محتاج مساعدة في الاتجاهات.'],
-['Maya','There is a lot of [traffic], so there may be a [delay].','الزحمة كتير، فممكن يبقى فيه تأخير.'],
-['Sam','Then I will send the customer an [update].','يبقى هبعت للعميل تحديث.'],
-['Maya','Is your car okay? Do you need a [gas station]?','عربيتك تمام؟ محتاج بنزينة؟'],
-['Sam','Yes. I also need a [parking spot] near the building.','أيوه. ومحتاج كمان مكان ركن جنب المبنى.'],
-['Maya','Do not forget your [driver\'s license] and [insurance].','ما تنساش رخصتك والتأمين.'],
-['Sam','I have them. After work, I will go to the [grocery store].','معايا. بعد الشغل هروح محل البقالة.'],
-['Maya','Keep the [receipt]. You may need a [refund].','خلي الإيصال. ممكن تحتاج ترجع فلوسك.'],
-['Sam','Good idea. Is the bill [due date] [tomorrow]?','فكرة كويسة. ميعاد دفع الفاتورة بكرة؟'],
-['Maya','Yes. It is [urgent], so I will send you a [reminder].','أيوه. الموضوع مستعجل، فهبعت لك تذكير.'],
-['Sam','[Thank you]! Can we [catch up] in a café tonight?','شكرًا! نتقابل ندردش في كافيه بالليل؟'],
-['Maya','Sure. Please [confirm] the time after your [shift].','أكيد. أكد لي الميعاد بعد ورديتك.'],
-]}];
+/* Dialogues (files 01–10), one per level. Each turn: [speaker, [english, arabic], …] */
+const DIALOGS = {
+Beginner: { title: 'A simple morning', turns: [
+['Maya',['Good morning, Sam!','صباح الخير يا سام!'],['Did you wake up early today?','صحيت بدري النهارده؟']],
+['Sam',['No, I did not.','لا، ما صحيتش بدري.'],['My alarm clock rang, but I stayed in bed.','المنبه رن بس فضلت في السرير.']],
+['Maya',['Are you still sleepy?','لسه نعسان؟']],
+['Sam',['A little.','شوية.'],['I will take a quick shower.','هاخد دش سريع.'],['Water wakes me up.','المية بتفوقني.']],
+['Maya',['Good idea.','فكرة كويسة.'],['I will make some warm coffee.','هعمل قهوة دافية.']],
+['Sam',['Thank you!','شكرًا!'],['Can I have some toast too?','ممكن توست كمان؟']],
+['Maya',['Sure.','أكيد.'],['The toast is in the kitchen.','التوست في المطبخ.'],['Did you make your bed?','رتبت سريرك؟']],
+['Sam',['Yes, I did.','أيوه رتبته.'],['My room looks tidy now.','أوضتي بقت مترتبة.']],
+['Maya',['What will you do today?','هتعمل إيه النهارده؟']],
+['Sam',['I will go to the grocery store.','هروح محل البقالة.'],['We need rice, soup and vegetables.','محتاجين رز وشوربة وخضار.']],
+['Maya',['Do you have cash or a card?','معاك كاش ولا كارت؟']],
+['Sam',['I have a card.','معايا كارت.'],['I will keep the receipt.','هحتفظ بالإيصال.']],
+['Maya',['Great.','عظيم.'],['See you tonight!','أشوفك بالليل!']],
+]},
+Intermediate: { title: 'A delivery day', turns: [
+['Sam',['Excuse me, Maya, I need help with my schedule.','لو سمحتي يا مايا، محتاج مساعدة في جدولي.'],['I have a delivery at ten and an appointment at two.','عندي توصيلة الساعة عشرة وميعاد الساعة اتنين.']],
+['Maya',['Do you have the address and the phone number?','معاك العنوان ورقم التليفون؟']],
+['Sam',['I have the address, but the directions are not clear.','معايا العنوان بس الاتجاهات مش واضحة.'],['Also, the traffic is terrible this morning.','وكمان الزحمة وحشة جدًا الصبح ده.']],
+['Maya',['Then there may be a delay.','يبقى ممكن يحصل تأخير.'],['You should send the customer an update before you leave.','المفروض تبعت للعميل تحديث قبل ما تمشي.']],
+['Sam',['Good point.','عندك حق.'],['I will also check the tracking number and ask for a signature.','وكمان هراجع رقم التتبع وأطلب توقيع.']],
+['Maya',['Is your car ready for the trip?','عربيتك جاهزة للمشوار؟']],
+['Sam',['Almost.','تقريبًا.'],['I need to stop at a gas station and find a parking spot near the building.','محتاج أقف في بنزينة وألاقي ركنة قريبة من المبنى.']],
+['Maya',['Do not forget your driver\'s license and your insurance.','ما تنساش رخصتك والتأمين.'],['Last week you left them at home.','الأسبوع اللي فات سيبتهم في البيت.']],
+['Sam',['I remember.','فاكر.'],['This time they are in my bag.','المرة دي هما في شنطتي.']],
+['Maya',['What if the customer is not available?','ولو العميل مش موجود؟']],
+['Sam',['I will call him and reschedule the delivery.','هكلمه وأحدد ميعاد تاني للتوصيلة.'],['It is the company policy.','دي سياسة الشركة.']],
+['Maya',['Great.','تمام.'],['Call me when you finish, and we can catch up in a café.','كلمني لما تخلص ونتقابل ندردش في كافيه.']],
+]},
+Advanced: { title: 'An urgent problem at work', turns: [
+['Maya',['Sam, have you seen the notice from the manager?','سام، شفت الإشعار اللي من المدير؟'],['There is an urgent issue with yesterday\'s delivery.','فيه مشكلة مستعجلة في توصيلة امبارح.']],
+['Sam',['Not yet.','لسه لأ.'],['I assumed everything had gone smoothly because the customer did not complain.','افترضت إن كله مشي تمام لأن العميل ما اشتكاش.']],
+['Maya',['Apparently, he submitted an inquiry this morning and requested a refund.','الظاهر إنه بعت استفسار الصبح وطلب استرداد فلوسه.'],['According to him, the package arrived damaged.','وهو بيقول إن الطرد وصل متضرر.']],
+['Sam',['That is strange.','غريبة.'],['I took a photo of it and received a signature, so I have proof.','أنا صورته وأخدت توقيع، يعني معايا إثبات.']],
+['Maya',['Excellent.','ممتاز.'],['Please attach every document and confirm the total amount on the receipt.','لو سمحت أرفق كل المستندات وأكد المبلغ الإجمالي في الإيصال.']],
+['Sam',['I can do that after my shift.','أقدر أعمل كده بعد ورديتي.'],['Is there a deadline?','فيه آخر ميعاد؟']],
+['Maya',['Unfortunately, it is due today.','للأسف آخره النهارده.'],['If we miss it, the company may charge an extra fee.','ولو فاتنا، الشركة ممكن تحسب رسوم زيادة.']],
+['Sam',['In that case, it becomes my top priority.','في الحالة دي تبقى أول أولوياتي.'],['I will postpone the maintenance appointment until tomorrow.','هأجل ميعاد الصيانة لبكرة.']],
+['Maya',['Make sure you follow the procedure.','اتأكد إنك ماشي على الإجراء.'],['Last time, we lost a case because one detail was missing.','المرة اللي فاتت خسرنا شكوى عشان تفصيلة واحدة كانت ناقصة.']],
+['Sam',['I will double-check the instructions and ask for feedback before I send the report.','هراجع التعليمات تاني وأطلب رأيك قبل ما أبعت التقرير.']],
+['Maya',['That would improve our performance and save us a lot of time.','ده هيحسن أداءنا ويوفر علينا وقت كتير.'],['I will send you a reminder at five.','هبعت لك تذكير الساعة خمسة.']],
+['Sam',['I appreciate your assistance.','مقدر مساعدتك.'],['Without you, I would have missed it completely.','من غيرك كان هيفوتني خالص.']],
+]}};
+const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "كمان", "maya": "مايا", "ten": "عشرة", "clear": "واضح", "terrible": "وحش جدًا", "send": "يبعت", "point": "نقطة", "trip": "مشوار", "almost": "تقريبًا", "find": "يلاقي", "forget": "ينسى", "remember": "يفتكر", "company": "شركة", "caf": "كافيه", "café": "كافيه", "seen": "شاف", "yet": "لسه", "assumed": "افترضت", "smoothly": "بسلاسة", "complain": "يشتكي", "apparently": "الظاهر", "submitted": "قدّم", "requested": "طلب", "according": "حسب كلام", "arrived": "وصل", "damaged": "متضرر", "strange": "غريب", "photo": "صورة", "received": "استلمت", "excellent": "ممتاز", "please": "لو سمحت", "attach": "يرفق", "unfortunately": "للأسف", "becomes": "بيبقى", "postpone": "يأجل", "until": "لحد", "lost": "خسرنا", "detail": "تفصيلة", "double-check": "يراجع تاني", "report": "تقرير", "improve": "يحسّن", "lot": "كتير", "completely": "خالص"};
 (function () {
-  const clean = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const plain = t => t.replace(/[\[\]]/g, '');
-  let box, mode, d, run = 0;
-  const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-  const btn = (label, fn) => el('button', { type: 'button', className: 'sec ico', textContent: label, onclick: fn });
-  const halt = () => { run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); };
-  const busy = () => !getAu().paused || (window.speechSynthesis && speechSynthesis.speaking);
-  async function playAll() {
-    halt(); const mine = run, wait = ms => new Promise(r => setTimeout(r, ms));
-    for (const l of d.lines) {
-      say(plain(l[1]));
-      for (let i = 0; i < 30 && !busy() && run === mine; i++) await wait(200);   // wait for it to start
-      while (busy() && run === mine) await wait(200);
-      await wait(400);
+  const $ = (tag, cls, ...kids) => { const n = document.createElement(tag); n.className = cls; n.append(...kids); return n; };
+  const btn = (label, fn, cls) => { const b = $('button', cls || '', label); b.type = 'button'; b.onclick = fn; return b; };
+  const norm = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const SKIP = new Set('the and you are was but for not did had has this that with your his him our its will can may'.split(' '));
+  const meaning = w => { const k = w.toLowerCase().replace(/’/g, "'"); if (GLOSS[k]) return GLOSS[k]; const m = lookupWordAr(k); return m.startsWith('كلمة (') ? 'مفيش معنى محفوظ' : m; };
+  let box, level = 'Beginner', run = 0, pop;
+  const halt = () => { run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (box) box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
+  const busy = () => !getAu().paused || !!(window.speechSynthesis && speechSynthesis.speaking);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function play(list, times = 1) {          // list of [element, english]
+    halt(); const mine = run;
+    for (const [node, en] of list) for (let t = 0; t < times; t++) {
+      node.classList.add('playing'); node.scrollIntoView({ block: 'nearest' });
+      say(en);
+      for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200);
+      while (busy() && run === mine) await wait(150);
+      if (run !== mine) return;
+      await wait(times > 1 ? 1500 : 250); node.classList.remove('playing');
       if (run !== mine) return;
     }
   }
+  function word(w, node) {
+    const span = $('span', 'w', w);
+    span.onclick = e => {
+      if (!node) return;
+      if (node.classList.contains('open')) e.stopPropagation(); else return;
+      if (pop) pop.remove();
+      pop = $('span', 'pop', meaning(w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '')));
+      span.append(pop); setTimeout(() => pop && pop.remove(), 2500);
+    };
+    return span;
+  }
+  function blanks(en, n) {
+    const parts = en.split(' '), pool = parts.map((p, i) => i).filter(i => { const w = norm(parts[i]); return w.length >= 3 && !SKIP.has(w); });
+    const chosen = new Set(shuffle(pool).slice(0, n)), inputs = [], line = $('div', 'en');
+    parts.forEach((p, i) => {
+      if (!chosen.has(i)) return line.append(p + ' ');
+      const [, a, core, z] = p.match(/^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/);
+      const inp = $('input', ''); inp.style.width = core.length + 3 + 'ch'; inp.autocapitalize = 'off'; inp.dataset.a = core;
+      inputs.push(inp); line.append(a, inp, z + ' ');
+    });
+    const res = $('div', 'res');
+    const check = btn('Check', () => {
+      let ok = 0; inputs.forEach(x => { const good = norm(x.value) === norm(x.dataset.a); ok += good; x.className = good ? 'ok' : 'no'; });
+      res.textContent = ok + ' / ' + inputs.length + (ok < inputs.length ? ' · ' + inputs.map(x => x.dataset.a).join(', ') : ' ✓');
+    }, 'go');
+    return $('div', '', line, check, res);
+  }
+  function panel(en, ar, sent) {
+    const area = $('div', ''), tr = $('div', 'ar', ar); tr.dir = 'rtl';
+    const dictation = () => {
+      const t = $('textarea', ''); t.rows = 2; t.placeholder = 'Write what you hear…'; t.autocapitalize = 'off'; t.spellcheck = false;
+      const res = $('div', 'res');
+      area.replaceChildren(t, btn('▶ Hear 3 times', () => play([[sent, en]], 3), 'go'), btn('Check', () => {
+        const good = norm(t.value) === norm(en); t.className = good ? 'ok' : 'no';
+        const got = t.value.split(/\s+/).map(norm), miss = en.split(' ').filter(w => !got.includes(norm(w)));
+        res.textContent = good ? '✓ صح' : en + (miss.length ? '  (ناقص: ' + miss.join(' ') + ')' : '  (راجع الترتيب أو الزيادة)');
+      }, 'go'), res);
+      sent.classList.add('hide'); play([[sent, en]], 2);
+    };
+    const tools = $('div', 'tools', btn('🔊 Listen', () => play([[sent, en]])), btn('🔁 ×3', () => play([[sent, en]], 3)), btn('✍️ Write', dictation));
+    [1, 2, 3].forEach(n => tools.append(btn(n + ' blank' + (n > 1 ? 's' : ''), () => { halt(); sent.classList.add('hide'); area.replaceChildren(blanks(en, n)); })));
+    return $('div', 'panel', tr, tools, area);
+  }
   function draw() {
     halt();
-    const bar = el('div', { className: 'row' }, ...['Read', 'Listen', 'Fill blanks'].map(m => btn((m === mode ? '● ' : '') + m, () => { mode = m; draw(); })), btn('Close', () => { halt(); box.remove(); }));
-    const body = el('div', {}), score = el('b', {});
-    d.lines.forEach(([who, en, ar], i) => {
-      const line = el('p', { dir: 'ltr' }, el('b', { textContent: who + ': ' }));
-      const text = el('span', {});
-      if (mode === 'Fill blanks') en.split(/(\[[^\]]+\])/).forEach(part => {
-        if (part[0] !== '[') return text.append(part);
-        const a = part.slice(1, -1), inp = el('input', { className: 'blank', autocapitalize: 'off' });
-        inp.dataset.a = a; inp.style.width = Math.max(4, a.length + 2) + 'ch'; text.append(inp);
+    const all = [], body = $('div', 'paper');
+    DIALOGS[level].turns.forEach(([who, ...list]) => {
+      const text = $('div', 'text'), turn = $('div', 'turn ' + (who === 'Maya' ? 'a' : 'b'), $('div', 'who', who), text);
+      list.forEach(([en, ar]) => {
+        const sent = $('span', 's'); en.split(' ').forEach(w => sent.append(word(w, sent), ' '));
+        all.push([sent, en]); text.append(sent);
+        sent.onclick = () => {
+          const was = sent.classList.contains('open');
+          body.querySelectorAll('.panel').forEach(p => p.remove()); body.querySelectorAll('.s').forEach(s => s.classList.remove('open', 'hide')); halt();
+          if (!was) { sent.classList.add('open'); turn.append(panel(en, ar, sent)); }
+        };
       });
-      else { text.textContent = plain(en); if (mode === 'Listen') text.hidden = true; }
-      const tr = el('div', { textContent: ar, dir: 'rtl', hidden: true, className: 'muted' });
-      line.append(text, el('br', {}), btn('🔊', () => { halt(); say(plain(en)); }), ' ', btn('عربي', () => { tr.hidden = !tr.hidden; }));
-      if (mode === 'Listen') line.append(' ', btn('Show text', () => { text.hidden = !text.hidden; }));
-      body.append(line, tr);
+      body.append(turn);
     });
-    const foot = el('div', { className: 'row' });
-    if (mode === 'Fill blanks') foot.append(btn('Check', () => {
-      const all = [...body.querySelectorAll('input')]; let ok = 0;
-      all.forEach(x => { const good = clean(x.value) === clean(x.dataset.a); ok += good; x.style.background = good ? '#1f9d5533' : '#d6334433'; x.placeholder = x.dataset.a; if (!good) x.title = x.dataset.a; if (!good && x.value) x.value += ' → ' + x.dataset.a; else if (!good) x.value = '→ ' + x.dataset.a; x.style.width = x.value.length + 2 + 'ch'; x.readOnly = true; });
-      score.textContent = ok + ' / ' + all.length;
-    }), score, btn('Try again', draw));
-    else foot.append(btn('▶ Play all', playAll), btn('■ Stop', halt));
-    box.replaceChildren(el('h2', { textContent: d.title }), bar, foot, body);
+    const tabs = $('div', 'tabs', ...Object.keys(DIALOGS).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
+    const head = $('div', 'head', $('div', 'top', $('h2', '', DIALOGS[level].title), btn('✕', () => { halt(); box.remove(); })), tabs,
+      $('div', 'tools', btn('▶ Play all', () => play(all), 'go'), btn('■ Stop', halt)), $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
+    box.replaceChildren(head, body); box.scrollTop = 0;
   }
-  const open = btn('💬', () => {
-    d = DIALOGS[0]; mode = 'Read';
-    box = el('div', { id: 'dlg' });
-    box.style.cssText = 'position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg,#fff);background-color:Canvas;color:CanvasText;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))';
+  const css = document.createElement('style');
+  css.textContent = `#dlg{--bg:#f6f7fb;--card:#fff;--ink:#1c1e33;--soft:#6b6f8a;--line:#e3e5f0;--acc:#4f46e5;--hi:#ecebff;position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top,0px) 14px calc(40px + env(safe-area-inset-bottom,0px))}
+#dlg.dk{--bg:#0f1020;--card:#191a2e;--ink:#eef0ff;--soft:#9da1c2;--line:#2c2e4a;--acc:#8b8dff;--hi:#2a2b52}
+#dlg .head,#dlg .paper{max-width:680px;margin:0 auto}#dlg .head{padding:12px 0}#dlg .top{display:flex;justify-content:space-between;align-items:center}#dlg h2{margin:0;font-size:20px;color:var(--ink);text-transform:none;letter-spacing:0}
+#dlg button{font:600 14px Inter,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;box-shadow:none;width:auto;min-height:0;margin:0;cursor:pointer}
+#dlg button.on,#dlg button.go{background:var(--acc);color:#fff;border-color:var(--acc)}#dlg .tabs,#dlg .tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#dlg small{color:var(--soft)}
+#dlg .paper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px;direction:ltr;text-align:left}#dlg .turn{padding:12px 0;border-bottom:1px solid var(--line)}#dlg .turn:last-child{border:0}
+#dlg .who{font-weight:800;font-size:13px;color:var(--acc)}#dlg .b .who{color:#0d9488}#dlg .text,#dlg .en{font-size:19px;line-height:1.9}
+#dlg .s{border-radius:6px;cursor:pointer;padding:2px 0}#dlg .s.open,#dlg .s.playing{background:var(--hi)}#dlg .s.hide{filter:blur(6px);user-select:none;pointer-events:none}#dlg .w{position:relative}
+#dlg .pop{position:absolute;bottom:100%;left:0;z-index:2;white-space:nowrap;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:5px 10px;border-radius:8px;direction:rtl}
+#dlg .panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}#dlg .ar{font:600 17px Cairo,sans-serif;text-align:right}
+#dlg input,#dlg textarea{font:600 17px Inter,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px 8px;margin:0 2px;max-width:100%}#dlg textarea{width:100%;box-sizing:border-box;margin:0 0 8px}
+#dlg .ok{border-color:#16a34a}#dlg .no{border-color:#dc2626}#dlg button.go{margin:4px 6px 0 0}#dlg .res{margin-top:8px;font-weight:600}`;
+  document.head.append(css);
+  const open = btn('💬 Dialogue', () => {
+    box = $('div', document.documentElement.dataset.theme === 'dark' ? 'dk' : ''); box.id = 'dlg';
     document.body.append(box); draw();
-  });
-  open.setAttribute('aria-label', 'Dialogue practice'); open.textContent = '💬 Dialogue';
+  }, 'sec ico');
   document.querySelector('.top-actions').prepend(open);
 })();
