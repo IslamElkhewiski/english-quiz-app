@@ -50,7 +50,12 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
   const norm = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
   const SKIP = new Set('the and you are was but for not did had has this that with your his him our its will can may'.split(' '));
   const meaning = w => { const k = w.toLowerCase().replace(/’/g, "'"); if (GLOSS[k]) return GLOSS[k]; const m = lookupWordAr(k); return m.startsWith('كلمة (') ? 'مفيش معنى محفوظ' : m; };
-  let box, level = 'Beginner', run = 0, pop;
+  let box, level = 'Beginner', run = 0, pop, role = false;
+  const lastPick = {}, done = new Set();
+  const SCENE = { Beginner: ['🌅', 'The kitchen, 7:00 in the morning', '#f59e0b,#ec4899'], Intermediate: ['🚚', 'On the road, before a delivery', '#0ea5e9,#4f46e5'], Advanced: ['🚨', 'At work: a customer wants a refund', '#7c3aed,#be123c'] };
+  const star = en => { done.add(en); const m = box.querySelector('.meter'), all = DIALOGS[level].turns.flatMap(t => t.slice(1)), n = all.filter(x => done.has(x[0])).length;
+    if (m) { m.firstChild.style.width = n / all.length * 100 + '%'; m.nextSibling.textContent = '⭐ ' + n + ' / ' + all.length + (n === all.length ? ' · Scene complete 🎉' : ''); }
+    box.querySelectorAll('.s').forEach(x => x.classList.toggle('won', done.has(x.dataset.en))); };
   const halt = () => { run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (box) box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
   const busy = () => !getAu().paused || !!(window.speechSynthesis && speechSynthesis.speaking);
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -66,6 +71,16 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
       if (run !== mine) return;
     }
   }
+  async function acting(all) {
+    halt(); const mine = run;
+    for (const [node, en] of all) {
+      node.classList.add('playing'); node.scrollIntoView({ block: 'center' });
+      if (node.closest('.turn').classList.contains('b')) await wait(1500 + en.split(' ').length * 550);   // your turn
+      else { say(en); for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200); while (busy() && run === mine) await wait(150); }
+      if (run !== mine) return;
+      node.classList.remove('playing', 'hide2');
+    }
+  }
   function word(w, node) {
     const span = $('span', 'w', w);
     span.onclick = e => {
@@ -79,7 +94,10 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
   }
   function blanks(en, n) {
     const parts = en.split(' '), pool = parts.map((p, i) => i).filter(i => { const w = norm(parts[i]); return w.length >= 3 && !SKIP.has(w); });
-    const chosen = new Set(shuffle(pool).slice(0, n)), inputs = [], line = $('div', 'en');
+    let pick, key, tries = 0;
+    do { pick = shuffle(pool.slice()).slice(0, n); key = pick.slice().sort().join(); } while (key === lastPick[en] && ++tries < 20);
+    lastPick[en] = key;
+    const chosen = new Set(pick), inputs = [], line = $('div', 'en');
     parts.forEach((p, i) => {
       if (!chosen.has(i)) return line.append(p + ' ');
       const [, a, core, z] = p.match(/^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/);
@@ -89,6 +107,7 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
     const res = $('div', 'res');
     const check = btn('Check', () => {
       let ok = 0; inputs.forEach(x => { const good = norm(x.value) === norm(x.dataset.a); ok += good; x.className = good ? 'ok' : 'no'; });
+      if (ok === inputs.length) star(en);
       res.textContent = ok + ' / ' + inputs.length + (ok < inputs.length ? ' · ' + inputs.map(x => x.dataset.a).join(', ') : ' ✓');
     }, 'go');
     return $('div', '', line, check, res);
@@ -101,6 +120,7 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
       area.replaceChildren(t, btn('▶ Hear 3 times', () => play([[sent, en]], 3), 'go'), btn('Check', () => {
         const good = norm(t.value) === norm(en); t.className = good ? 'ok' : 'no';
         const got = t.value.split(/\s+/).map(norm), miss = en.split(' ').filter(w => !got.includes(norm(w)));
+        if (good) star(en);
         res.textContent = good ? '✓ صح' : en + (miss.length ? '  (ناقص: ' + miss.join(' ') + ')' : '  (راجع الترتيب أو الزيادة)');
       }, 'go'), res);
       sent.classList.add('hide'); play([[sent, en]], 2);
@@ -113,9 +133,9 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
     halt();
     const all = [], body = $('div', 'paper');
     DIALOGS[level].turns.forEach(([who, ...list]) => {
-      const text = $('div', 'text'), turn = $('div', 'turn ' + (who === 'Maya' ? 'a' : 'b'), $('div', 'who', who), text);
+      const text = $('div', 'text'), turn = $('div', 'turn ' + (who === 'Maya' ? 'a' : 'b'), $('div', 'who', (who === 'Maya' ? '👩 ' : '👨 ') + who), text);
       list.forEach(([en, ar]) => {
-        const sent = $('span', 's'); en.split(' ').forEach(w => sent.append(word(w, sent), ' '));
+        const sent = $('span', 's' + (role && who === 'Sam' ? ' hide2' : '')); sent.dataset.en = en; en.split(' ').forEach(w => sent.append(word(w, sent), ' '));
         all.push([sent, en]); text.append(sent);
         sent.onclick = () => {
           const was = sent.classList.contains('open');
@@ -123,12 +143,16 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
           if (!was) { sent.classList.add('open'); turn.append(panel(en, ar, sent)); }
         };
       });
+      if (role && who === 'Sam') turn.append(btn('👀 Show my line', () => text.querySelectorAll('.s').forEach(x => x.classList.remove('hide2'))));
       body.append(turn);
     });
     const tabs = $('div', 'tabs', ...Object.keys(DIALOGS).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
     const head = $('div', 'head', $('div', 'top', $('h2', '', DIALOGS[level].title), btn('✕', () => { halt(); box.remove(); })), tabs,
-      $('div', 'tools', btn('▶ Play all', () => play(all), 'go'), btn('■ Stop', halt)), $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
-    box.replaceChildren(head, body); box.scrollTop = 0;
+      $('div', 'tools', btn('▶ Play all', () => role ? acting(all) : play(all), 'go'), btn('■ Stop', halt), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')), $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
+    const [icon, place, colors] = SCENE[level], cover = $('div', 'cover', $('div', 'icon', icon), $('b', '', place));
+    cover.style.background = 'linear-gradient(135deg,' + colors + ')';
+    head.append(cover, $('div', 'meter', $('i', '')), $('small', '', ''));
+    box.replaceChildren(head, body); box.scrollTop = 0; star('');
   }
   const css = document.createElement('style');
   css.textContent = `#dlg{--bg:#f6f7fb;--card:#fff;--ink:#1c1e33;--soft:#6b6f8a;--line:#e3e5f0;--acc:#4f46e5;--hi:#ecebff;position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top,0px) 14px calc(40px + env(safe-area-inset-bottom,0px))}
@@ -143,6 +167,11 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
 #dlg .panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}#dlg .ar{font:600 17px Cairo,sans-serif;text-align:right}
 #dlg input,#dlg textarea{font:600 17px Inter,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px 8px;margin:0 2px;max-width:100%}#dlg textarea{width:100%;box-sizing:border-box;margin:0 0 8px}
 #dlg .ok{border-color:#16a34a}#dlg .no{border-color:#dc2626}#dlg button.go{margin:4px 6px 0 0}#dlg .res{margin-top:8px;font-weight:600}`;
+  css.textContent += `#dlg .cover{display:flex;align-items:center;gap:12px;color:#fff;border-radius:18px;padding:14px 16px;margin:10px 0}#dlg .icon{font-size:34px}
+#dlg .meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px}#dlg .meter i{display:block;height:100%;width:0;background:#f59e0b;transition:width .4s}
+#dlg .paper{background:none;border:0;padding:0}#dlg .turn{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;margin:0 24px 10px 0}#dlg .turn:last-child{border:1px solid var(--line)}
+#dlg .turn.b{border-radius:18px 18px 4px 18px;margin:0 0 10px 24px;background:var(--hi)}#dlg .b .s.open,#dlg .b .s.playing{background:var(--card)}
+#dlg .s.won{text-decoration:underline 2px #f59e0b;text-underline-offset:5px}#dlg .s.hide2{filter:blur(6px)}`;
   document.head.append(css);
   const open = btn('💬 Dialogue', () => {
     box = $('div', document.documentElement.dataset.theme === 'dark' ? 'dk' : ''); box.id = 'dlg';
