@@ -19,21 +19,23 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 
 **Next one to add:** 13 — sentences 121–130
 
-## Checklist for adding the next PDF (12, 13, …)
+## Checklist for adding the next PDF
 
-1. Add the new entry at the end of `LIBRARY` in `app.js` (name, `tr`, `sentences` – numbers continue from the last one).
-2b. Put the original PDF in `pdf/` with the same number (`pdf/12.pdf`) so Mode → Original can open it, plus its page image(s) `pdf/12-1.png` (see the section at the bottom).
-3. Add its row to the table above.
-4. Bump `LIB_VERSION` in `app.js` (so old saved sessions are not resumed) and `VERSION` in `sw.js` (so phones fetch the new files).
-5b. Add the 10 sentences' target words to `WORDS` in `app.js`: `NNN: ['word or phrase', 'Arabic meaning']` (used by Mode → Words). Take them from the PDF's word column; if it has no meaning, write a short one and say so.
-6. Run `python3 check-words.py app.js`. It must print `ALL GOOD`: every sentence has a `WORDS` entry, every word has an Arabic meaning, counts match (sentences = translations), numbering continues. If it lists words, add them to `WORD_DICT` (and sentence-specific meanings to `CONTEXT_WORD_DICT`) in simple Egyptian Arabic, then run it again.
-8. The "Last update" date on the home screen changes by itself after upload.
+There are **no recordings** in this app. Never add an `audio` field or an `audio/` folder.
+
+1. Add the new entry at the end of `LIBRARY` in `app.js` (`name`, `tr`, `sentences`; numbers continue from the last one).
+2. Add each sentence's target word to `WORDS`: `NNN: ['word or phrase', 'Arabic meaning']`. Take it from the PDF's word column; if there is no meaning, write a short one and say so.
+3. Save the original PDF as `pdf/NN.pdf` and its page image(s) as `pdf/NN-1.png`, `NN-2.png`, …
+4. Add the row to the table above and update **Next one to add**.
+5. Bump `LIB_VERSION` in `app.js` and `VERSION` in `sw.js`.
+6. Run `python3 check-words.py app.js` until it prints `ALL GOOD`. Missing words go in `WORD_DICT` (sentence-specific meanings in `CONTEXT_WORD_DICT`) in simple Egyptian Arabic. Notes about PDFs missing from your local copy are expected for old files.
+7. Do not change `dialogs.js`, the Black Stone logo and footer, or the copyright lines.
 
 ## Original PDFs inside the app (`pdf/NN.pdf`)
 
-The original PDFs for 01–11 are stored (add pdf/12.pdf if missing) in the `pdf/` folder next to `app.js`, named by their number (`pdf/01.pdf` … `pdf/11.pdf`). Set Settings → Mode → **Original**, then tap a PDF in the list to open its original file inside the app.
+The original PDFs are stored in the `pdf/` folder next to `app.js`, named by their number (`pdf/01.pdf`, `pdf/02.pdf`, …). Set Settings → Mode → **Original**, then tap a PDF in the list to open its original file inside the app.
 Files uploaded for 01–03 and 10 had slightly different names than the first ones listed in the table above (`Everyday_Spoken_Routine___Part_1__Items_1_10_.pdf`, `…Part_2__Items_11_20_.pdf`, `…Part_3__Items_21_30_.pdf`, `10.pdf`); they are the same PDFs, now stored under the numbers.
-For every new PDF, also save its original as `pdf/NN.pdf` (checklist step 2b).
+For every new PDF, also save its original as `pdf/NN.pdf` (checklist step 3).
 The in-app viewer (zoom, Fit, Small, pinch) shows page images made from each PDF: `pdf/NN-1.png` (and `NN-2.png`, … for more pages), rendered at 200 dpi with `pdftoppm -r 200 -png -singlefile`. If the images are missing, the viewer falls back to showing the PDF file itself (no zoom buttons). Ask Claude to make the images together with the PDF.
 
 ## Voice
