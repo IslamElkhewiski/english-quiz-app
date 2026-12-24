@@ -63,7 +63,7 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
     halt(); const mine = run;
     for (const [node, en] of list) for (let t = 0; t < times; t++) {
       node.classList.add('playing'); node.scrollIntoView({ block: 'nearest' });
-      say(en);
+      speak(en, whoOf(node));
       for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200);
       while (busy() && run === mine) await wait(150);
       if (run !== mine) return;
@@ -76,10 +76,48 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
     for (const [node, en] of all) {
       node.classList.add('playing'); node.scrollIntoView({ block: 'center' });
       if (node.closest('.turn').classList.contains('b')) await wait(1500 + en.split(' ').length * 550);   // your turn
-      else { say(en); for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200); while (busy() && run === mine) await wait(150); }
+      else { speak(en, 'Maya'); for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200); while (busy() && run === mine) await wait(150); }
       if (run !== mine) return;
       node.classList.remove('playing', 'hide2');
     }
+  }
+  const VK = 'sentencequiz-dlg-voices';
+  const picked = () => { try { return JSON.parse(localStorage.getItem(VK)) || {}; } catch (e) { return {}; } };
+  const keep = (who, id) => { try { localStorage.setItem(VK, JSON.stringify({ ...picked(), [who]: id })); } catch (e) { } };
+  function phone(text, who) {          // no ElevenLabs: two phone voices, different pitch
+    if (!window.speechSynthesis) return;
+    const en = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)), u = new SpeechSynthesisUtterance(text);
+    const v = en.find(x => (who === 'Maya' ? /samantha|female|zira|jenny|aria/i : /daniel|\bmale|david|guy|alex|fred/i).test(x.name)) || en[who === 'Maya' ? 0 : 1] || en[0];
+    if (v) u.voice = v;
+    u.lang = 'en-US'; u.pitch = who === 'Maya' ? 1.2 : 0.8; u.rate = voiceCfg.rate || 1;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function speak(text, who) {
+    const id = picked()[who];
+    if (id && elevenCfg().key) elevenSay(text, () => phone(text, who), id);
+    else if (elevenOn()) say(text);
+    else phone(text, who);
+  }
+  const whoOf = node => node.closest('.turn').classList.contains('b') ? 'Sam' : 'Maya';
+  function menu(label, items) {        // rounded drop-down list
+    const list = $('div', 'list'); list.hidden = true;
+    const head = btn(label + ' ▾', () => { list.hidden = !list.hidden; });
+    items.forEach(([text, fn]) => list.append(btn(text, () => { list.hidden = true; fn(head); })));
+    return $('div', 'menu', head, list);
+  }
+  async function voices(area) {
+    if (area.childNodes.length) return area.replaceChildren();
+    const key = elevenCfg().key;
+    if (!key) return area.replaceChildren($('small', '', 'Add your ElevenLabs key in Settings > App voice first. Now using two phone voices.'));
+    let list = [], note = '';
+    try { const r = await fetch(ELEVEN_API + 'voices', { headers: { 'xi-api-key': key } }); if (!r.ok) throw new Error(r.status); list = (await r.json()).voices; }
+    catch (e) { note = 'Could not load the list (' + e.message + '). Paste a Voice ID from ElevenLabs instead.'; }
+    area.replaceChildren($('small', '', note));
+    ['Maya', 'Sam'].forEach(who => {
+      const id = picked()[who], cur = list.find(v => v.voice_id === id);
+      if (list.length) area.append(menu(who + ': ' + (cur ? cur.name : 'choose voice'), list.map(v => [v.name, head => { keep(who, v.voice_id); head.textContent = who + ': ' + v.name + ' ▾'; speak('Hi, I am ' + who + '.', who); }])));
+      else { const i = $('input', ''); i.placeholder = who + ' Voice ID'; i.value = id || ''; i.onchange = () => { keep(who, i.value.trim()); speak('Hi, I am ' + who + '.', who); }; area.append(i); }
+    });
   }
   function word(w, node) {
     const span = $('span', 'w', w);
@@ -87,8 +125,11 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
       if (!node) return;
       if (node.classList.contains('open')) e.stopPropagation(); else return;
       if (pop) pop.remove();
-      pop = $('span', 'pop', meaning(w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '')));
-      span.append(pop); setTimeout(() => pop && pop.remove(), 2500);
+      const clean = w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
+      pop = $('span', 'word-pop', $('span', 'word-pop-ar', meaning(clean))); pop.dir = 'rtl';
+      span.append(pop); halt(); sayWord(clean);
+      const r = pop.getBoundingClientRect(), dx = r.left < 8 ? 8 - r.left : r.right > innerWidth - 8 ? innerWidth - 8 - r.right : 0;
+      if (dx) { pop.style.marginLeft = dx + 'px'; pop.style.setProperty('--arrow-x', 'calc(50% - ' + dx + 'px)'); } setTimeout(() => pop && pop.remove(), 2500);
     };
     return span;
   }
@@ -125,9 +166,12 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
       }, 'go'), res);
       sent.classList.add('hide'); play([[sent, en]], 2);
     };
-    const tools = $('div', 'tools', btn('🔊 Listen', () => play([[sent, en]])), btn('🔁 ×3', () => play([[sent, en]], 3)), btn('✍️ Write', dictation));
-    [1, 2, 3].forEach(n => tools.append(btn(n + ' blank' + (n > 1 ? 's' : ''), () => { halt(); sent.classList.add('hide'); area.replaceChildren(blanks(en, n)); })));
-    return $('div', 'panel', tr, tools, area);
+    const listen = btn('🔊 Listen', () => play([[sent, en]])); listen.dataset.say = '1';   // lets "Fix voice" appear beside it
+    const back = () => btn('← Back to dialogue', () => { halt(); sent.classList.remove('open', 'hide'); box_.remove(); sent.scrollIntoView({ block: 'center' }); }, 'back');
+    const tools = $('div', 'tools', listen, btn('✍️ Write', () => { dictation(); area.append(back()); }),
+      menu('🧩 Fill blanks', [1, 2, 3].map(n => [n + (n > 1 ? ' words' : ' word'), () => { halt(); sent.classList.add('hide'); area.replaceChildren(blanks(en, n), back()); }])));
+    const box_ = $('div', 'panel', tr, tools, area);
+    return box_;
   }
   function draw() {
     halt();
@@ -148,10 +192,10 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
     });
     const tabs = $('div', 'tabs', ...Object.keys(DIALOGS).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
     const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', DIALOGS[level].title), $('small', '', 'Topics from files 01–10')), btn('✕', () => { halt(); box.remove(); })), tabs,
-      $('div', 'tools', btn('▶ Play all', () => role ? acting(all) : play(all), 'go'), btn('■ Stop', halt), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')), $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
+      $('div', 'tools', btn('▶ Play all', () => role ? acting(all) : play(all), 'go'), btn('■ Stop', halt), btn('🎙 Voices', () => voices(box.querySelector('.vbox'))), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')), $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
     const [icon, place, colors] = SCENE[level], cover = $('div', 'cover', $('div', 'icon', icon), $('b', '', place));
     cover.style.background = 'linear-gradient(135deg,' + colors + ')';
-    head.append(cover, $('div', 'meter', $('i', '')), $('small', '', ''));
+    head.append($('div', 'vbox'), cover, $('div', 'meter', $('i', '')), $('small', '', ''));
     box.replaceChildren(head, body); box.scrollTop = 0; star('');
   }
   const css = document.createElement('style');
@@ -172,6 +216,9 @@ const GLOSS = {"sam": "سام", "rang": "رنّ", "idea": "فكرة", "too": "ك
 #dlg .paper{background:none;border:0;padding:0}#dlg .turn{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;margin:0 24px 10px 0}#dlg .turn:last-child{border:1px solid var(--line)}
 #dlg .turn.b{border-radius:18px 18px 4px 18px;margin:0 0 10px 24px;background:var(--hi)}#dlg .b .s.open,#dlg .b .s.playing{background:var(--card)}
 #dlg .s.won{text-decoration:underline 2px #f59e0b;text-underline-offset:5px}#dlg .s.hide2{filter:blur(6px)}`;
+  css.textContent += `#dlg .menu{position:relative;display:inline-block}#dlg .list{position:absolute;top:calc(100% + 6px);left:0;z-index:5;min-width:170px;max-height:260px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 12px 30px #0003}
+#dlg .list[hidden]{display:none}#dlg .list button{display:block;width:100%;text-align:left;border:0;border-radius:12px}#dlg .vbox{display:flex;flex-wrap:wrap;gap:8px}#dlg .vbox:not(:empty){margin:8px 0}#dlg button.back{display:block;margin-top:12px}
+#dlg .w .word-pop{position:absolute;top:auto;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);display:inline-flex;white-space:nowrap;max-width:none}`;
   document.head.append(css);
   const open = btn('💬 Dialogue', () => {
     box = $('div', document.documentElement.dataset.theme === 'dark' ? 'dk' : ''); box.id = 'dlg';
