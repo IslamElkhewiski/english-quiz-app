@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run after adding a PDF:  python3 check-words.py [path/to/app.js]
 Checks (0) every sentence has a WORDS entry [word, Arabic meaning], (1) every word of every sentence has an Arabic meaning (no "كلمة (...)"),
-(2) each LIBRARY entry has equal numbers of sentences / translations / audio segments,
-(3) segments are in order, do not overlap (touching at the same second is OK), and sentence numbers continue without gaps."""
+(2) each LIBRARY entry has equal numbers of sentences and translations (no audio recordings are needed),
+(3) sentence numbers continue without gaps."""
 import sys, subprocess, tempfile, os
 p = sys.argv[1] if len(sys.argv) > 1 else 'app.js'
 L = open(p, encoding='utf-8').read().split('\n')
@@ -16,8 +16,7 @@ js = "\n".join(L[a:b] + L[b+1:we+1] + L[c:e+1] + L[h:h+2] + L[f:g]) + r"""
 let bad = 0, prev = 0, tokens = 0; const missing = {};
 LIBRARY.forEach((e, k) => {
   const n = e.sentences.length;
-  if (e.tr.length !== n || (e.audio && e.audio.segs.length !== n)) { console.log('COUNT MISMATCH in entry', k + 1, e.name); bad++; }
-  if (e.audio) e.audio.segs.forEach((s, i) => { if (s[0] >= s[1] || (i && s[0] < e.audio.segs[i-1][1])) { console.log('SEGMENT ORDER problem in', e.name, 'seg', i + 1); bad++; } });
+  if (e.tr.length !== n) { console.log('COUNT MISMATCH in entry', k + 1, e.name); bad++; }
   e.sentences.forEach(s => {
     if (!WORDS[s.n] || !WORDS[s.n][0] || !WORDS[s.n][1]) { console.log('NO WORD ENTRY (add to WORDS):', s.n); bad++; }
     if (s.n !== prev + 1) { console.log('NUMBERING gap/jump at', s.n, 'after', prev); bad++; } prev = s.n;

@@ -1,7 +1,8 @@
+/* Sentence Quiz. Copyright (c) 2026 Black Stone. All rights reserved. */
 // Saved PDFs. Each entry holds the sentences and their Arabic translations (n = sentence number).
 const LIBRARY = [
   {
-    name: '01 · Everyday Spoken Routine – Part 1 (1–10)', tr: ["امبارح بالليل اتفرجت على حلقة من مسلسلي المفضل. المهم، خليني أحكيلك عن روتيني اليومي.", "عادة بصحى حوالي الساعة 7:30 لما المنبه بيرن. وساعات موبايلي بيطلع صوت وهو جنب المخدة.", "الشمس بتدخل من الشباك وبتنور أوضتي كلها فبعرف إن وقت بداية اليوم جه.", "مش بقوم على طول. بفضل مستلقي على ضهري في السرير حوالي خمس دقايق بهدوء.", "ببص للسقف، وأزق البطانية برجلي، وأحاول أبدأ أتحرك.", "قبل ما أقف، بتمطى شوية وبرفع دراعاتي لفوق عشان أفوق جسمي.", "بعد كده بقعد على طرف السرير، وبعدها بقف.", "أخيرًا بخرج من السرير حوالي الساعة 7:45 وبمشي بره أوضتي عشان أبدأ يومي.", "على طول برتب سريري وبظبط الملايات والمخدات عشان شكله يبقى مرتب.", "عادة باخد دش سريع الصبح، لكن في الويك إند ساعات باخد حمام دافي في البانيو لما يكون عندي وقت أكثر."], audio: { url: 'audio/01.mp3', segs: [[0, 7.95], [9.2, 18.7], [19.95, 25.95], [27.15, 32.3], [33.5, 38.05], [39.25, 44.5], [45.7, 49.1], [50.3, 56.9], [58.1, 63.15], [64.35, 71.35]] }, sentences: [
+    name: '01 · Everyday Spoken Routine – Part 1 (1–10)', tr: ["امبارح بالليل اتفرجت على حلقة من مسلسلي المفضل. المهم، خليني أحكيلك عن روتيني اليومي.", "عادة بصحى حوالي الساعة 7:30 لما المنبه بيرن. وساعات موبايلي بيطلع صوت وهو جنب المخدة.", "الشمس بتدخل من الشباك وبتنور أوضتي كلها فبعرف إن وقت بداية اليوم جه.", "مش بقوم على طول. بفضل مستلقي على ضهري في السرير حوالي خمس دقايق بهدوء.", "ببص للسقف، وأزق البطانية برجلي، وأحاول أبدأ أتحرك.", "قبل ما أقف، بتمطى شوية وبرفع دراعاتي لفوق عشان أفوق جسمي.", "بعد كده بقعد على طرف السرير، وبعدها بقف.", "أخيرًا بخرج من السرير حوالي الساعة 7:45 وبمشي بره أوضتي عشان أبدأ يومي.", "على طول برتب سريري وبظبط الملايات والمخدات عشان شكله يبقى مرتب.", "عادة باخد دش سريع الصبح، لكن في الويك إند ساعات باخد حمام دافي في البانيو لما يكون عندي وقت أكثر."], sentences: [
       { n: 1, t: "Last night, I watched one episode of my favorite show. Anyway, let me tell you about my daily routine." },
       { n: 2, t: "I usually wake up around 7:30 when my alarm clock rings. Sometimes, my phone makes a sound right next to my pillow." },
       { n: 3, t: "The sun comes in through the window and lights up my whole room, so I know it's time to start the day." },
@@ -15,7 +16,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '02 · Everyday Spoken Routine – Part 2 (11–20)', tr: ["هنا في كاليفورنيا الناس غالبا بتقول take a shower بينما في بريطانيا ممكن تسمع have a shower أو have a bath.", "لما بدخل آخد دش بستخدم صابون لجسمي وشامبو لشعري.", "بعد الدش، بغسل سناني وبلبس هدوم نضيفة.", "قبل ما تخرج من البيت، أختي بتاخد خمس دقايق تحط شوية مكياج.", "بما إن جو الصبح بيكون ساقع شوية، بعمل كوباية شاي أو قهوة دافية.", "بعد الفطار، بنضف المطبخ وبرتب الصالة قبل ما أي حد ييجي يزورني.", "على الغدا الخفيف، غالبا باكل شوربة سخنة مع توست، أو شوية رز وخضار طازة.", "بعد شوية، بقابل صاحبي في كافيه نشرب قهوة ونتكلم ونعرف أخبار بعض.", "بالليل بروح أشتري طلبات البيت. وبعدها ببعت لصاحبي: «إيه سهرت لوقت متأخر امبارح؟»", "كل واحد مشغول في حياته، وعشان كده وجود روتين يومي بسيط بيساعدني أنظم وقتي."], audio: { url: 'audio/02.mp3', segs: [[7.00, 17.00], [18.00, 23.00], [24.00, 29.00], [30.00, 36.00], [37.00, 42.00], [42.00, 49.00], [50.00, 56.00], [57.00, 62.00], [63.00, 73.00], [74.00, 81.00]] }, sentences: [
+    name: '02 · Everyday Spoken Routine – Part 2 (11–20)', tr: ["هنا في كاليفورنيا الناس غالبا بتقول take a shower بينما في بريطانيا ممكن تسمع have a shower أو have a bath.", "لما بدخل آخد دش بستخدم صابون لجسمي وشامبو لشعري.", "بعد الدش، بغسل سناني وبلبس هدوم نضيفة.", "قبل ما تخرج من البيت، أختي بتاخد خمس دقايق تحط شوية مكياج.", "بما إن جو الصبح بيكون ساقع شوية، بعمل كوباية شاي أو قهوة دافية.", "بعد الفطار، بنضف المطبخ وبرتب الصالة قبل ما أي حد ييجي يزورني.", "على الغدا الخفيف، غالبا باكل شوربة سخنة مع توست، أو شوية رز وخضار طازة.", "بعد شوية، بقابل صاحبي في كافيه نشرب قهوة ونتكلم ونعرف أخبار بعض.", "بالليل بروح أشتري طلبات البيت. وبعدها ببعت لصاحبي: «إيه سهرت لوقت متأخر امبارح؟»", "كل واحد مشغول في حياته، وعشان كده وجود روتين يومي بسيط بيساعدني أنظم وقتي."], sentences: [
       { n: 11, t: "Here in California, people usually say \"take a shower,\" while in the UK, you may also hear \"have a shower\" or \"have a bath.\"" },
       { n: 12, t: "When I hop in the shower, I use soap for my body and shampoo for my hair." },
       { n: 13, t: "After my shower, I brush my teeth and get dressed in clean clothes." },
@@ -29,7 +30,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '03 · Everyday Spoken Routine – Part 3 (21–30)', tr: ["عادة باخد دش أول ما أصحى عشان أحس بالنظافة، خصوصًا لما أكون لسه نعسان.", "المية الدافية بتفوقني، وبتخليني أحس بحيوية أكتر وبتساعدني أبدأ يومي بنشاط.", "في الأيام اللي بروح فيها الجيم أو بمشي في الشمس بعرق جدًا، فعشان كده باخد شاور سريع بعدها.", "في الويك إند، لما بيكون عندي وقت أكتر، بحب أخد حمام في البانيو وأقعد في حوض كبير مليان مية دافية عشان أسترخي.", "بضيف رغوة للمية وبستمتع بالهدوء. الموضوع مريح جدًا للأعصاب بعد أسبوع طويل.", "مع ذلك، معنديش وقت أخد حمام في البانيو كل يوم، فالدش السريع اللي مدته خمس دقايق بيكون مناسب جدًا.", "صباح يوم السبت، ببدأ التنضيف والترتيب عشان أخلص شغل البيت بدري.", "أمي دايمًا بتقولي: «رتب سريرك قبل ما تخرج من أوضتك». قصدها إني أظبط السرير عشان الأوضة يكون شكلها مرتب.", "بفرد البطانية وبظبط المخدات عشان أوضتي تبان مرتبة ومنعشة.", "بعد العشا على طول، بخلص غسل المواعين عشان الحوض يفضل فاضي والمطبخ يفضل نضيف."], audio: { url: 'audio/03.mp3', segs: [[9.00, 16.00], [17.00, 24.00], [25.00, 32.00], [33.00, 40.00], [41.00, 47.00], [48.00, 54.00], [55.00, 61.00], [62.00, 71.00], [71.00, 78.00], [78.00, 85.00]] }, sentences: [
+    name: '03 · Everyday Spoken Routine – Part 3 (21–30)', tr: ["عادة باخد دش أول ما أصحى عشان أحس بالنظافة، خصوصًا لما أكون لسه نعسان.", "المية الدافية بتفوقني، وبتخليني أحس بحيوية أكتر وبتساعدني أبدأ يومي بنشاط.", "في الأيام اللي بروح فيها الجيم أو بمشي في الشمس بعرق جدًا، فعشان كده باخد شاور سريع بعدها.", "في الويك إند، لما بيكون عندي وقت أكتر، بحب أخد حمام في البانيو وأقعد في حوض كبير مليان مية دافية عشان أسترخي.", "بضيف رغوة للمية وبستمتع بالهدوء. الموضوع مريح جدًا للأعصاب بعد أسبوع طويل.", "مع ذلك، معنديش وقت أخد حمام في البانيو كل يوم، فالدش السريع اللي مدته خمس دقايق بيكون مناسب جدًا.", "صباح يوم السبت، ببدأ التنضيف والترتيب عشان أخلص شغل البيت بدري.", "أمي دايمًا بتقولي: «رتب سريرك قبل ما تخرج من أوضتك». قصدها إني أظبط السرير عشان الأوضة يكون شكلها مرتب.", "بفرد البطانية وبظبط المخدات عشان أوضتي تبان مرتبة ومنعشة.", "بعد العشا على طول، بخلص غسل المواعين عشان الحوض يفضل فاضي والمطبخ يفضل نضيف."], sentences: [
       { n: 21, t: "I usually take a shower first thing in the morning to feel clean, especially when I'm still sleepy." },
       { n: 22, t: "The warm water wakes me up, makes me feel more alive, and helps me feel ready to say hello to the day." },
       { n: 23, t: "On days when I hit the gym or walk in the sun, I get really sweaty, so I take a quick rinse afterward." },
@@ -43,7 +44,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '04 · California Life (31–40)', tr: ["أهلًا، إيه الأخبار النهارده؟ أنا بس باخد قهوة على السريع.", "لو سمحت، ممكن أعدي من جنبك عشان أوصل للممر؟", "شكرًا جدًا إنك مسكت لي الباب، بجد متشكر.", "العفو! يومك سعيد وسوق بأمان.", "فين أقرب بنزينة أسعارها معقولة هنا؟", "الحساب كله هيبقى كام بعد ضريبة المبيعات بتاعة كاليفورنيا؟", "محتاج مساعدة أعرف أنهي مخرج على الطريق السريع بيودي على وسط البلد.", "الـ drive-thru لسه فاتح الليلة دي، ولا قفلوا بدري؟", "الزحمة على طريق 405 جنان النهارده، فهقضي مشاويري بكرة.", "بتقبلوا Apple Pay، ولا كاش أو كارت بس؟"], audio: { url: 'audio/04.mp4', segs: [[0, 4.2], [5.05, 9.9], [10.7, 15.35], [16.3, 20.4], [21.15, 26.1], [26.95, 31.6], [32.4, 37.7], [38.35, 43.6], [44.35, 50.65], [51.5, 56.1]] }, sentences: [
+    name: '04 · California Life (31–40)', tr: ["أهلًا، إيه الأخبار النهارده؟ أنا بس باخد قهوة على السريع.", "لو سمحت، ممكن أعدي من جنبك عشان أوصل للممر؟", "شكرًا جدًا إنك مسكت لي الباب، بجد متشكر.", "العفو! يومك سعيد وسوق بأمان.", "فين أقرب بنزينة أسعارها معقولة هنا؟", "الحساب كله هيبقى كام بعد ضريبة المبيعات بتاعة كاليفورنيا؟", "محتاج مساعدة أعرف أنهي مخرج على الطريق السريع بيودي على وسط البلد.", "الـ drive-thru لسه فاتح الليلة دي، ولا قفلوا بدري؟", "الزحمة على طريق 405 جنان النهارده، فهقضي مشاويري بكرة.", "بتقبلوا Apple Pay، ولا كاش أو كارت بس؟"], sentences: [
       { n: 31, t: "Hey, how's it going today? Just grabbing a quick coffee." },
       { n: 32, t: "Excuse me, can I squeeze right past you to get to the aisle?" },
       { n: 33, t: "Thank you so much for holding the door for me, I appreciate it." },
@@ -57,7 +58,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '05 · California Life (41–50)', tr: ["لو سمحت، فين الحمام؟ وهل محتاج كود عشان أدخل؟", "ابعت لي عنوان الشارع بالظبط في رسالة عشان أحطه على الـ GPS.", "إيه أحسن رقم أكلمك عليه لو اتأخرت؟", "حجزت ميعاد الصبح بدري في الـ DMV عشان ما أقفش في طابور.", "اتأكد إن معاك رخصة كاليفورنيا أو إثبات شخصية ساري.", "خليني أشوف جدولي الأسبوع الجاي وأعرف أنا فاضي إمتى نتقابل.", "ابعت لي اللوكيشن على الخريطة عشان أعرف أركن فين.", "في أي مكان ركن في الشارع جنب المبنى دلوقتي؟", "لو حصل طارئ خطير على الطريق، اركن على جنب واتصل بـ 911.", "لسه واصلني رسالة تأكيد إن الأوردر الأونلاين جاهز للاستلام."], audio: { url: 'audio/05.mp4', segs: [[0, 4.37], [5.71, 10.99], [12.24, 16.23], [17.27, 22.52], [23.8, 29.02], [30.1, 34.78], [36.16, 40.15], [41.29, 45.98], [47.21, 53.1], [54.46, 60.2]] }, sentences: [
+    name: '05 · California Life (41–50)', tr: ["لو سمحت، فين الحمام؟ وهل محتاج كود عشان أدخل؟", "ابعت لي عنوان الشارع بالظبط في رسالة عشان أحطه على الـ GPS.", "إيه أحسن رقم أكلمك عليه لو اتأخرت؟", "حجزت ميعاد الصبح بدري في الـ DMV عشان ما أقفش في طابور.", "اتأكد إن معاك رخصة كاليفورنيا أو إثبات شخصية ساري.", "خليني أشوف جدولي الأسبوع الجاي وأعرف أنا فاضي إمتى نتقابل.", "ابعت لي اللوكيشن على الخريطة عشان أعرف أركن فين.", "في أي مكان ركن في الشارع جنب المبنى دلوقتي؟", "لو حصل طارئ خطير على الطريق، اركن على جنب واتصل بـ 911.", "لسه واصلني رسالة تأكيد إن الأوردر الأونلاين جاهز للاستلام."], sentences: [
       { n: 41, t: "Excuse me, where is the restroom, and do I need a key code?" },
       { n: 42, t: "Text me the exact street address so I can plug it into my GPS." },
       { n: 43, t: "What's the best phone number to reach you at if I'm running late?" },
@@ -71,7 +72,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '06 · Day 2 – Shopping & Services (51–60)', tr: ["أنا رايح السوبر ماركت بسرعة قبل ما يقفل عشان أجيب مية وفاكهة.", "لو سمحت، زيت الزيتون في أنهي ممر؟", "بص على تاريخ الصلاحية على علبة اللبن قبل ما تحطها في العربية.", "بتاخد خصم عند الكاشير لو دخلت رقم تليفونك.", "خلي الإيصال جوه الشنطة تحسبًا لو المقاس ما طلعش مظبوط.", "رحت مكتب خدمة العملاء عشان أسترجع فلوس الحاجة دي.", "سواق التوصيل ساب الأكل قدام باب الشقة بالظبط.", "راجعت رقم التتبع، وشحنة أمازون بتاعتي خرجت للتوصيل النهارده.", "شركة الشحن ما قدرتش تسيب الطرد لأنها كانت محتاجة إمضاء.", "خلينا نقف في البنزينة دي، الأسعار هنا أرخص بكتير من اللي على الطريق السريع."], audio: { url: 'audio/06.mp4', segs: [[0, 5.24], [5.6, 9.35], [9.67, 14.56], [14.9, 18.86], [19.26, 23.41], [23.78, 28.49], [28.84, 32.84], [33.18, 38.82], [39.16, 43.72], [44.08, 49.78]] }, sentences: [
+    name: '06 · Day 2 – Shopping & Services (51–60)', tr: ["أنا رايح السوبر ماركت بسرعة قبل ما يقفل عشان أجيب مية وفاكهة.", "لو سمحت، زيت الزيتون في أنهي ممر؟", "بص على تاريخ الصلاحية على علبة اللبن قبل ما تحطها في العربية.", "بتاخد خصم عند الكاشير لو دخلت رقم تليفونك.", "خلي الإيصال جوه الشنطة تحسبًا لو المقاس ما طلعش مظبوط.", "رحت مكتب خدمة العملاء عشان أسترجع فلوس الحاجة دي.", "سواق التوصيل ساب الأكل قدام باب الشقة بالظبط.", "راجعت رقم التتبع، وشحنة أمازون بتاعتي خرجت للتوصيل النهارده.", "شركة الشحن ما قدرتش تسيب الطرد لأنها كانت محتاجة إمضاء.", "خلينا نقف في البنزينة دي، الأسعار هنا أرخص بكتير من اللي على الطريق السريع."], sentences: [
       { n: 51, t: "I'm running to the grocery store before it closes to grab some water and fruit." },
       { n: 52, t: "Excuse me, what aisle is the olive oil in?" },
       { n: 53, t: "Check the expiration date on the milk carton before you put it in the cart." },
@@ -85,7 +86,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '07 · Day 2 – Driving & Services (61–70)', tr: ["الزحمة على طريق 405 واقفة تمامًا دلوقتي.", "الركنة في الشارع صعبة هنا، فدّور على مكان في الجراج.", "حط العنوان على الخرائط وامشي ورا الاتجاهات.", "آسف على التأخير، كان فيه حادثة قافلة حارتين.", "المنطقة دي أمان وهادية وقريبة من البحر.", "عندي معاد في إدارة المرور الأسبوع الجاي عشان أجدد رخصة السواقة.", "خلي كارت التأمين في درج العربية تحسبًا لو وقفتك الشرطة.", "عربيتي محتاجة صيانة دورية وتغيير زيت.", "ورشة السمكرة ادتني تقدير مجاني لتكلفة تصليح الإكصدام.", "اتبع التعليمات اللي على الشاشة عشان تدفع في الدفع الذاتي."], audio: { url: 'audio/07.mp4', segs: [[0.09, 4.19], [5.46, 10.18], [11.45, 14.82], [16.0, 20.04], [21.27, 24.88], [26.26, 31.18], [32.38, 37.44], [38.56, 42.44], [43.44, 47.28], [48.46, 52.87]] }, sentences: [
+    name: '07 · Day 2 – Driving & Services (61–70)', tr: ["الزحمة على طريق 405 واقفة تمامًا دلوقتي.", "الركنة في الشارع صعبة هنا، فدّور على مكان في الجراج.", "حط العنوان على الخرائط وامشي ورا الاتجاهات.", "آسف على التأخير، كان فيه حادثة قافلة حارتين.", "المنطقة دي أمان وهادية وقريبة من البحر.", "عندي معاد في إدارة المرور الأسبوع الجاي عشان أجدد رخصة السواقة.", "خلي كارت التأمين في درج العربية تحسبًا لو وقفتك الشرطة.", "عربيتي محتاجة صيانة دورية وتغيير زيت.", "ورشة السمكرة ادتني تقدير مجاني لتكلفة تصليح الإكصدام.", "اتبع التعليمات اللي على الشاشة عشان تدفع في الدفع الذاتي."], sentences: [
       { n: 61, t: "Traffic on the 405 is bumper-to-bumper right now." },
       { n: 62, t: "Street parking is tough here, so look for a parking spot in the structure." },
       { n: 63, t: "Put the address into Maps and follow the directions." },
@@ -99,7 +100,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '08 · Day 3 – Communication & Daily Operations (71–80)', tr: ["ابعتلي الأوقات اللي فاضي فيها عشان نظبط معاد نتقابل.", "اضطريت أغير معاد دكتور الأسنان ليوم الخميس الجاي.", "بطاقة هوية كاليفورنيا سارية شرط أساسي عشان تفتح حساب.", "راجع سياسة الإرجاع بتاعة المحل قبل ما تشيل التيكت من على اللبس.", "الممرضة شرحتلي خطوات التسجيل والدخول في العيادة.", "أوبر دايماً بيطلب منك تسيب تقييم سريع بعد المشوار.", "اتصلت بمكتب الإدارة عشان أستفسر بسرعة عن ركنة الضيوف.", "اضغط صفر لو محتاج مساعدة من أحد ممثلي الخدمة.", "سيب بيانات تواصلك هنا وأنا هبعتلك العنوان في رسالة.", "ابعتلي رسالة طمني أول ما تعدي الزحمة."], audio: { url: 'audio/08.mp4', segs: [[0.3, 4.2], [5.0, 9.2], [10.0, 14.5], [15.2, 19.3], [20.0, 24.4], [25.1, 29.2], [30.0, 34.5], [35.2, 39.4], [40.1, 44.2], [44.9, 49.2]] }, sentences: [
+    name: '08 · Day 3 – Communication & Daily Operations (71–80)', tr: ["ابعتلي الأوقات اللي فاضي فيها عشان نظبط معاد نتقابل.", "اضطريت أغير معاد دكتور الأسنان ليوم الخميس الجاي.", "بطاقة هوية كاليفورنيا سارية شرط أساسي عشان تفتح حساب.", "راجع سياسة الإرجاع بتاعة المحل قبل ما تشيل التيكت من على اللبس.", "الممرضة شرحتلي خطوات التسجيل والدخول في العيادة.", "أوبر دايماً بيطلب منك تسيب تقييم سريع بعد المشوار.", "اتصلت بمكتب الإدارة عشان أستفسر بسرعة عن ركنة الضيوف.", "اضغط صفر لو محتاج مساعدة من أحد ممثلي الخدمة.", "سيب بيانات تواصلك هنا وأنا هبعتلك العنوان في رسالة.", "ابعتلي رسالة طمني أول ما تعدي الزحمة."], sentences: [
       { n: 71, t: "Text me your availability so we can set up a time to meet." },
       { n: 72, t: "I had to reschedule my dentist appointment to next Thursday." },
       { n: 73, t: "A valid California ID is a basic requirement to open an account." },
@@ -113,7 +114,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '09 · Day 3 – Communication, Schedule & Daily Operations (81–90)', tr: ["عندي مشكلة في الكارت عند ماكينة البنزين، ومش راضي يقبل الدفع.", "اتصل بصاحب البيت فورًا، تسريب المية ده موضوع طارئ.", "محتاج تصريح أو إذن عشان تركن في الشارع ده طول الليل.", "اعمل سكان للمستند بتليفونك وابعته على الإيميل.", "احفظ سكرين شوت إيصال الدفع تحسبًا لو طلبوا إثبات.", "بياخدوا رسوم إضافية لو دفعت الإيجار بالكريدت كارد.", "المبلغ الإجمالي طلع أعلى مما توقعت بعد الضريبة.", "فعّل الدفع التلقائي عشان ما يفوتكش آخر ميعاد لفاتورة الكهرباء.", "الإدارة لزّقت إشعار على بابنا بخصوص قطع المية بكرة.", "حطيت تذكير على تليفوني عشان تنضيف الشارع بكرة الصبح."], audio: { url: 'audio/09.mp3', segs: [[4.8, 8.65], [9.6, 13.35], [13.8, 17.95], [18.7, 22.35], [23.2, 27.65], [28.6, 32.95], [33.7, 37.95], [38.7, 42.95], [43.8, 48.35], [49.5, 54.35]] }, sentences: [
+    name: '09 · Day 3 – Communication, Schedule & Daily Operations (81–90)', tr: ["عندي مشكلة في الكارت عند ماكينة البنزين، ومش راضي يقبل الدفع.", "اتصل بصاحب البيت فورًا، تسريب المية ده موضوع طارئ.", "محتاج تصريح أو إذن عشان تركن في الشارع ده طول الليل.", "اعمل سكان للمستند بتليفونك وابعته على الإيميل.", "احفظ سكرين شوت إيصال الدفع تحسبًا لو طلبوا إثبات.", "بياخدوا رسوم إضافية لو دفعت الإيجار بالكريدت كارد.", "المبلغ الإجمالي طلع أعلى مما توقعت بعد الضريبة.", "فعّل الدفع التلقائي عشان ما يفوتكش آخر ميعاد لفاتورة الكهرباء.", "الإدارة لزّقت إشعار على بابنا بخصوص قطع المية بكرة.", "حطيت تذكير على تليفوني عشان تنضيف الشارع بكرة الصبح."], sentences: [
       { n: 81, t: "I'm having an issue with my card at the pump—it won't go through." },
       { n: 82, t: "Call the landlord right away—this leak is urgent." },
       { n: 83, t: "You need a permit or permission to park on this street overnight." },
@@ -127,7 +128,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '10 · Day 4 – Workplace, Operations & Logistics (91–100)', tr: ["لازم نخلص الشغل ده قبل الموعد النهائي الساعة خمسة النهارده.", "سلامة الناس على الطريق دايمًا هي أولويتنا الأولى، حتى لو اتأخرنا دقيقتين.", "أول ما أخلص المهمة السريعة دي، هبعت لك رسالة على طول.", "خليني أبص على جدول مواعيدي لبكرة وأرد عليك لو فاضي الصبح.", "هو شغال الوردية الليلية في مركز التوزيع القريب من الطريق السريع.", "الفريق قدم أداء عالي جدًا الشهر ده رغم ضغط الطلبات.", "تجميع الطلبات القريبة من بعض بيوفر وقت كتير وبيرفع كفاءة الشغل.", "ممكن بس تأكد لي في رسالة إن الطرد وصلك عند الباب؟", "آسف على التأخير البسيط، الزحمة على طريق 405 عطلتني شوية.", "عندك خيار إنك تعّدي تستلمه بنفسك أو تخلينا نوصله لحد البيت."], audio: { url: 'audio/10.mp3', segs: [[1.37, 4.81], [5.44, 11.61], [12.33, 16.87], [17.49, 23.1], [23.76, 29.63], [30.21, 35.2], [35.82, 41.11], [41.81, 46.66], [47.39, 52.98], [53.65, 58.75]] }, sentences: [
+    name: '10 · Day 4 – Workplace, Operations & Logistics (91–100)', tr: ["لازم نخلص الشغل ده قبل الموعد النهائي الساعة خمسة النهارده.", "سلامة الناس على الطريق دايمًا هي أولويتنا الأولى، حتى لو اتأخرنا دقيقتين.", "أول ما أخلص المهمة السريعة دي، هبعت لك رسالة على طول.", "خليني أبص على جدول مواعيدي لبكرة وأرد عليك لو فاضي الصبح.", "هو شغال الوردية الليلية في مركز التوزيع القريب من الطريق السريع.", "الفريق قدم أداء عالي جدًا الشهر ده رغم ضغط الطلبات.", "تجميع الطلبات القريبة من بعض بيوفر وقت كتير وبيرفع كفاءة الشغل.", "ممكن بس تأكد لي في رسالة إن الطرد وصلك عند الباب؟", "آسف على التأخير البسيط، الزحمة على طريق 405 عطلتني شوية.", "عندك خيار إنك تعّدي تستلمه بنفسك أو تخلينا نوصله لحد البيت."], sentences: [
       { n: 91, t: "We gotta wrap this up before the 5 PM deadline today." },
       { n: 92, t: "Safety on the road is always our top priority, even if we run a couple minutes late." },
       { n: 93, t: "As soon as I knock out this quick task, I'll text you right away." },
@@ -141,7 +142,7 @@ const LIBRARY = [
     ]
   },
   {
-    name: '11 · Day 4 – Workplace, Operations & Logistics – Part 2 (101–110)', tr: ["الشارع الرئيسي مقفول بسبب تصليحات، فهاخد طريق بديل من الجنب.", "إحنا بنحافظ على نفس معيار الجودة العالي في كل طلب بنسلمه.", "الحاجة وصلت في حالة ممتازة ومفيهاش أي خدش.", "تقدر تتابع حالة طلبك مباشرة من اللينك اللي اتبعت لك في الرسالة.", "بص على التعليمات المكتوبة في الملاحظات قبل ما ترن جرس البوابة.", "لازم أتأكد من رقم رخصة القيادة الأول قبل ما أفعل الحساب.", "مستني موافقة المدير بس قبل ما أطلب المستلزمات الجديدة للمكان.", "اتأكد إنك مختار الفئة المظبوطة للمنتج قبل ما تنشر الإعلان.", "ابعت لي موقعك بالظبط على الخريطة عشان أوصل لك من غير لفة.", "وصلنا للوجهة الأخيرة في ميعادنا بالظبط قبل ما الزحمة تزيد."], audio: { url: 'audio/11.mp3', segs: [[4.08, 9.89], [10.48, 15.57], [16.17, 20.18], [20.96, 25.92], [26.48, 31.73], [32.24, 38.37], [38.93, 44.75], [45.33, 50.32], [50.86, 57.2], [57.81, 63.37]] }, sentences: [
+    name: '11 · Day 4 – Workplace, Operations & Logistics – Part 2 (101–110)', tr: ["الشارع الرئيسي مقفول بسبب تصليحات، فهاخد طريق بديل من الجنب.", "إحنا بنحافظ على نفس معيار الجودة العالي في كل طلب بنسلمه.", "الحاجة وصلت في حالة ممتازة ومفيهاش أي خدش.", "تقدر تتابع حالة طلبك مباشرة من اللينك اللي اتبعت لك في الرسالة.", "بص على التعليمات المكتوبة في الملاحظات قبل ما ترن جرس البوابة.", "لازم أتأكد من رقم رخصة القيادة الأول قبل ما أفعل الحساب.", "مستني موافقة المدير بس قبل ما أطلب المستلزمات الجديدة للمكان.", "اتأكد إنك مختار الفئة المظبوطة للمنتج قبل ما تنشر الإعلان.", "ابعت لي موقعك بالظبط على الخريطة عشان أوصل لك من غير لفة.", "وصلنا للوجهة الأخيرة في ميعادنا بالظبط قبل ما الزحمة تزيد."], sentences: [
       { n: 101, t: "Main Street is blocked off for construction, so I'm taking an alternative route." },
       { n: 102, t: "We stick to the same high quality standard on every order we drop off." },
       { n: 103, t: "Everything showed up in great condition with not a single scratch." },
@@ -170,7 +171,7 @@ const LIBRARY = [
   }
 ];
 
-const LIB_VERSION = 10;
+const LIB_VERSION = 11;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -302,14 +303,6 @@ function validateLibrary() {
   LIBRARY.forEach((entry, i) => {
     const sLen = Array.isArray(entry.sentences) ? entry.sentences.length : 0;
     if (Array.isArray(entry.tr) && entry.tr.length !== sLen) console.warn(`[LIBRARY ${i}] tr length mismatch`);
-    if (entry.audio && Array.isArray(entry.audio.segs)) {
-      const segs = entry.audio.segs;
-      if (segs.length !== sLen) console.warn(`[LIBRARY ${i}] segs length mismatch`);
-      segs.forEach((seg, si) => {
-        if (!Array.isArray(seg) || seg.length !== 2 || seg[1] <= seg[0]) console.warn(`[LIBRARY ${i}] invalid seg at ${si}`);
-        if (i !== 2 && si > 0 && seg[0] < segs[si - 1][1]) console.warn(`[LIBRARY ${i}] overlapping seg at ${si}`);
-      });
-    }
   });
 }
 validateLibrary();
@@ -746,7 +739,7 @@ function pickVoice() {
 }
 if (HAS_TTS && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', refreshVoices);
 
-// Sentences without a recording use the app voice (own key, or the shared voice file); otherwise the phone voice.
+// Everything is read by the app voice (own key, or the shared voice file); otherwise the phone voice.
 function say(text) {
   if (!text) return;
   if (hasAppVoice(text)) { elevenSay(text, () => phoneSay(text)); return; }
@@ -771,24 +764,29 @@ const ELEVEN_API = 'https://api.elevenlabs.io/v1/';
 function elevenCfg() { try { return JSON.parse(localStorage.getItem(ELEVEN_KEY)) || {}; } catch (e) { return {}; } }
 const elevenOn = () => { const c = elevenCfg(); return !!(c.key && c.voice); };
 /* Shared voice: voice-words.json (made with the owner's key) lets anyone hear the Words list in the same voice, with no key. */
-let sharedVoice = null, sharedAll = false;
-// "All sentences": the app voice replaces the recordings too (the recordings stay, and are used if the voice fails).
-const appVoiceForAll = t => (elevenOn() ? !!elevenCfg().all : sharedAll && hasAppVoice(t));
+let sharedVoice = null;
 const voiceKey = t => String(t).toLowerCase().replace(/\.+$/, '').trim();
 const phraseText = t => String(t || '').trim().replace(/\s*\/\s*/g, '. ');
 function loadSharedVoice() {
-  fetch('voice-words.json').then(r => (r.ok ? r.json() : null)).then(d => { if (d && d.clips) { sharedVoice = d.clips; sharedAll = !!d.all; } }).catch(() => { });
+  fetch('voice-words.json').then(r => (r.ok ? r.json() : null)).then(d => { if (d && d.clips) sharedVoice = d.clips; }).catch(() => { });
 }
 const hasAppVoice = t => elevenOn() || !!(sharedVoice && sharedVoice[voiceKey(t)]);
-async function voiceBlob(text) {
-  if (elevenOn()) return elevenBlob(text);
-  const bin = atob(sharedVoice[voiceKey(text)]), bytes = new Uint8Array(bin.length);
+function sharedBlob(text) {
+  const clip = sharedVoice && sharedVoice[voiceKey(text)];
+  if (!clip) return null;
+  const bin = atob(clip), bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new Blob([bytes], { type: 'audio/mpeg' });
 }
+// Own key first; if it fails (offline, no credit), use the shared voice file.
+async function voiceBlob(text) {
+  if (elevenOn()) {
+    try { return await elevenBlob(text); } catch (e) { const b = sharedBlob(text); if (b) return b; throw e; }
+  }
+  return sharedBlob(text);
+}
 async function makeVoiceFile(progress, alive) {
-  const all = !!elevenCfg().all;
-  const spokenSentences = LIBRARY.filter(e => all || !e.audio).flatMap(e => e.sentences.map(s => s.t));
+  const spokenSentences = LIBRARY.flatMap(e => e.sentences.map(s => s.t));
   const texts = [...new Set(Object.values(WORDS).map(w => phraseText(w[0])).concat(spokenSentences))], clips = {};
   for (let i = 0; i < texts.length; i++) {
     if (!alive()) return null;
@@ -796,7 +794,7 @@ async function makeVoiceFile(progress, alive) {
     const blob = await elevenBlob(texts[i]);   // already saved words are not charged again
     clips[voiceKey(texts[i])] = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(blob); });
   }
-  return new File([JSON.stringify({ by: 'ElevenLabs', all, clips })], 'voice-words.json', { type: 'application/json' });
+  return new File([JSON.stringify({ by: 'ElevenLabs', clips })], 'voice-words.json', { type: 'application/json' });
 }
 function saveVoiceFile(file) {
   if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => { }); return; }
@@ -876,14 +874,13 @@ function showVoiceSetup() {
   stopAudio();
   scrollTopApp();
   const c = elevenCfg();
-  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words, and sentences without a recording, are spoken with your ElevenLabs voice. The key stays on this device only.</p><div id="eguide"></div><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><label style="display:flex;align-items:center;gap:10px;margin:12px 0;font-weight:700"><input type="checkbox" id="eall" style="width:22px;height:22px"${c.all ? ' checked' : ''}> Use this voice for all sentences</label><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p><h2 style="margin:18px 0 6px">Share my voice</h2><p class="muted" style="margin:0 0 10px">Makes one file with the Words list, and any sentences that have no recording, in your voice. Upload it next to app.js so everyone hears it. Voice by ElevenLabs (elevenlabs.io).</p><div class="actions"><button class="main" id="emake" type="button">Make voice file</button><button class="sec" id="esave" type="button" style="display:none">Save voice-words.json</button></div><p class="muted" id="emsg2" role="status"></p></div>`;
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words and sentences are spoken with your ElevenLabs voice. The key stays on this device only.</p><div id="eguide"></div><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p><h2 style="margin:18px 0 6px">Share my voice</h2><p class="muted" style="margin:0 0 10px">Makes one file with the Words list, and all sentences, in your voice. Upload it next to app.js so everyone hears it. Voice by ElevenLabs (elevenlabs.io).</p><div class="actions"><button class="main" id="emake" type="button">Make voice file</button><button class="sec" id="esave" type="button" style="display:none">Save voice-words.json</button></div><p class="muted" id="emsg2" role="status"></p></div>`;
   const $ = id => document.getElementById(id), msg = t => { $('emsg').textContent = t; };
   const save = () => {
     const o = $('evoice').selectedOptions[0];
-    if (o) safeSetStorage(ELEVEN_KEY, JSON.stringify({ key: $('ekey').value.trim(), voice: o.value, name: o.textContent, all: $('eall').checked }));
+    if (o) safeSetStorage(ELEVEN_KEY, JSON.stringify({ key: $('ekey').value.trim(), voice: o.value, name: o.textContent}));
   };
   $('eback').onclick = () => home();
-  $('eall').onchange = () => { safeSetStorage(ELEVEN_KEY, JSON.stringify(Object.assign(elevenCfg(), { all: $('eall').checked }))); msg($('eall').checked ? 'All sentences use this voice.' : 'Sentences use your recordings.'); };
   $('eload').onclick = () => {
     const key = $('ekey').value.trim();
     if (!key) return msg('Paste your API key first.');
@@ -922,11 +919,11 @@ function showVoiceSetup() {
     } catch (e) { out.textContent = 'Stopped. ' + e.message + '. Tap Make again to continue.'; }
     btn.disabled = false;
   };
-  $('eoff').onclick = () => { try { localStorage.removeItem(ELEVEN_KEY); } catch (e) { } showVoiceSetup(); };
+  $('eoff').onclick = () => { try { localStorage.removeItem(ELEVEN_KEY); } catch (e) { } if (!sharedVoice) loadSharedVoice(); showVoiceSetup(); };
 }
 
 function sayWord(text) {
-  if (!HAS_TTS || !text) return;
+  if (!text) return;
   const clean = String(text).trim().toLowerCase().replace(/^[^a-z0-9\u00e0-\u00ff']+|[^a-z0-9\u00e0-\u00ff']+$/g, '');
   if (!clean) return;
   const spoken = WORD_SPOKEN_ALIAS[clean] || clean;
@@ -1078,19 +1075,12 @@ function bindWordPop(container, sentenceNum) {
 }
 
 /* ===================== Audio ===================== */
-let au = null, audioTok = 0, audioTimer = null, baseLabel = 'Full quiz', shownAt = 0;
+let au = null, audioTok = 0, baseLabel = 'Full quiz', shownAt = 0;
 const guardMs = () => (typeof window.__guardMs === 'number' ? window.__guardMs : 350);
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
-function withAudio(E) {
-  const segs = (E.audio && E.audio.segs) || [];
-  return E.sentences.map((s, i) => ({
-    ...s,
-    ar: (E.tr || [])[i] || '',
-    f: E.name,
-    u: E.audio ? E.audio.url : null,
-    a: E.audio ? (segs[i] || null) : null,
-    pe: i > 0 && segs[i - 1] ? segs[i - 1][1] : 0
-  }));
+// Each sentence with its translation and the name of its set.
+function withMeta(E) {
+  return E.sentences.map((s, i) => ({ ...s, ar: (E.tr || [])[i] || '', f: E.name }));
 }
 function getAu() {
   if (!au) {
@@ -1124,104 +1114,18 @@ const unlockOnce = () => {
 };
 ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, unlockOnce, true));
 
-const MAX_BLOB_CACHE = 3, blobCache = new Map();
-async function blobFor(url) {
-  if (blobCache.has(url)) {
-    const u = blobCache.get(url);
-    blobCache.delete(url);
-    blobCache.set(url, u);
-    return u;
-  }
-  const r = await fetch(url);
-  if (!r.ok) throw new Error('Audio fetch failed: ' + r.status);
-  const u = URL.createObjectURL(await r.blob());
-  blobCache.set(url, u);
-  if (blobCache.size > MAX_BLOB_CACHE) {
-    for (const [k, v] of blobCache) {
-      if (k === url || (au && au.src === v)) continue;   // never revoke what is playing
-      blobCache.delete(k);
-      try { URL.revokeObjectURL(v); } catch (e) { }
-      break;
-    }
-  }
-  return u;
-}
-
 function stopAudio() {
   audioTok++;
   clearTimeout(wordSayTimer);
-  clearInterval(audioTimer);
-  audioTimer = null;
   if (au) {
-    au.onerror = null;
     try { au.pause(); } catch (e) { }
   }
   if (HAS_TTS) { try { speechSynthesis.cancel(); } catch (e) { } }
 }
 
-function playItem(q, recordingOnly) {
-  const url = q.src && q.src.u;
+function playItem(q) {
   stopAudio();
-  if (!recordingOnly && url && q.src.a && appVoiceForAll(q.full)) { elevenSay(q.full, () => playItem(q, true)); return; }
-  if (!(url && q.src.a)) { say(q.full); return; }
-  const tok = audioTok, a = getAu(), [s, e] = q.src.a;
-  const startPos = Math.max(0, s - 0.15, Math.min(q.src.pe || 0, s));   // never start inside the previous sentence
-  a.muted = false;
-  const fallback = () => { if (tok === audioTok) say(q.full); };
-  const begin = () => {
-    if (tok !== audioTok) return;
-    const canSeek = !!(a.seekable && a.seekable.length && a.seekable.end(a.seekable.length - 1) >= e - 0.1);
-    if (!canSeek && a.dataset.blob !== '1') {
-      blobFor(url)
-        .then(u => {
-          if (tok !== audioTok) return;
-          a.dataset.blob = '1';
-          a.src = u;
-          a.addEventListener('loadedmetadata', begin, { once: true });
-          a.load();
-        })
-        .catch(fallback);
-      return;
-    }
-    const go = () => {
-      if (tok !== audioTok) return;
-      a.playbackRate = voiceCfg.rate;
-      a.play().then(() => {
-        if (tok !== audioTok) return;
-        clearInterval(audioTimer);
-        audioTimer = setInterval(() => {
-          if (tok !== audioTok || a.paused || a.currentTime >= e) {
-            clearInterval(audioTimer);
-            audioTimer = null;
-            if (tok === audioTok) { try { a.pause(); } catch (err) { } }
-          }
-        }, 25);
-      }).catch(fallback);
-    };
-    if (Math.abs(a.currentTime - startPos) < 0.08) go();
-    else {
-      let done = false, timer = null;
-      const once = () => {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        a.removeEventListener('seeked', once);
-        go();
-      };
-      timer = setTimeout(once, 700);          // some browsers never fire "seeked" – do not stay silent
-      a.addEventListener('seeked', once);
-      a.currentTime = startPos;
-    }
-  };
-  a.onerror = fallback;
-  if (a.dataset.src === url && a.readyState >= 1) begin();
-  else {
-    a.dataset.src = url;
-    a.dataset.blob = '';
-    a.src = url;
-    a.addEventListener('loadedmetadata', begin, { once: true });
-    a.load();
-  }
+  say(q.full);
 }
 
 /* ===================== Storage, progress, session ===================== */
@@ -1379,7 +1283,7 @@ function recordProgress(ok, total) {
 }
 function dueList() {
   const now = Date.now();
-  return LIBRARY.flatMap(withAudio).filter(s => {
+  return LIBRARY.flatMap(withMeta).filter(s => {
     const d = prog.due[s.f + '#' + s.n];
     return d && d.next <= now;
   });
@@ -1575,7 +1479,7 @@ function showGuide() {
   scrollTopApp();
   const last = String(LIBRARY.length).padStart(2, '0');
   const tiles = [
-    [268, "📚", "Your PDFs", `${last} sets now and more can be added. Train with its own sentence-by-sentence audio.`, `عندك ${last} ملف دلوقتي وتقدر تزود. اتدرب بتسجيل صوتي لكل جملة.`],
+    [268, "📚", "Your PDFs", `${last} sets now and more can be added. Tap Listen to hear any sentence.`, `عندك ${last} ملف دلوقتي وتقدر تزود. دوس Listen تسمع أي جملة.`],
     [330, "🎲", "Review", "Mix several PDFs in one round. Select all, Clear and live search included.", "اخلط كذا PDF في جولة واحدة، ومعاها Select all و Clear وبحث فوري."],
     [12, "🎯", "Due today", "Sentences that are ready to review, on a 1 · 3 · 7 · 14 · 30 day schedule.", "الجمل اللي جه ميعاد مراجعتها، على نظام 1 · 3 · 7 · 14 · 30 يوم."],
     [150, "✏️", "Fill blanks", "Type the missing words. Wrong ones come back in the retry, with new words added.", "اكتب الكلمات الناقصة. الغلط بيرجعلك تاني في الإعادة مع كلمات جديدة."],
@@ -1588,7 +1492,7 @@ function showGuide() {
     [215, "📄", "Original", "Settings, then Mode, then Original: open the PDF page inside the app, zoom, share or print.", "من Settings ثم Mode ثم Original: افتح صفحة الـ PDF جوه التطبيق، كبّر، شارك أو اطبع."],
     [255, "⚙️", "Settings", "Tap the arrow to open it. Choose the number of sentences, words removed, level, mode and look.", "دوس على السهم تفتحها. اختار عدد الجمل والكلمات المشالة والمستوى والوضع والشكل."],
     [310, "🗣️", "Voice", "Pick a phone voice. This list is hidden while App voice is on.", "اختار صوت من أصوات الموبايل. القايمة دي بتختفي لما App voice يكون شغال."],
-    [265, "🎙️", "App voice", "Use your own ElevenLabs key for a natural voice in Words. Open it from Settings for the full steps.", "استخدم مفتاح ElevenLabs بتاعك عشان صوت طبيعي للكلمات. افتحها من Settings وهتلاقي الخطوات كاملة."],
+    [265, "🎙️", "App voice", "Use your own ElevenLabs key for a natural voice. Open it from Settings for the full steps.", "استخدم مفتاح ElevenLabs بتاعك عشان صوت طبيعي. افتحها من Settings وهتلاقي الخطوات كاملة."],
     [190, "📤", "Share my voice", "Inside App voice: make the voice file and upload it, so everyone hears the Words list in your voice. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملف الصوت وارفعه، والكل هيسمع كلمات Words بصوتك. الصوت من ElevenLabs (elevenlabs.io)."],
     [100, "🆕", "Refresh", "At the top of the home screen: last update time and a Refresh button.", "فوق في الصفحة الرئيسية: وقت آخر تحديث وزرار Refresh."],
   ];
@@ -1695,7 +1599,7 @@ function fileListHtml() {
     ? items.map(x => {
       const m = /^(\d+)\s*·\s*([\s\S]*)$/.exec(x.f.name);
       const num = m ? m[1] : String(x.i + 1).padStart(2, '0'), title = m ? m[2] : x.f.name;
-      return `<button class="item" type="button" data-f="${x.i}"><span class="fnum" aria-hidden="true">${esc(num)}</span><span class="ftxt"><span class="t">${esc(title)}</span>${x.f.audio ? `<span class="badge">${emoTag(EMOJI_ICONS.listen)} AUDIO</span>` : ''}<span class="s">${x.f.sentences.length} sentences</span></span><span class="chev" aria-hidden="true">›</span></button>`;
+      return `<button class="item" type="button" data-f="${x.i}"><span class="fnum" aria-hidden="true">${esc(num)}</span><span class="ftxt"><span class="t">${esc(title)}</span><span class="s">${x.f.sentences.length} sentences</span></span><span class="chev" aria-hidden="true">›</span></button>`;
     }).join('')
     : '<p class="muted">No PDF matches your search.</p>';
 }
@@ -1703,7 +1607,7 @@ function bindFiles() {
   app.querySelectorAll('[data-f]').forEach(b => {
     b.onclick = () => {
       const E = LIBRARY[+b.dataset.f];
-      sentences = withAudio(E);
+      sentences = withMeta(E);
       baseLabel = E.name;
       rounds = [];
       startQuiz(sentences.map(s => ({ s, forced: [], dictOnly: cfg.mode === 'Dictation' })), baseLabel);
@@ -1785,7 +1689,7 @@ function reviewSelect() {
   document.getElementById('rgo').onclick = () => {
     if (!revSel.size) return;
     const ids = [...revSel].sort((a, b) => a - b);
-    sentences = ids.flatMap(i => withAudio(LIBRARY[i]));
+    sentences = ids.flatMap(i => withMeta(LIBRARY[i]));
     baseLabel = `Review (${ids.length})`;
     rounds = [];
     startQuiz(sentences.map(s => ({ s, forced: [], dictOnly: cfg.mode === 'Dictation' })), baseLabel);
@@ -1831,13 +1735,13 @@ function startQuiz(list, label, isRetry) {
   else show();
 }
 
-const soundOn = q => HAS_TTS || !!(q.src && q.src.u);
+const soundOn = q => HAS_TTS || hasAppVoice(q.full);
 const speedHtml = () => `<label class="speed">Speed <input type="range" id="qspd" min="0.5" max="1.5" step="0.05" value="${voiceCfg.rate}"> <span id="qspv">${voiceCfg.rate.toFixed(2)}x</span></label>`;
 const qhead = q => `<div class="qhead"><span>Sentence ${idx + 1} of ${quiz.length}</span><span class="pill">${esc((q.src && q.src.f) || '')}</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${quiz.length}" aria-valuenow="${idx}"><i style="width:${idx / quiz.length * 100}%"></i></div>`;
 function bindSpeed() {
   const qs = document.getElementById('qspd');
   if (!qs) return;
-  qs.oninput = () => { voiceCfg.rate = +qs.value; document.getElementById('qspv').textContent = voiceCfg.rate.toFixed(2) + 'x'; };
+  qs.oninput = () => { voiceCfg.rate = +qs.value; if (au) au.defaultPlaybackRate = au.playbackRate = voiceCfg.rate; document.getElementById('qspv').textContent = voiceCfg.rate.toFixed(2) + 'x'; };
   qs.onchange = () => { prog.rate = voiceCfg.rate; saveProg(); };
 }
 function bindExtras(q) {
@@ -2147,5 +2051,5 @@ home();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { }); });
 }
-if (!elevenOn()) loadSharedVoice();
+loadSharedVoice();
 checkUpdate();
