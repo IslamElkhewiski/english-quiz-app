@@ -1651,9 +1651,13 @@ document.head.insertAdjacentHTML('beforeend', `<style>#upcard{display:flex;align
 #upcard .us{font-size:11px;font-weight:800;letter-spacing:.08em;color:#16a34a}#upcard .us::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px}#upcard.off .us{color:#d97706}
 #upcard .uw{font-weight:800;font-size:16px}#upcard .uc{font-size:12px;opacity:.65}
 #upcard button{flex:none;width:48px;height:48px;min-height:0;padding:0;margin:0;border:0;border-radius:50%;font-size:24px;color:var(--on-dk,#fff);background:linear-gradient(135deg,rgb(var(--dk)),rgb(var(--dk2)));box-shadow:0 4px 12px rgba(var(--dk),.4);cursor:pointer}
-#upcard button.spin{animation:upspin .8s linear infinite}@keyframes upspin{to{transform:rotate(360deg)}}</style>`);
+#upcard button{position:relative;width:60px;height:60px;background:none!important;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .15s}
+#upcard button::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgb(var(--dk)),rgb(var(--dk2)),#fff,rgb(var(--dk)));animation:upspin 4s linear infinite}
+#upcard button::after{content:'';position:absolute;inset:4px;border-radius:50%;background:linear-gradient(135deg,rgb(var(--dk)),rgb(var(--dk2)))}
+#upcard .uin,#upcard button small{position:relative;z-index:1;line-height:1}#upcard .uin svg{display:block}#upcard button small{font-size:8px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+#upcard button:active{transform:scale(.9)}#upcard button.spin::before{animation-duration:.6s}#upcard button.spin .uin{animation:upspin .7s linear infinite}@keyframes upspin{to{transform:rotate(360deg)}}</style>`);
 function versionFooter() {
-  return `<div id="upcard"><div class="ucal"><div class="um">—</div><div class="ud">–</div></div><div class="utxt"><div class="us">CHECKING</div><div class="uw">…</div><div class="uc">Last update</div></div><button id="refreshBtn" type="button" aria-label="Refresh">⟳</button></div>`;
+  return `<div id="upcard"><div class="ucal"><div class="um">—</div><div class="ud">–</div></div><div class="utxt"><div class="us">CHECKING</div><div class="uw">…</div><div class="uc">Last update</div></div><button id="refreshBtn" type="button" aria-label="Refresh"><span class="uin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.5L20 15"/><path d="M20 20v-5h-5"/></svg></span><small>Update</small></button></div>`;
 }
 
 /* ===================== Home ===================== */
