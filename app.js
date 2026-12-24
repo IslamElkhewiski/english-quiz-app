@@ -1569,7 +1569,7 @@ function showPdfChooser(nums) {
   app.querySelectorAll('[data-pn]').forEach(b => { b.onclick = () => showPdf(b.dataset.pn); });
 }
 
-const GUIDE_MORE = [["Dialogue (files 01–10)", "الحوار (ملفات 01–10)", "Tap 💬 Dialogue at the top. There are three different stories (Beginner, Intermediate, Advanced), all built on words from files 01–10. Play all reads the whole dialogue.", "دوس 💬 Dialogue فوق. فيه تلات حوارات مختلفة (Beginner و Intermediate و Advanced)، كلها على كلمات من الملفات 01 لحد 10. زرار Play all بيشغل الحوار كله."], ["Dialogue: sentence tools", "الحوار: أدوات الجملة", "Tap a sentence to see the Arabic, listen, write what you hear, or open Fill blanks and pick 1, 2 or 3 words. Back closes the exercise. Voices gives Maya and Sam different voices. Blanks change each time. Then tap a word in that sentence for its meaning.", "دوس على جملة تظهر الترجمة، وتسمعها، وتكتب اللي سمعته، أو تفتح Fill blanks وتختار 1 أو 2 أو 3 كلمات. زرار Back بيقفل التمرين، و Voices بيدي مايا وسام صوتين مختلفين. الفراغات بتتغير كل مرة. وبعدها دوس على أي كلمة في الجملة يظهر معناها."], ["Dialogue: role-play and stars", "الحوار: تمثيل الدور والنجوم", "Be Sam hides Sam's lines. Press Play all, say each line aloud in the gap, then it appears. Your voice is not recorded. A correct Write or Blanks answer earns a star; stars reset when the app is reloaded.", "زرار Be Sam بيخبي جمل Sam. دوس Play all وقول كل جملة بصوتك في الوقت الفاضي، وبعدها هتظهر. صوتك ما بيتسجلش. الإجابة الصح في Write أو الفراغات بتاخد نجمة، والنجوم بتتصفر لما التطبيق يتحمل من جديد."], ["Start in 3 steps", "ابدأ في 3 خطوات", "Open Settings, choose Mode and Level, then tap a PDF.", "افتح Settings، اختار الوضع والمستوى، وبعدين دوس على ملف."], ["A library that keeps growing", "مكتبة بتكبر على طول", "New PDFs can be added at any time. Each gets the next number (01, 02, 03 and onwards) and sentence numbers continue. Review, Search, Words and Due today include them automatically.", "تقدر تضيف ملفات جديدة في أي وقت. كل ملف بياخد الرقم اللي بعده (01 و02 و03 وهكذا)، وترقيم الجمل بيكمل، و Review والبحث و Words و Due today بيشملوه لوحدهم."], ["Levels", "المستويات", "Beginner removes short everyday words. Intermediate removes medium words. Advanced removes long, less common words. Choose 2, 3 or 4 blanks. Each round picks again.", "Beginner بيشيل كلمات قصيرة وسهلة. Intermediate كلمات متوسطة. Advanced كلمات طويلة وأقل شيوعًا. اختار 2 أو 3 أو 4 فراغات، وكل جولة بيختار من جديد."], ["Fill blanks", "املأ الفراغات", "Type the missing words and tap Check. Enter jumps to the next blank. Hint shows the first letter. Translate shows the Arabic. Capitals and punctuation are not mistakes.", "اكتب الكلمات الناقصة ودوس Check. زرار Enter بينقلك للفراغ اللي بعده. Hint بيوريك أول حرف، و Translate الترجمة. الحروف الكبيرة والترقيم مش غلط."], ["Dictation", "الإملاء", "Listen as many times as you like, then type the whole sentence. Missing and extra words are listed.", "اسمع أي عدد مرات واكتب الجملة كلها، وهتظهر لك الكلمات الناقصة والزيادة."], ["Mistakes and review", "الأخطاء والمراجعة", "Retry mistakes tests your wrong words plus new ones. A sentence you got wrong comes back in Due today after 1 day, then 3, 7, 14 and 30 days.", "Retry mistakes بيختبرك في الغلط ومعاه كلمات جديدة. الجملة اللي غلطت فيها بترجع في Due today بعد يوم، ثم 3 و7 و14 و30 يوم."], ["Voice and Fix voice", "الصوت وتصليحه", "With App voice on, a Fix voice button appears after a clip plays. Tap it if a word sounded wrong: a new, higher quality clip replaces it on this device. It uses ElevenLabs credits.", "لما App voice يكون شغال، بيظهر زرار Fix voice بعد تشغيل الصوت. لو كلمة طلعت غلط دوس عليه، وهيتعمل صوت جديد بجودة أعلى مكانه على الجهاز ده. ده بيستهلك من رصيد ElevenLabs."], ["Updates and Refresh", "التحديث", "The bottom of the home screen shows the date and time of the last upload. The app checks when you come back to it. Refresh loads the newest version now. GitHub can take a few minutes to publish.", "تحت في الصفحة الرئيسية تاريخ ووقت آخر رفع. التطبيق بيتأكد لما ترجع له، و Refresh بيجيب أحدث نسخة فورًا. GitHub ممكن ياخد كام دقيقة عشان ينشر."], ["Phone and computer", "الموبايل والكمبيوتر", "iPhone: open in Safari, Share, Add to Home Screen. Computer: use the install icon in Chrome or Edge. Recordings work offline after the first play.", "على الآيفون: افتحه في Safari ثم Share ثم Add to Home Screen. على الكمبيوتر: دوس علامة التثبيت في Chrome أو Edge. التسجيلات بتشتغل من غير نت بعد أول تشغيل."]];
+const GUIDE_MORE = [["Dialogue (files 01–10)", "الحوار (ملفات 01–10)", "Tap 💬 Dialogue at the top. There are three different stories (Beginner, Intermediate, Advanced), all built on words from files 01–10. Play all reads the whole dialogue.", "دوس 💬 Dialogue فوق. فيه تلات حوارات مختلفة (Beginner و Intermediate و Advanced)، كلها على كلمات من الملفات 01 لحد 10. زرار Play all بيشغل الحوار كله."], ["Dialogue: sentence tools", "الحوار: أدوات الجملة", "Tap a sentence to see the Arabic, listen, write what you hear, or open Fill blanks and pick 1, 2 or 3 words. Back closes the exercise. Voices gives Maya and Sam different voices. Blanks change each time. Then tap a word in that sentence for its meaning.", "دوس على جملة تظهر الترجمة، وتسمعها، وتكتب اللي سمعته، أو تفتح Fill blanks وتختار 1 أو 2 أو 3 كلمات. زرار Back بيقفل التمرين، و Voices بيدي مايا وسام صوتين مختلفين. الفراغات بتتغير كل مرة. وبعدها دوس على أي كلمة في الجملة يظهر معناها."], ["Dialogue: role-play and stars", "الحوار: تمثيل الدور والنجوم", "Be Sam hides Sam's lines. Press Play all, say each line aloud in the gap, then it appears. Your voice is not recorded. A correct Write or Blanks answer earns a star; stars reset when the app is reloaded.", "زرار Be Sam بيخبي جمل Sam. دوس Play all وقول كل جملة بصوتك في الوقت الفاضي، وبعدها هتظهر. صوتك ما بيتسجلش. الإجابة الصح في Write أو الفراغات بتاخد نجمة، والنجوم بتتصفر لما التطبيق يتحمل من جديد."], ["Start in 3 steps", "ابدأ في 3 خطوات", "Open Settings, choose Mode and Level, then tap a PDF.", "افتح Settings، اختار الوضع والمستوى، وبعدين دوس على ملف."], ["A library that keeps growing", "مكتبة بتكبر على طول", "New PDFs can be added at any time. Each gets the next number (01, 02, 03 and onwards) and sentence numbers continue. Review, Search, Words and Due today include them automatically.", "تقدر تضيف ملفات جديدة في أي وقت. كل ملف بياخد الرقم اللي بعده (01 و02 و03 وهكذا)، وترقيم الجمل بيكمل، و Review والبحث و Words و Due today بيشملوه لوحدهم."], ["Levels", "المستويات", "Beginner removes short everyday words. Intermediate removes medium words. Advanced removes long, less common words. Choose 2, 3 or 4 blanks. Each round picks again.", "Beginner بيشيل كلمات قصيرة وسهلة. Intermediate كلمات متوسطة. Advanced كلمات طويلة وأقل شيوعًا. اختار 2 أو 3 أو 4 فراغات، وكل جولة بيختار من جديد."], ["Fill blanks", "املأ الفراغات", "Type the missing words and tap Check. Enter jumps to the next blank. Hint shows the first letter. Translate shows the Arabic. Capitals and punctuation are not mistakes.", "اكتب الكلمات الناقصة ودوس Check. زرار Enter بينقلك للفراغ اللي بعده. Hint بيوريك أول حرف، و Translate الترجمة. الحروف الكبيرة والترقيم مش غلط."], ["Dictation", "الإملاء", "Listen as many times as you like, then type the whole sentence. Missing and extra words are listed.", "اسمع أي عدد مرات واكتب الجملة كلها، وهتظهر لك الكلمات الناقصة والزيادة."], ["Mistakes and review", "الأخطاء والمراجعة", "Retry mistakes tests your wrong words plus new ones. A sentence you got wrong comes back in Due today after 1 day, then 3, 7, 14 and 30 days.", "Retry mistakes بيختبرك في الغلط ومعاه كلمات جديدة. الجملة اللي غلطت فيها بترجع في Due today بعد يوم، ثم 3 و7 و14 و30 يوم."], ["Voice and Fix voice", "الصوت وتصليحه", "With App voice on, a Fix voice button appears after a clip plays. Tap it if a word sounded wrong: a new, higher quality clip replaces it on this device. It uses ElevenLabs credits.", "لما App voice يكون شغال، بيظهر زرار Fix voice بعد تشغيل الصوت. لو كلمة طلعت غلط دوس عليه، وهيتعمل صوت جديد بجودة أعلى مكانه على الجهاز ده. ده بيستهلك من رصيد ElevenLabs."], ["Updates and Refresh", "التحديث", "The card at the top of the home screen shows the date and time of the last upload. The app checks when you come back to it. Refresh loads the newest version now. GitHub can take a few minutes to publish.", "فوق في الصفحة الرئيسية كارت فيه تاريخ ووقت آخر رفع. التطبيق بيتأكد لما ترجع له، و Refresh بيجيب أحدث نسخة فورًا. GitHub ممكن ياخد كام دقيقة عشان ينشر."], ["Phone and computer", "الموبايل والكمبيوتر", "iPhone: open in Safari, Share, Add to Home Screen. Computer: use the install icon in Chrome or Edge. Recordings work offline after the first play.", "على الآيفون: افتحه في Safari ثم Share ثم Add to Home Screen. على الكمبيوتر: دوس علامة التثبيت في Chrome أو Edge. التسجيلات بتشتغل من غير نت بعد أول تشغيل."]];
 function showGuide() {
   stopAudio();
   scrollTopApp();
@@ -1590,7 +1590,7 @@ function showGuide() {
     [310, "🗣️", "Voice", "Pick a phone voice. This list is hidden while App voice is on.", "اختار صوت من أصوات الموبايل. القايمة دي بتختفي لما App voice يكون شغال."],
     [265, "🎙️", "App voice", "Use your own ElevenLabs key for a natural voice in Words. Open it from Settings for the full steps.", "استخدم مفتاح ElevenLabs بتاعك عشان صوت طبيعي للكلمات. افتحها من Settings وهتلاقي الخطوات كاملة."],
     [190, "📤", "Share my voice", "Inside App voice: make the voice file and upload it, so everyone hears the Words list in your voice. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملف الصوت وارفعه، والكل هيسمع كلمات Words بصوتك. الصوت من ElevenLabs (elevenlabs.io)."],
-    [100, "🆕", "Refresh", "At the bottom of the home screen: last update time and a Refresh button.", "تحت في الصفحة الرئيسية: وقت آخر تحديث وزرار Refresh."],
+    [100, "🆕", "Refresh", "At the top of the home screen: last update time and a Refresh button.", "فوق في الصفحة الرئيسية: وقت آخر تحديث وزرار Refresh."],
   ];
   const ar = guideLang === 'ar';
   app.innerHTML = `<div class="card guide-hero-card"><div class="guide-top"><div><span class="guide-kicker">Quick tour</span><h2 style="margin:4px 0 0">How to use Sentence Quiz</h2></div><div style="display:flex;gap:8px"><button class="sec ico" id="glang" type="button">${ar ? 'English' : 'العربية'}</button><button class="sec ico" id="gback" type="button">Back</button></div></div><div class="gstrip" aria-hidden="true"><span>📚</span><i>›</i><span>✏️</span><i>›</i><span>🎧</span><i>›</i><span>🔁</span><i>›</i><span>🏆</span></div><div class="ggrid">${tiles.map(([h, ico, t, en, arT]) => `<div class="gtile" style="--h:${h}"><div class="gico" aria-hidden="true">${ico}</div><div class="gtxt${ar ? ' ar' : ''}" dir="${ar ? 'rtl' : 'ltr'}"><b dir="ltr">${t}</b><span>${ar ? arT : en}</span></div></div>`).join('')}</div><h2 style="margin:20px 0 8px" dir="${ar ? 'rtl' : 'ltr'}">${ar ? 'الشرح بالتفصيل' : 'Full guide'}</h2>${GUIDE_MORE.map(g => `<details style="margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:10px" dir="${ar ? 'rtl' : 'ltr'}"><summary style="cursor:pointer;font-weight:700">${g[ar ? 1 : 0]}</summary><p style="margin:8px 0 0">${g[ar ? 3 : 2]}</p></details>`).join('')}<div class="actions"><button class="main" id="gstart" type="button">Start practicing</button></div></div>`;
@@ -1609,13 +1609,22 @@ async function serverStamp() {
     return Math.max(0, ...all.map(r => (r.ok && Date.parse(r.headers.get('Last-Modified'))) || 0));
   } catch (e) { return 0; }
 }
+let checkedAt = 0, offline = false;
 function showStamp() {
-  const el = document.getElementById('verWhen');
-  if (el) el.textContent = loadedStamp ? new Date(loadedStamp).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : 'unknown';
+  const card = document.getElementById('upcard');
+  if (!card) return;
+  const d = loadedStamp ? new Date(loadedStamp) : null, time = t => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const set = (c, text) => { card.querySelector(c).textContent = text; };
+  set('.um', d ? d.toLocaleString('en-US', { month: 'short' }) : '—');
+  set('.ud', d ? d.getDate() : '–');
+  set('.uw', d ? d.toLocaleString('en-US', { weekday: 'long' }) + ' · ' + time(d) : 'Checking…');
+  set('.us', offline ? 'OFFLINE' : d ? 'UP TO DATE' : 'CHECKING');
+  set('.uc', 'Last update' + (checkedAt ? ' · checked ' + time(checkedAt) : ''));
+  card.classList.toggle('off', offline);
 }
 async function refreshApp() {
   const b = document.getElementById('refreshBtn');
-  if (!(await serverStamp())) { if (b) b.textContent = 'No connection'; return; }
+  if (!(await serverStamp())) { offline = true; showStamp(); return; }
   try {
     for (const k of await caches.keys()) {
       if (!k.startsWith('sq-app')) continue;
@@ -1627,13 +1636,24 @@ async function refreshApp() {
 }
 async function checkUpdate() {
   const t = await serverStamp();
-  if (!t) return;
+  offline = !t;
+  if (!t) return showStamp();
+  checkedAt = Date.now(); showStamp();
   if (!loadedStamp) { loadedStamp = t; showStamp(); }
   else if (t > loadedStamp && document.getElementById('verWhen')) refreshApp();   // only from the home screen, never mid-quiz
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
+document.head.insertAdjacentHTML('beforeend', `<style>#upcard{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:0 0 14px;border-radius:28px;border:1.5px solid rgba(var(--dk),.45);background:linear-gradient(110deg,rgba(var(--dk),.24),rgba(var(--dk2),.08))}
+#upcard .ucal{width:58px;flex:none;border-radius:14px;overflow:hidden;text-align:center;background:#fff;box-shadow:0 4px 12px #0002}
+#upcard .um{background:rgb(var(--dk));color:var(--on-dk,#fff);font-weight:800;font-size:12px;padding:3px 0;text-transform:uppercase}
+#upcard .ud{color:#16162a;font-weight:800;font-size:23px;line-height:36px}
+#upcard .utxt{flex:1;min-width:0;line-height:1.35}
+#upcard .us{font-size:11px;font-weight:800;letter-spacing:.08em;color:#16a34a}#upcard .us::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px}#upcard.off .us{color:#d97706}
+#upcard .uw{font-weight:800;font-size:16px}#upcard .uc{font-size:12px;opacity:.65}
+#upcard button{flex:none;width:48px;height:48px;min-height:0;padding:0;margin:0;border:0;border-radius:50%;font-size:24px;color:var(--on-dk,#fff);background:linear-gradient(135deg,rgb(var(--dk)),rgb(var(--dk2)));box-shadow:0 4px 12px rgba(var(--dk),.4);cursor:pointer}
+#upcard button.spin{animation:upspin .8s linear infinite}@keyframes upspin{to{transform:rotate(360deg)}}</style>`);
 function versionFooter() {
-  return `<div style="text-align:center;margin:18px 0 8px"><div class="muted" style="font-size:13px;margin-bottom:8px">Last update: <span id="verWhen">…</span></div><button class="sec" id="refreshBtn" type="button">🔄 Refresh</button></div>`;
+  return `<div id="upcard"><div class="ucal"><div class="um">—</div><div class="ud">–</div></div><div class="utxt"><div class="us">CHECKING</div><div class="uw">…</div><div class="uc">Last update</div></div><button id="refreshBtn" type="button" aria-label="Refresh">⟳</button></div>`;
 }
 
 /* ===================== Home ===================== */
@@ -1691,8 +1711,8 @@ function home() {
     if (!settingsOpen) closeAllDropdowns();
   };
   bindFiles();
-  app.insertAdjacentHTML('beforeend', versionFooter());
-  document.getElementById('refreshBtn').onclick = refreshApp;
+  app.insertAdjacentHTML('afterbegin', versionFooter());
+  document.getElementById('refreshBtn').onclick = async e => { const b = e.currentTarget; b.classList.add('spin'); offline = false; await refreshApp(); b.classList.remove('spin'); };
   showStamp();
   const rYes = document.getElementById('resumeYes'); if (rYes && draft) rYes.onclick = () => resumeSession(draft);
   const rNo = document.getElementById('resumeNo'); if (rNo) rNo.onclick = () => { clearSession(); home(); };
