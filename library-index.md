@@ -16,8 +16,9 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 | 10 | 10 · Day 4 – Workplace, Operations & Logistics (91–100) | 91–100 | 10-_Part_1__Sentences_1-10_.pdf |
 | 11 | 11 · Day 4 – Workplace, Operations & Logistics – Part 2 (101–110) | 101–110 | 11.pdf |
 | 12 | 12 · Day 5 – Finance, Transactions & Official Documentation (111–120) | 111–120 | 12.pdf |
+| 13 | 13 · Day 5 – Finance, Transactions & Official Documentation – Part 2 (121–130) | 121–130 | 13.pdf |
 
-**Next one to add:** 13 — sentences 121–130
+**Next one to add:** 14 — sentences 131–140
 
 ## Checklist for adding the next PDF
 

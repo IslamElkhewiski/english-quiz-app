@@ -168,10 +168,24 @@ const LIBRARY = [
       { n: 119, t: "We're trying to stick to our monthly budget for gas and maintenance." },
       { n: 120, t: "The item showed up broken, so the store gave me a full refund with no hassle." }
     ]
+  },
+  {
+    name: '13 · Day 5 – Finance, Transactions & Official Documentation – Part 2 (121–130)', tr: ["شراء عدة وأدوات نضيفة بيعتبر استثمار كويس جدًا لشغلك.", "أنت بس محتاج رأس مال كفاية عشان تبدأ مشروعك الصغير من غير قروض.", "اقرأ كل الشروط كويس الأول قبل ما تمضي على العقد.", "إحنا الاتنين وافقنا على الاتفاق ومضينا الأوراق امبارح.", "بص على بند الإلغاء في عقد الخدمة عشان ما تدفعش أي رسوم مفاجئة.", "لازم أخلّص أوراق تسجيل الشغل بتاعي في مكتب الولاية الأسبوع ده.", "اتأكد إن رخصة السواقة بتاعتك سارية ومش منتهية قبل ما تقدّم على الشغل.", "هات معاك إثبات هوية ساري عشان يتأكدوا من بياناتك.", "حط توقيعك تحت في آخر الورقة وابعتها لي على طول.", "هيوصل لك إيميل تأكيد أول ما الطلب يتوافق عليه."], sentences: [
+      { n: 121, t: "Picking up solid tools is a smart investment if you want to grow your work." },
+      { n: 122, t: "You just need enough capital to get your small business off the ground." },
+      { n: 123, t: "Read through the fine print before you sign the contract." },
+      { n: 124, t: "We both signed off on the agreement yesterday and got it all sorted out." },
+      { n: 125, t: "Double-check the cancellation clause in your plan so you don't get hit with fees." },
+      { n: 126, t: "I need to finish my business registration with the state office this week." },
+      { n: 127, t: "Make sure your driver's license is still active before you apply." },
+      { n: 128, t: "Just bring a valid ID to verify your identity when you go in." },
+      { n: 129, t: "Drop your signature at the bottom of the page and send it back over." },
+      { n: 130, t: "You'll get an email confirmation as soon as everything goes through." }
+    ]
   }
 ];
 
-const LIB_VERSION = 11;
+const LIB_VERSION = 12;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -295,7 +309,17 @@ const WORDS = {
   117: ["Invoice", "فاتورة مطالبات / فاتورة تجارية"],
   118: ["Expense", "مصروف / تكلفة تشغيلية"],
   119: ["Budget", "ميزانية محدودة / مخصص مالي"],
-  120: ["Refund", "استرداد أموال"]
+  120: ["Refund", "استرداد أموال"],
+  121: ["Investment", "استثمار / رأس مال مستثمر"],
+  122: ["Capital", "رأس المال الأساسي"],
+  123: ["Contract", "عقد رسمي / اتفاقية مبرمة"],
+  124: ["Agreement", "اتفاق / موافقة متبادلة"],
+  125: ["Clause", "بند في عقد أو لائحة"],
+  126: ["Registration", "تسجيل رسمي / قيد"],
+  127: ["License", "رخصة / تصريح عمل رسمي"],
+  128: ["Identity", "هوية شخصية / إثبات شخصية"],
+  129: ["Signature", "توقيع شخصي"],
+  130: ["Confirmation", "تأكيد نهائي / إقرار بالاستلام"]
 };
 
 function validateLibrary() {
@@ -497,7 +521,9 @@ const WORD_DICT = {
   // Single letters & short tokens
   s: 'لاحقة ملكية/جمع', t: 'اختصار', m: 'أنا', d: 'كان/سوف', ll: 'سوف', ve: 'لدي', re: 'تكون',
   // PDF 12
-  monthly: 'شهري', bank: 'بنك', statement: 'كشف حساب', app: 'أبليكيشن', balance: 'رصيد', chunk: 'حتة كبيرة / مبلغ', alert: 'تنبيه / إشعار', transaction: 'معاملة مالية', atm: 'ماكينة الصراف', deposit: 'إيداع', limit: 'حد أقصى', withdrawals: 'عمليات سحب', mind: 'بال / عقل', paid: 'مدفوع / قبض', transfer: 'يحوّل', money: 'فلوس', savings: 'مدخرات / توفير', job: 'شغل / مهمة', invoice: 'فاتورة', onto: 'على / بـ', expense: 'مصروف', season: 'موسم', easier: 'أسهل', budget: 'ميزانية', broken: 'مكسور', full: 'كامل', hassle: 'وجع دماغ / مشكلة'
+  monthly: 'شهري', bank: 'بنك', statement: 'كشف حساب', app: 'أبليكيشن', balance: 'رصيد', chunk: 'حتة كبيرة / مبلغ', alert: 'تنبيه / إشعار', transaction: 'معاملة مالية', atm: 'ماكينة الصراف', deposit: 'إيداع', limit: 'حد أقصى', withdrawals: 'عمليات سحب', mind: 'بال / عقل', paid: 'مدفوع / قبض', transfer: 'يحوّل', money: 'فلوس', savings: 'مدخرات / توفير', job: 'شغل / مهمة', invoice: 'فاتورة', onto: 'على / بـ', expense: 'مصروف', season: 'موسم', easier: 'أسهل', budget: 'ميزانية', broken: 'مكسور', full: 'كامل', hassle: 'وجع دماغ / مشكلة',
+  // PDF 13
+  solid: 'متين / كويس', tools: 'عدة / أدوات', smart: 'ذكي / كويس', investment: 'استثمار', want: 'عايز', grow: 'يكبّر / ينمّي', enough: 'كفاية', capital: 'رأس مال', small: 'صغير', business: 'شغل / مشروع تجاري', ground: 'الأرض', read: 'يقرا', print: 'كتابة مطبوعة', sign: 'يمضي', contract: 'عقد', both: 'الاتنين', signed: 'مضى', agreement: 'اتفاق', sorted: 'مترتب / خالص', doublecheck: 'يراجع تاني', cancellation: 'إلغاء', clause: 'بند', plan: 'خطة / باقة', registration: 'تسجيل', state: 'ولاية', active: 'ساري / شغال', apply: 'يقدّم', bring: 'يجيب', identity: 'هوية', bottom: 'آخر / تحت', page: 'صفحة', send: 'يبعت'
 };
 
 const WORD_STEMS = {
@@ -562,7 +588,16 @@ const CONTEXT_WORD_DICT = {
   117: { wrap: 'تخلّص', up: '(wrap up = تخلّص)', pay: 'أدفع لك', out: '(pay out = أدفع المستحق)' },
   118: { hold: 'احتفظ', onto: '(hold onto = احتفظ بـ)', track: 'سجّل وتابع', work: 'الشغل', season: 'موسم الضرايب' },
   119: { stick: 'نلتزم', gas: 'البنزين' },
-  120: { showed: 'وصلت / طلعت', up: '(show up = توصل)', store: 'المحل', gave: 'رجّع لي / ادّاني' }
+  120: { showed: 'وصلت / طلعت', up: '(show up = توصل)', store: 'المحل', gave: 'رجّع لي / ادّاني' },
+  121: { picking: 'إنك تشتري', up: '(pick up = تشتري)', solid: 'نضيفة', smart: 'كويس جدًا', work: 'الشغل' },
+  122: { get: 'تبدأ', off: '(get off the ground = المشروع يبدأ ويقوم)', ground: '(get off the ground)' },
+  123: { through: '(read through = اقرأ كله)', fine: '(fine print = الشروط المكتوبة بخط صغير)', print: '(fine print)' },
+  124: { signed: '(sign off on = يوافق رسمياً)', off: '(sign off on)', got: 'خلّصنا', sorted: '(get sorted out = نخلّص ونظبط)', out: '(sort out)' },
+  125: { plan: 'عقد الخدمة', hit: '(get hit with fees = تتحسب عليك رسوم)' },
+  127: { make: '(make sure = اتأكد)', still: 'لسه', apply: 'تقدّم على الشغل' },
+  128: { go: '(go in = تروح المكان)', in: '(go in)' },
+  129: { drop: 'حط', back: '(send back = ترجّع / تبعت تاني)', over: '(send over = تبعت لي)' },
+  130: { goes: '(go through = يتوافق عليه ويمشي)', through: '(go through)' }
 };
 
 const WORD_SPOKEN_ALIAS = {
