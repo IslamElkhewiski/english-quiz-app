@@ -73,6 +73,15 @@
         /* If the code ever fails, show a way out instead of a frozen screen. */
         addEventListener('error', function (e) {
             if (!e.message || document.getElementById('oops')) return;
+            try {
+                if (Date.now() - Number(sessionStorage.getItem('sq-healed') || 0) > 60000) {
+                    sessionStorage.setItem('sq-healed', Date.now());
+                    addEventListener('pagehide', function (x) { x.stopImmediatePropagation(); }, true);
+                    localStorage.removeItem('sentencequiz-active-session');
+                    location.reload();
+                    return;
+                }
+            } catch (x) { }
             var b = document.createElement('button');
             b.id = 'oops'; b.textContent = 'Something went wrong. Tap to restart';
             b.style.cssText = 'position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:99;padding:14px';

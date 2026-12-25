@@ -743,6 +743,7 @@ if (HAS_TTS && speechSynthesis.addEventListener) speechSynthesis.addEventListene
 function say(text) {
   if (!text) return;
   if (hasAppVoice(text)) { elevenSay(text, () => phoneSay(text)); return; }
+  stopAudio();
   phoneSay(text);
 }
 function phoneSay(text) {
@@ -796,12 +797,24 @@ async function makeVoiceFile(progress, alive) {
   }
   return new File([JSON.stringify({ by: 'ElevenLabs', clips })], 'voice-words.json', { type: 'application/json' });
 }
-function saveVoiceFile(file) {
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => { }); return; }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(file);
+// Phones and tablets: the share sheet. Computers: a normal download.
+function downloadFile(file) {
+  const a = document.createElement('a'), url = URL.createObjectURL(file);
+  a.href = url;
   a.download = file.name;
+  document.body.appendChild(a);
   a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function saveVoiceFile(file, note) {
+  const done = () => note('Downloaded. Look for ' + file.name + ' in your Downloads folder.');
+  if (coarse() && navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file] }).catch(e => { if (!e || e.name !== 'AbortError') { downloadFile(file); done(); } });
+    return;
+  }
+  downloadFile(file);
+  done();
 }
 // How tricky items are read aloud (only the request changes, the text on screen does not).
 const SAY_AS = [[/\b0?7:30\b/g, 'seven thirty'], [/\b0?7:45\b/g, 'seven forty five'], [/\b405\b/g, 'four oh five'], [/\b911\b/g, 'nine one one'], [/\bDMV\b/g, 'D M V'], [/\bGPS\b/g, 'G P S'], [/\bUK\b/g, 'U K'], [/drive-thru/gi, 'drive through']];
@@ -915,7 +928,7 @@ function showVoiceSetup() {
       if (!file) return;
       out.textContent = 'Ready. Tap Save.';
       $('esave').style.display = '';
-      $('esave').onclick = () => saveVoiceFile(file);
+      $('esave').onclick = () => saveVoiceFile(file, t => { out.textContent = t; });
     } catch (e) { out.textContent = 'Stopped. ' + e.message + '. Tap Make again to continue.'; }
     btn.disabled = false;
   };
@@ -928,6 +941,7 @@ function sayWord(text) {
   if (!clean) return;
   const spoken = WORD_SPOKEN_ALIAS[clean] || clean;
   if (hasAppVoice(spoken)) { elevenSay(spoken, () => phoneWord(clean, spoken)); return; }
+  stopAudio();
   phoneWord(clean, spoken);
 }
 function phoneWord(clean, spoken) {
@@ -1456,7 +1470,7 @@ function showPdf(n) {
   document.getElementById('pshare').onclick = () => {
     const msg = document.getElementById('pmsg');
     msg.textContent = '';
-    if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+    if (coarse() && shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
       navigator.share({ files: [shareFile], title: 'Original PDF ' + n }).catch(e => { if (!e || e.name !== 'AbortError') msg.textContent = 'Could not open the share sheet. Please try again.'; });
     } else if (page > 1) {
       window.print();   // no share sheet here: print the page images
@@ -1493,8 +1507,8 @@ function showGuide() {
     [255, "⚙️", "Settings", "Tap the arrow to open it. Choose the number of sentences, words removed, level, mode and look.", "دوس على السهم تفتحها. اختار عدد الجمل والكلمات المشالة والمستوى والوضع والشكل."],
     [310, "🗣️", "Voice", "Pick a phone voice. This list is hidden while App voice is on.", "اختار صوت من أصوات الموبايل. القايمة دي بتختفي لما App voice يكون شغال."],
     [265, "🎙️", "App voice", "Use your own ElevenLabs key for a natural voice. Open it from Settings for the full steps.", "استخدم مفتاح ElevenLabs بتاعك عشان صوت طبيعي. افتحها من Settings وهتلاقي الخطوات كاملة."],
-    [190, "📤", "Share my voice", "Inside App voice: make the voice file and upload it, so everyone hears the Words list in your voice. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملف الصوت وارفعه، والكل هيسمع كلمات Words بصوتك. الصوت من ElevenLabs (elevenlabs.io)."],
-    [100, "🆕", "Refresh", "At the top of the home screen: last update time and a Refresh button.", "فوق في الصفحة الرئيسية: وقت آخر تحديث وزرار Refresh."],
+    [190, "📤", "Share my voice", "Inside App voice: make the voice file and upload it, so everyone hears the words and sentences in your voice. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملف الصوت وارفعه، والكل هيسمع الكلمات والجمل بصوتك. الصوت من ElevenLabs (elevenlabs.io)."],
+    [100, "🆕", "Update", "At the top of the home screen: last update time and an Update button.", "فوق في الصفحة الرئيسية: وقت آخر تحديث وزرار Update."],
   ];
   const dtiles = [
     [225, "💬", "Open Dialogue", "Tap 💬 Dialogue at the top, then pick Beginner, Intermediate or Advanced.", "دوس 💬 Dialogue فوق، واختار Beginner أو Intermediate أو Advanced."],
@@ -1560,7 +1574,7 @@ async function checkUpdate() {
   if (!t) return showStamp();
   checkedAt = Date.now(); showStamp();
   if (!loadedStamp) { loadedStamp = t; showStamp(); }
-  else if (t > loadedStamp && document.getElementById('verWhen')) refreshApp();   // only from the home screen, never mid-quiz
+  else if (t > loadedStamp && document.getElementById('upcard')) refreshApp();   // only from the home screen, never mid-quiz
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
 document.head.insertAdjacentHTML('beforeend', `<style>#upcard{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:0 0 14px;border-radius:28px;border:1.5px solid rgba(var(--dk),.45);background:linear-gradient(110deg,rgba(var(--dk),.24),rgba(var(--dk2),.08))}
@@ -1869,6 +1883,7 @@ function showBrowse(items) {
 function sayPhrase(t) {
   const whole = String(t || '').trim();
   if (whole && hasAppVoice(phraseText(whole))) { elevenSay(phraseText(whole), () => phonePhrase(whole)); return; }
+  stopAudio();
   phonePhrase(whole);
 }
 function phonePhrase(t) {
