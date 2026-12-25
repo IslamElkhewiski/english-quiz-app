@@ -182,10 +182,38 @@ const LIBRARY = [
       { n: 129, t: "Drop your signature at the bottom of the page and send it back over." },
       { n: 130, t: "You'll get an email confirmation as soon as everything goes through." }
     ]
+  },
+  {
+    name: '14 · Day 6 – Maintenance, Road Safety & Emergencies (131–140)', tr: ["الصيانة المنتظمة بتخلي العربية شغالة بسلاسة طول ما أنت على الطريق.", "لازم تعدي فحص السلامة قبل ما تجدد التسجيل.", "الفنيون خلصوا تصليح الموتور في أقل من ساعتين.", "خلي شنطة الطوارئ في الشنطة تحسبًا لأي ظرف.", "خليك حذر أكتر لما الطرق تبقى مبلولة وزلقة.", "خلي بالك من مخاطر الطريق زي الحفر العميقة اللي ممكن تبوظ الكاوتش.", "امشي ورا لافتات التحويلة عشان تلف حوالين منطقة الشغل.", "الزحمة الشديدة على الطريق السريع أخرت التسليم نص ساعة.", "هدّي شوية وأنت داخل على تقاطع زحمة.", "التزم بالسرعة المحددة في المناطق السكنية."], sentences: [
+      { n: 131, t: "Regular maintenance keeps your car running smoothly when you're out on the road." },
+      { n: 132, t: "You need to pass the safety inspection before you renew your registration." },
+      { n: 133, t: "The mechanics finished the engine repair in under two hours." },
+      { n: 134, t: "Keep an emergency kit in your trunk in case something comes up." },
+      { n: 135, t: "Use extra caution when the roads are wet and slick." },
+      { n: 136, t: "Watch out for road hazards like deep potholes that can damage your tires." },
+      { n: 137, t: "Take the detour signs to get around the construction area." },
+      { n: 138, t: "Heavy traffic on the freeway pushed my drop-off back by thirty minutes." },
+      { n: 139, t: "Slow down a bit when you roll up to a busy intersection." },
+      { n: 140, t: "Stick to the posted speed limit in residential neighborhoods." }
+    ]
+  },
+  {
+    name: '15 · Day 6 – Maintenance, Road Safety & Emergencies – Part 2 (141–150)', tr: ["اقف في أقرب بنزينة وزوّد البنزين.", "اتصل بخدمة الطريق فورًا لو حصل لك عطل مفاجئ.", "المدينة رتبت سحب العربية اللي كانت راكنة في منطقة ممنوع الانتظار.", "خلي نسخة من تأمين العربية في الدرج.", "ارفع مطالبة التأمين بعد الحادثة على طول عشان كل حاجة تبقى واضحة.", "افحص العربية وشوف لو في أي تلفيات ظاهرة قبل ما تتحرك.", "بلّغ الجهات المختصة بأي حادثة مرور بسيطة.", "اتأكد إن كل راكب رابط الحزام قبل ما تسوق.", "خلي الـ GPS يختار أسرع مسار للمحطة الجاية.", "سيب مسافة أمان مناسبة بينك وبين العربية اللي قدامك."], sentences: [
+      { n: 141, t: "Stop at the next gas station to top off your fuel." },
+      { n: 142, t: "Call roadside assistance right away if you have a breakdown." },
+      { n: 143, t: "The city arranged towing for the car parked in the no-parking zone." },
+      { n: 144, t: "Keep a copy of your auto insurance in the glove box." },
+      { n: 145, t: "File an insurance claim soon after the accident so everything stays clear." },
+      { n: 146, t: "Check the car for any visible damage before you head out." },
+      { n: 147, t: "Report any minor traffic accident to local law enforcement." },
+      { n: 148, t: "Make sure every passenger has their seatbelt on before you drive." },
+      { n: 149, t: "Let GPS pick the fastest route to your next stop." },
+      { n: 150, t: "Leave a safe distance from the car in front of you." }
+    ]
   }
 ];
 
-const LIB_VERSION = 12;
+const LIB_VERSION = 13;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -319,7 +347,27 @@ const WORDS = {
   127: ["License", "رخصة / تصريح عمل رسمي"],
   128: ["Identity", "هوية شخصية / إثبات شخصية"],
   129: ["Signature", "توقيع شخصي"],
-  130: ["Confirmation", "تأكيد نهائي / إقرار بالاستلام"]
+  130: ["Confirmation", "تأكيد نهائي / إقرار بالاستلام"],
+  131: ["Maintenance", "صيانة دورية"],
+  132: ["Inspection", "فحص / معاينة رسمية"],
+  133: ["Repair", "إصلاح / تصليح"],
+  134: ["Emergency", "حالة طارئة"],
+  135: ["Caution", "حذر / حيطة"],
+  136: ["Hazard", "خطر / مصدر أذى"],
+  137: ["Detour", "تحويلة / طريق بديل"],
+  138: ["Traffic", "حركة المرور / الزحمة"],
+  139: ["Intersection", "تقاطع طرق"],
+  140: ["Speed limit", "الحد الأقصى للسرعة"],
+  141: ["Fuel", "وقود / بنزين"],
+  142: ["Breakdown", "عطل مفاجئ"],
+  143: ["Towing", "سحب / قطر"],
+  144: ["Insurance", "تأمين / وثيقة تأمين"],
+  145: ["Claim", "مطالبة تأمينية"],
+  146: ["Damage", "أضرار / تلفيات"],
+  147: ["Accident", "حادثة / تصادم"],
+  148: ["Passenger", "راكب / مرافق"],
+  149: ["Route", "مسار / خط سير"],
+  150: ["Distance", "مسافة أمان"]
 };
 
 function validateLibrary() {
@@ -523,7 +571,9 @@ const WORD_DICT = {
   // PDF 12
   monthly: 'شهري', bank: 'بنك', statement: 'كشف حساب', app: 'أبليكيشن', balance: 'رصيد', chunk: 'حتة كبيرة / مبلغ', alert: 'تنبيه / إشعار', transaction: 'معاملة مالية', atm: 'ماكينة الصراف', deposit: 'إيداع', limit: 'حد أقصى', withdrawals: 'عمليات سحب', mind: 'بال / عقل', paid: 'مدفوع / قبض', transfer: 'يحوّل', money: 'فلوس', savings: 'مدخرات / توفير', job: 'شغل / مهمة', invoice: 'فاتورة', onto: 'على / بـ', expense: 'مصروف', season: 'موسم', easier: 'أسهل', budget: 'ميزانية', broken: 'مكسور', full: 'كامل', hassle: 'وجع دماغ / مشكلة',
   // PDF 13
-  solid: 'متين / كويس', tools: 'عدة / أدوات', smart: 'ذكي / كويس', investment: 'استثمار', want: 'عايز', grow: 'يكبّر / ينمّي', enough: 'كفاية', capital: 'رأس مال', small: 'صغير', business: 'شغل / مشروع تجاري', ground: 'الأرض', read: 'يقرا', print: 'كتابة مطبوعة', sign: 'يمضي', contract: 'عقد', both: 'الاتنين', signed: 'مضى', agreement: 'اتفاق', sorted: 'مترتب / خالص', doublecheck: 'يراجع تاني', cancellation: 'إلغاء', clause: 'بند', plan: 'خطة / باقة', registration: 'تسجيل', state: 'ولاية', active: 'ساري / شغال', apply: 'يقدّم', bring: 'يجيب', identity: 'هوية', bottom: 'آخر / تحت', page: 'صفحة', send: 'يبعت'
+  solid: 'متين / كويس', tools: 'عدة / أدوات', smart: 'ذكي / كويس', investment: 'استثمار', want: 'عايز', grow: 'يكبّر / ينمّي', enough: 'كفاية', capital: 'رأس مال', small: 'صغير', business: 'شغل / مشروع تجاري', ground: 'الأرض', read: 'يقرا', print: 'كتابة مطبوعة', sign: 'يمضي', contract: 'عقد', both: 'الاتنين', signed: 'مضى', agreement: 'اتفاق', sorted: 'مترتب / خالص', doublecheck: 'يراجع تاني', cancellation: 'إلغاء', clause: 'بند', plan: 'خطة / باقة', registration: 'تسجيل', state: 'ولاية', active: 'ساري / شغال', apply: 'يقدّم', bring: 'يجيب', identity: 'هوية', bottom: 'آخر / تحت', page: 'صفحة', send: 'يبعت',
+  // PDF 14–15
+  regular: 'منتظم / دوري', smoothly: 'بسلاسة', pass: 'يعدّي / ينجح في', inspection: 'فحص', mechanics: 'ميكانيكية', engine: 'موتور', repair: 'تصليح', under: 'أقل من / تحت', kit: 'شنطة عدة', trunk: 'شنطة العربية', something: 'حاجة', caution: 'حذر', wet: 'مبلول', slick: 'زلق', hazards: 'مخاطر', deep: 'عميق', potholes: 'حفر في الطريق', damage: 'يبوظ / تلف', tires: 'كاوتش', detour: 'تحويلة', area: 'منطقة', heavy: 'تقيل / شديد', pushed: 'زق / أخّر', thirty: 'تلاتين', roll: 'يتحرك بالعربية', intersection: 'تقاطع', speed: 'سرعة', residential: 'سكني', fuel: 'بنزين / وقود', roadside: 'على جنب الطريق', breakdown: 'عطل مفاجئ', city: 'المدينة', arranged: 'رتّب', towing: 'سحب العربية', zone: 'منطقة', copy: 'نسخة', auto: 'خاص بالعربيات', file: 'يقدّم (طلب رسمي)', claim: 'مطالبة', clear: 'واضح', visible: 'ظاهر', report: 'يبلّغ', minor: 'بسيط', local: 'محلي', law: 'القانون', enforcement: 'تنفيذ', passenger: 'راكب', seatbelt: 'حزام الأمان', fastest: 'أسرع', distance: 'مسافة'
 };
 
 const WORD_STEMS = {
@@ -597,7 +647,25 @@ const CONTEXT_WORD_DICT = {
   127: { make: '(make sure = اتأكد)', still: 'لسه', apply: 'تقدّم على الشغل' },
   128: { go: '(go in = تروح المكان)', in: '(go in)' },
   129: { drop: 'حط', back: '(send back = ترجّع / تبعت تاني)', over: '(send over = تبعت لي)' },
-  130: { goes: '(go through = يتوافق عليه ويمشي)', through: '(go through)' }
+  130: { goes: '(go through = يتوافق عليه ويمشي)', through: '(go through)' },
+  131: { keeps: 'بيخلي', running: 'شغالة', out: '(out on the road = وأنت برّه على الطريق)', road: 'الطريق' },
+  132: { pass: 'تعدّي', registration: 'تسجيل العربية' },
+  133: { finished: 'خلّصوا' },
+  134: { keep: 'خلّي', case: '(in case = تحسبًا لو)', comes: '(comes up = يحصل / يطرأ)', up: '(comes up)' },
+  135: { use: 'خد / استخدم' },
+  136: { watch: '(watch out for = خلي بالك من)', out: '(watch out)', like: 'زي', damage: 'تبوّظ' },
+  137: { take: 'امشي ورا', signs: 'لافتات', get: '(get around = تلف حوالين)', around: 'حوالين', construction: 'أعمال بناء / إنشاءات' },
+  138: { 'drop-off': 'التسليم', back: '(pushed back = أخّر)', by: 'بمقدار' },
+  139: { slow: '(slow down = هدّي السرعة)', down: '(slow down)', roll: '(roll up to = توصل بالعربية عند)', up: '(roll up to)', busy: 'زحمة' },
+  140: { stick: 'التزم', posted: 'المكتوب على اليافطة', neighborhoods: 'مناطق سكنية / أحياء' },
+  141: { stop: 'اقف', top: '(top off = تكمّل / تزوّد)', off: '(top off)' },
+  142: { right: '(right away = فورًا)', away: '(right away)' },
+  143: { 'no-parking': 'ممنوع الركن', parked: 'راكنة' },
+  144: { keep: 'خلّي', glove: '(glove box = درج تابلوه العربية)', box: '(glove box = الدرج)' },
+  146: { head: '(head out = تتحرك / تمشي)', out: '(head out)' },
+  148: { make: '(make sure = اتأكد)', on: '(has on = رابط / لابس)' },
+  149: { let: 'خلّي', stop: 'محطة / نقطة وقوف' },
+  150: { leave: 'سيب', front: '(in front of = قدام)' }
 };
 
 const WORD_SPOKEN_ALIAS = {
