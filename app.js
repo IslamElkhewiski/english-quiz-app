@@ -210,10 +210,122 @@ const LIBRARY = [
       { n: 149, t: "Let GPS pick the fastest route to your next stop." },
       { n: 150, t: "Leave a safe distance from the car in front of you." }
     ]
+  },
+  {
+    name: '16 · Day 7 – Essential Action Verbs & Weekly Application (151–160)', tr: ["خلينا نحدد مكالمة متابعة سريعة يوم الاثنين الصبح.", "خد دقيقة تراجع فيها التفاصيل قبل ما تبعت الاستمارة.", "تقدر تطلب وقت زيادة لو لسه مش جاهز تسلمها.", "اتأكد إنك كملت كل الخانات المطلوبة على الموقع.", "بس قدم صورة واضحة لرخصة السواقة بتاعتك عشان نخلص.", "هي عرفت إزاي تنظم جدولها اليومي من غير ما تتضغط.", "التمرين شوية كل يوم هيحسن الإنجليزي بتاعك جدًا.", "قعدنا واشتغلنا سوا عشان نحل المشكلة بسرعة.", "تقدر تتبع شحنتك أونلاين عشان تشوف هتوصل إمتى.", "ما تنساش تقدم ساعات شغلك الأسبوعية قبل عصر يوم الجمعة."], sentences: [
+      { n: 151, t: "Let's schedule a quick follow-up call for Monday morning." },
+      { n: 152, t: "Take a minute to review the details before you send the form in." },
+      { n: 153, t: "You can request more time if you aren't ready to turn it in yet." },
+      { n: 154, t: "Make sure you complete all the required fields on the website." },
+      { n: 155, t: "Just provide a clear photo of your driver's license to finish up." },
+      { n: 156, t: "She figured out how to manage her daily schedule without getting stressed." },
+      { n: 157, t: "Practicing a little every day will really improve your English." },
+      { n: 158, t: "We sat down and worked together to resolve the issue fast." },
+      { n: 159, t: "You can track your delivery online to see when it gets here." },
+      { n: 160, t: "Don't forget to submit your weekly hours by Friday afternoon." }
+    ]
+  },
+  {
+    name: '17 · Day 7 – Essential Action Verbs & Weekly Application – Part 2 (161–170)', tr: ["محتاجين نرتب دردشة سريعة مع دعم السائقين الأسبوع ده.", "دايمًا اتأكد من العنوان على موبايلك قبل ما تتحرك.", "خصص وقت تصون فيه عربيتك عشان ما تدخلش في أعطال.", "فريقنا دايمًا جاهز يساعدك في أي وقت تحتاج فيه مساعدة.", "البنك هيعتمد الدفعة بتاعتك خلال يوم عمل واحد.", "من فضلك بلغنا على طول لو هتتأخر عن الموعد.", "لازم تحصل على تصريح محلي قبل ما تبدأ أي شغل.", "اتأكد إنك جهزت كل أوراقك قبل الموعد.", "بس اختار الأنسب ليك من القائمة.", "افتكر تحدث حسابك برقم تليفونك الجديد."], sentences: [
+      { n: 161, t: "We need to arrange a quick chat with driver support this week." },
+      { n: 162, t: "Always verify the address on your phone before you head out." },
+      { n: 163, t: "Take time to maintain your car so you don't deal with breakdowns." },
+      { n: 164, t: "Our team is always happy to assist you whenever you need help." },
+      { n: 165, t: "The bank will process your payment within one business day." },
+      { n: 166, t: "Please notify us right away if you're running behind schedule." },
+      { n: 167, t: "You need to obtain a local permit before starting any work." },
+      { n: 168, t: "Make sure to prepare all your paperwork before the appointment." },
+      { n: 169, t: "Just select the option that works best for you from the menu." },
+      { n: 170, t: "Remember to update your account with your new phone number." }
+    ]
+  },
+  {
+    name: '18 · Day 8 – Banking, Documents & Administrative Tasks (171–180)', tr: ["تقدر تفتح حساب شغل في أي فرع محلي قريب منك.", "بس شيك على رصيدك من تطبيق الموبايل قبل ما تدفع.", "محتاج أحول شوية فلوس عشان أغطي رسوم التسجيل.", "تقدر تعمل إيداع من ماكينة الصراف أو من شباك الموظف.", "مفيش أي رسوم زيادة على السحب من ماكينات البنك التابعة للشبكة.", "نزّل كشف الحساب الشهري عشان تتابع كل حاجة وتحتفظ بيه.", "اتأكد الأول لو في رسوم شهرية قبل ما تفتح الحساب.", "خلي الإيصال معاك كإثبات للدفع عشان سجلاتك.", "ما تنساش تقدم بيان المعلومات الرسمي لمكتب سكرتير الولاية.", "خلي الرقم الضريبي بتاعك جاهز وأنت بتفتح حسابات مع الموردين."], sentences: [
+      { n: 171, t: "You can open a business account at any local branch nearby." },
+      { n: 172, t: "Just check your balance on the mobile app before you pay." },
+      { n: 173, t: "I need to transfer some money over to cover the registration fee." },
+      { n: 174, t: "You can make a deposit at the ATM or right at the teller window." },
+      { n: 175, t: "There's no extra fee for a withdrawal at an in-network ATM." },
+      { n: 176, t: "Download your monthly bank statement so you can keep track of everything." },
+      { n: 177, t: "Double-check if there's a monthly fee before you open the account." },
+      { n: 178, t: "Hold on to the receipt as proof of payment for your records." },
+      { n: 179, t: "Don't forget to file your Statement of Information with the Secretary of State." },
+      { n: 180, t: "Have your Tax ID ready when you're setting up accounts with vendors." }
+    ]
+  },
+  {
+    name: '19 · Day 8 – Banking, Documents & Administrative Tasks – Part 2 (181–190)', tr: ["اتأكد إنك طلّعت تصريح المدينة المطلوب قبل ما تبدأ شغل.", "خلي معاك دايمًا رخصة سواقة سارية وأنت سايق.", "حط توقيعك في آخر الاتفاقية وابعتها تاني.", "اقرأ كل البنود اللي في العقد كويس قبل ما تمضي على أي حاجة.", "املأ استمارة التقديم أونلاين عشان يتوافق عليها أسرع.", "إثبات الهوية بيحتاج بطاقة فيها صورة وإثبات عنوان.", "خلي عندك سجل واضح لكل مصاريف الشغل طول السنة.", "خلص أوراق تسجيل العربية قبل ما ميعاد الاستحقاق يعدي.", "امضي على استمارة التفويض عشان يفتحوا صلاحية الوصول للبنك.", "كل حاجة بتعملها في الشغل لازم تكون متوافقة مع قوانين الولاية."], sentences: [
+      { n: 181, t: "Make sure you get the right city permit before you start operating." },
+      { n: 182, t: "Always keep a valid driver's license on you when you're driving." },
+      { n: 183, t: "Put your signature at the bottom of the agreement and send it back." },
+      { n: 184, t: "Read through all the clauses in the contract before you sign anything." },
+      { n: 185, t: "Fill out the online application so it can get approved faster." },
+      { n: 186, t: "Identity verification takes a photo ID and proof of your address." },
+      { n: 187, t: "Keep a clean record of all your business expenses throughout the year." },
+      { n: 188, t: "Finish up your vehicle registration before the due date hits." },
+      { n: 189, t: "Sign the authorization form so they can grant bank access." },
+      { n: 190, t: "Everything you do for business has to stay in compliance with state laws." }
+    ]
+  },
+  {
+    name: '20 · Day 9 – Support, Operations & Problem Resolution (191–200)', tr: ["قول لي إيه المشكلة عشان أقدر أساعدك نحلها.", "هصعد البلاغ ده للدعم الأعلى عشان يبصوا فيه.", "إحنا شغالين على حل سريع عشان تقدر ترجع لشغلك.", "تواصل مع دعم السائقين لو احتجت مساعدة أثناء الوردية.", "موظف الدعم شرح لي كل حاجة ورد على كل أسئلتي.", "بعتولك رقم البلاغ على الإيميل عشان تقدر تتابع معاهم.", "خلي بالك من كل طرد وأنت بتحمل العربية.", "أكّد موقع التسليم على التطبيق قبل ما تسيب المكان.", "رجع أي طرود ما اتسلمتش للمحطة لما تخلص البلوك بتاعك.", "بس اعمل مسح للباركود اللي على الكرتونة عشان تتأكد إنه الطلب الصح."], sentences: [
+      { n: 191, t: "Tell me what the issue is so I can help you sort it out." },
+      { n: 192, t: "I'll escalate this ticket to senior support so they can look into it." },
+      { n: 193, t: "We're working on a quick resolution so you can get back to work." },
+      { n: 194, t: "Reach out to driver support if you need help during your shift." },
+      { n: 195, t: "The support agent walked me through everything and answered my questions." },
+      { n: 196, t: "They emailed you the ticket number so you can follow up on it." },
+      { n: 197, t: "Be careful with every package when you're loading up the car." },
+      { n: 198, t: "Confirm the delivery location on your app before you leave the house." },
+      { n: 199, t: "Drop off any return packages at the station when you finish your block." },
+      { n: 200, t: "Just scan the barcode on the box to confirm it's the right order." }
+    ]
+  },
+  {
+    name: '21 · Day 9 – Support, Operations & Problem Resolution – Part 2 (201–210)', tr: ["هو خلّص وردية توصيل أربع ساعات النهاردة الصبح.", "اتأكد إنك سجلت دخول في معادك قبل ما البلوك بتاعك يبدأ.", "الزحمة عملت تأخير بسيط في خط التوصيل بتاعي.", "جرب محاولة تسليم تانية لو البوابة مقفولة.", "اعمل أقصى ما عندك عشان تقدم خدمة كويسة لكل عميل.", "اتأكد من موقع التسليم على الـ GPS قبل ما تقف.", "اكتب كود الدخول عشان تفتح بوابة العمارة.", "امشي على تعليمات التوصيل بتاعة العميل عشان ما تفوتكش أي حاجة.", "تقدر تقدم اعتراض رسمي لو شايف إن المخالفة مش عادلة.", "راجع حالة حسابك عشان تتأكد إن كل أوراقك سارية."], sentences: [
+      { n: 201, t: "He finished a four-hour delivery shift this morning." },
+      { n: 202, t: "Make sure you check in on time before your block starts." },
+      { n: 203, t: "Heavy traffic caused a short delay on my delivery route." },
+      { n: 204, t: "Try a second delivery attempt if the front gate is locked." },
+      { n: 205, t: "Do your best to give good service to every customer." },
+      { n: 206, t: "Double-check the drop-off location on your GPS before pulling up." },
+      { n: 207, t: "Type in the access code to get through the apartment gate." },
+      { n: 208, t: "Follow the customer's delivery instructions so nothing gets missed." },
+      { n: 209, t: "You can submit an appeal if you think the penalty wasn't fair." },
+      { n: 210, t: "Check your account status to make sure all your documents are active." }
+    ]
+  },
+  {
+    name: '22 · Day 10 – Technology, Apps & Navigation (211–220)', tr: ["اتأكد إنك حدّثت التطبيق لآخر نسخة عشان يشتغل بسلاسة.", "خلي الإشعارات شغالة عشان ما تفوتكش أي تحديثات في المسار.", "غيّر إعدادات الموقع لوضع الدقة العالية قبل ما تتحرك.", "استخدم نظام الملاحة اللي في التطبيق عشان تتجنب الزحمة الشديدة.", "التطبيق اختار أسرع مسار عشان يوصلك هناك في معادك.", "أنت على بعد حوالي عشر دقايق من وجهتك.", "اتأكد إن عندك اتصال إنترنت كويس قبل ما تبدأ.", "نزّل الخريطة عشان تستخدمها من غير نت لو الإشارة قطعت.", "إشارة الموبايل ممكن تضعف أول ما تدخل الجراج.", "خلي عينك على بطارية الموبايل في الورديات الطويلة على الطريق."], sentences: [
+      { n: 211, t: "Make sure you update the app to the latest version so it runs smoothly." },
+      { n: 212, t: "Keep your notifications on so you don't miss any route updates." },
+      { n: 213, t: "Switch your location settings to high accuracy before you head out." },
+      { n: 214, t: "Use the built-in navigation to steer clear of heavy traffic." },
+      { n: 215, t: "The app picked the fastest route to get you there on time." },
+      { n: 216, t: "You're about ten minutes away from your destination." },
+      { n: 217, t: "Check that you have a solid internet connection before you start." },
+      { n: 218, t: "Download the map for offline use just in case the signal drops." },
+      { n: 219, t: "Your phone signal might get weak once you go inside the garage." },
+      { n: 220, t: "Keep an eye on your battery during long shifts on the road." }
+    ]
+  },
+  {
+    name: '23 · Day 10 – Technology, Apps & Navigation – Part 2 (221–230)', tr: ["خلي معاك دايمًا شاحن متنقل في شنطتك احتياطي.", "وافق على الشروط عشان تقدر تخلص التسجيل.", "تقدر ترفض أي عرض مش مناسب لجدولك.", "اختار كلمة سر قوية عشان تحافظ على أمان حسابك.", "اكتب اسم المستخدم وكلمة السر عشان تدخل على التطبيق.", "اتأكد إنك سجلت دخول قبل ما البلوك بتاعك يبدأ على طول.", "دايمًا اعمل تسجيل خروج لما تخلص شغل على أي جهاز مشترك.", "خلي الـ GPS شغال عشان التطبيق يقدر يتابع مسارك.", "الوقت المتوقع للوصول للمحطة الجاية حوالي الساعة 8:30 الصبح.", "افتكر تعمل مزامنة لبيانات التطبيق بانتظام عشان كل حاجة تفضل محدّثة."], sentences: [
+      { n: 221, t: "Always keep a portable charger in your bag as a backup." },
+      { n: 222, t: "Go ahead and approve the terms so you can finish signing up." },
+      { n: 223, t: "You can decline any offer that doesn't fit your schedule." },
+      { n: 224, t: "Pick a strong password to keep your account safe." },
+      { n: 225, t: "Type in your username and password to get into the app." },
+      { n: 226, t: "Make sure you log in right before your block starts." },
+      { n: 227, t: "Always log out when you're done using a shared device." },
+      { n: 228, t: "Keep your GPS turned on so the app can track your route." },
+      { n: 229, t: "The ETA for your next drop-off is right around 8:30 AM." },
+      { n: 230, t: "Remember to sync your app data regularly so everything stays up to date." }
+    ]
   }
 ];
 
-const LIB_VERSION = 13;
+const LIB_VERSION = 14;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -367,7 +479,87 @@ const WORDS = {
   147: ["Accident", "حادثة / تصادم"],
   148: ["Passenger", "راكب / مرافق"],
   149: ["Route", "مسار / خط سير"],
-  150: ["Distance", "مسافة أمان"]
+  150: ["Distance", "مسافة أمان"],
+  151: ["Schedule", "يجدول / يحدد موعدًا"],
+  152: ["Review", "يراجع / يدقق"],
+  153: ["Request", "يطلب رسميًا"],
+  154: ["Complete", "يكمل / ينهي"],
+  155: ["Provide", "يزود / يقدم"],
+  156: ["Manage", "يدير / يتعامل مع"],
+  157: ["Improve", "يحسن / يطور"],
+  158: ["Resolve", "يحل المشكلة"],
+  159: ["Track", "يتتبع / يراقب"],
+  160: ["Submit", "يقدم / يرفع مستندًا"],
+  161: ["Arrange", "يرتب / ينظم"],
+  162: ["Verify", "يتحقق من / يتأكد"],
+  163: ["Maintain", "يحافظ على / يصون"],
+  164: ["Assist", "يساعد / يعاون"],
+  165: ["Process", "يعالج / يعتمد معاملة"],
+  166: ["Notify", "يخطر / يبلغ"],
+  167: ["Obtain", "يحصل على"],
+  168: ["Prepare", "يجهز / يعد"],
+  169: ["Select", "يختار / يحدد"],
+  170: ["Update", "يحدث البيانات"],
+  171: ["Account", "حساب بنكي / مصرفي"],
+  172: ["Balance", "رصيد الحساب"],
+  173: ["Transfer", "تحويل أموال / نقل"],
+  174: ["Deposit", "إيداع نقدي / دفعة أولى"],
+  175: ["Withdrawal", "سحب نقدي"],
+  176: ["Statement", "كشف حساب"],
+  177: ["Fee", "رسوم / مصاريف إدارية"],
+  178: ["Receipt", "إيصال استلام / فاتورة"],
+  179: ["Statement of Information", "بيان المعلومات الرسمي"],
+  180: ["Tax ID", "الرقم الضريبي للمؤسسة"],
+  181: ["Permit", "تصريح / إذن رسمي"],
+  182: ["License", "رخصة / ترخيص"],
+  183: ["Signature", "توقيع رسمي"],
+  184: ["Contract", "عقد رسمي / اتفاقية"],
+  185: ["Application", "طلب تقديم / استمارة"],
+  186: ["Verification", "تأكيد / إثبات شخصية"],
+  187: ["Record", "سجل / وثيقة محفوظة"],
+  188: ["Registration", "تسجيل / قيد رسمي"],
+  189: ["Authorization", "تفويض / تصريح بالصلاحية"],
+  190: ["Compliance", "الامتثال للأنظمة / التوافق"],
+  191: ["Issue", "مشكلة / أمر معلق"],
+  192: ["Escalate", "تصعيد المشكلة لمستوى أعلى"],
+  193: ["Resolution", "حل المشكلة / تسوية"],
+  194: ["Support", "الدعم الفني / المساعدة"],
+  195: ["Agent", "ممثل الخدمة"],
+  196: ["Ticket", "تذكرة بلاغ / طلب مساعدة"],
+  197: ["Package", "طرد / شحنة"],
+  198: ["Delivery", "توصيل / تسليم"],
+  199: ["Return", "إعادة / إرجاع الشحنة"],
+  200: ["Scan", "مسح ضوئي (باركود)"],
+  201: ["Shift", "وردية / فترة عمل"],
+  202: ["Block", "فترة عمل محددة (بلوك)"],
+  203: ["Delay", "تأخير / تعطيل"],
+  204: ["Attempt", "محاولة تسليم"],
+  205: ["Customer", "عميل / زبون"],
+  206: ["Location", "موقع / عنوان"],
+  207: ["Access code", "رمز الدخول / الكود"],
+  208: ["Instructions", "تعليمات / إرشادات"],
+  209: ["Appeal", "استئناف / اعتراض رسمي"],
+  210: ["Status", "حالة الطلب / الوضع الحالي"],
+  211: ["Update", "تحديث التطبيق / بيانات"],
+  212: ["Notification", "إشعار / تنبيه"],
+  213: ["Settings", "إعدادات"],
+  214: ["Navigation", "التوجيه / الملاحة"],
+  215: ["Route", "مسار / طريق"],
+  216: ["Destination", "الوجهة الأخيرة / الهدف"],
+  217: ["Connection", "اتصال الشبكة / الإنترنت"],
+  218: ["Offline", "غير متصل بالشبكة"],
+  219: ["Signal", "إشارة البث / التغطية"],
+  220: ["Battery", "بطارية الهاتف"],
+  221: ["Charger", "شاحن"],
+  222: ["Approve", "موافقة / قبول"],
+  223: ["Decline", "رفض / عدم قبول"],
+  224: ["Password", "كلمة المرور / السر"],
+  225: ["Username", "اسم المستخدم"],
+  226: ["Log in", "تسجيل الدخول"],
+  227: ["Log out", "تسجيل الخروج"],
+  228: ["GPS", "نظام تحديد المواقع"],
+  229: ["ETA (Estimated Time of Arrival)", "الوقت المتوقع للوصول"],
+  230: ["Sync", "مزامنة البيانات"]
 };
 
 function validateLibrary() {
@@ -573,7 +765,9 @@ const WORD_DICT = {
   // PDF 13
   solid: 'متين / كويس', tools: 'عدة / أدوات', smart: 'ذكي / كويس', investment: 'استثمار', want: 'عايز', grow: 'يكبّر / ينمّي', enough: 'كفاية', capital: 'رأس مال', small: 'صغير', business: 'شغل / مشروع تجاري', ground: 'الأرض', read: 'يقرا', print: 'كتابة مطبوعة', sign: 'يمضي', contract: 'عقد', both: 'الاتنين', signed: 'مضى', agreement: 'اتفاق', sorted: 'مترتب / خالص', doublecheck: 'يراجع تاني', cancellation: 'إلغاء', clause: 'بند', plan: 'خطة / باقة', registration: 'تسجيل', state: 'ولاية', active: 'ساري / شغال', apply: 'يقدّم', bring: 'يجيب', identity: 'هوية', bottom: 'آخر / تحت', page: 'صفحة', send: 'يبعت',
   // PDF 14–15
-  regular: 'منتظم / دوري', smoothly: 'بسلاسة', pass: 'يعدّي / ينجح في', inspection: 'فحص', mechanics: 'ميكانيكية', engine: 'موتور', repair: 'تصليح', under: 'أقل من / تحت', kit: 'شنطة عدة', trunk: 'شنطة العربية', something: 'حاجة', caution: 'حذر', wet: 'مبلول', slick: 'زلق', hazards: 'مخاطر', deep: 'عميق', potholes: 'حفر في الطريق', damage: 'يبوظ / تلف', tires: 'كاوتش', detour: 'تحويلة', area: 'منطقة', heavy: 'تقيل / شديد', pushed: 'زق / أخّر', thirty: 'تلاتين', roll: 'يتحرك بالعربية', intersection: 'تقاطع', speed: 'سرعة', residential: 'سكني', fuel: 'بنزين / وقود', roadside: 'على جنب الطريق', breakdown: 'عطل مفاجئ', city: 'المدينة', arranged: 'رتّب', towing: 'سحب العربية', zone: 'منطقة', copy: 'نسخة', auto: 'خاص بالعربيات', file: 'يقدّم (طلب رسمي)', claim: 'مطالبة', clear: 'واضح', visible: 'ظاهر', report: 'يبلّغ', minor: 'بسيط', local: 'محلي', law: 'القانون', enforcement: 'تنفيذ', passenger: 'راكب', seatbelt: 'حزام الأمان', fastest: 'أسرع', distance: 'مسافة'
+  regular: 'منتظم / دوري', smoothly: 'بسلاسة', pass: 'يعدّي / ينجح في', inspection: 'فحص', mechanics: 'ميكانيكية', engine: 'موتور', repair: 'تصليح', under: 'أقل من / تحت', kit: 'شنطة عدة', trunk: 'شنطة العربية', something: 'حاجة', caution: 'حذر', wet: 'مبلول', slick: 'زلق', hazards: 'مخاطر', deep: 'عميق', potholes: 'حفر في الطريق', damage: 'يبوظ / تلف', tires: 'كاوتش', detour: 'تحويلة', area: 'منطقة', heavy: 'تقيل / شديد', pushed: 'زق / أخّر', thirty: 'تلاتين', roll: 'يتحرك بالعربية', intersection: 'تقاطع', speed: 'سرعة', residential: 'سكني', fuel: 'بنزين / وقود', roadside: 'على جنب الطريق', breakdown: 'عطل مفاجئ', city: 'المدينة', arranged: 'رتّب', towing: 'سحب العربية', zone: 'منطقة', copy: 'نسخة', auto: 'خاص بالعربيات', file: 'يقدّم (طلب رسمي)', claim: 'مطالبة', clear: 'واضح', visible: 'ظاهر', report: 'يبلّغ', minor: 'بسيط', local: 'محلي', law: 'القانون', enforcement: 'تنفيذ', passenger: 'راكب', seatbelt: 'حزام الأمان', fastest: 'أسرع', distance: 'مسافة',
+  // PDFs 16-23
+  monday: 'يوم الاثنين', review: 'يراجع', details: 'تفاصيل', form: 'استمارة', request: 'يطلب', turn: 'يسلّم / يلف', yet: 'لسه', complete: 'يكمل', fields: 'خانات', website: 'موقع إلكتروني', provide: 'يقدم', photo: 'صورة', manage: 'يدير / يعرف ينظم', stressed: 'متضغط', practicing: 'التمرين', improve: 'يحسن', english: 'الإنجليزي', sat: 'قعدنا', together: 'سوا', resolve: 'يحل', fast: 'بسرعة / سريع', forget: 'ينسى', submit: 'يقدم / يرفع', weekly: 'أسبوعي', friday: 'يوم الجمعة', afternoon: 'بعد الضهر', arrange: 'يرتب', chat: 'دردشة / كلام', support: 'الدعم', maintain: 'يصون / يحافظ على', deal: 'يتعامل مع', team: 'فريق', happy: 'مبسوط / يسعده', assist: 'يساعد', whenever: 'في أي وقت', process: 'يعتمد / يخلص المعاملة', within: 'خلال', please: 'من فضلك', notify: 'يبلغ', behind: 'متأخر / ورا', obtain: 'يحصل على', prepare: 'يجهز', paperwork: 'أوراق', select: 'يختار', menu: 'قائمة', remember: 'افتكر', new: 'جديد', branch: 'فرع', mobile: 'موبايل', cover: 'يغطي', teller: 'موظف الشباك', withdrawal: 'سحب فلوس', innetwork: 'تابع للشبكة', download: 'ينزّل', records: 'سجلات', information: 'معلومات', secretary: 'سكرتير', setting: 'بتجهز / بتفتح', vendors: 'موردين', operating: 'تشتغل / تبدأ النشاط', anything: 'أي حاجة', fill: 'املأ', application: 'استمارة تقديم', approved: 'يتوافق عليه', faster: 'أسرع', verification: 'إثبات / تأكيد', record: 'سجل', throughout: 'طول', year: 'سنة', vehicle: 'عربية', authorization: 'تفويض', grant: 'يمنح / يدي', access: 'صلاحية الوصول / دخول', compliance: 'التزام بالقوانين', sort: 'يحل / يظبط', escalate: 'يصعّد', ticket: 'تذكرة بلاغ', senior: 'أعلى / أقدم', resolution: 'حل', during: 'أثناء', agent: 'موظف الخدمة', answered: 'رد على', questions: 'أسئلة', careful: 'حريص / خلي بالك', loading: 'بتحمّل', house: 'البيت / المكان', barcode: 'باركود', fourhour: 'أربع ساعات', caused: 'سبّب', short: 'قصير / بسيط', second: 'تاني', attempt: 'محاولة', locked: 'مقفول', type: 'اكتب', apartment: 'شقة / عمارة', nothing: 'ولا حاجة', appeal: 'اعتراض', think: 'يفتكر / شايف', penalty: 'مخالفة / جزاء', fair: 'عادل', latest: 'آخر / أحدث', version: 'نسخة', notifications: 'إشعارات', switch: 'غيّر / حوّل', settings: 'إعدادات', accuracy: 'دقة', builtin: 'مدمج في التطبيق', navigation: 'الملاحة', steer: 'تبعد عن', ten: 'عشرة', internet: 'إنترنت', connection: 'اتصال', offline: 'من غير نت', signal: 'إشارة', might: 'ممكن', weak: 'ضعيف', inside: 'جوه', garage: 'جراج', eye: 'عين', battery: 'بطارية', portable: 'متنقل', charger: 'شاحن', backup: 'احتياطي', ahead: 'قدام / اتفضل', approve: 'يوافق', terms: 'شروط', decline: 'يرفض', offer: 'عرض', strong: 'قوي', password: 'كلمة السر', username: 'اسم المستخدم', log: 'يسجل (دخول / خروج)', using: 'استخدام', shared: 'مشترك', device: 'جهاز', turned: 'متشغل', eta: 'الوقت المتوقع للوصول', sync: 'يعمل مزامنة', data: 'بيانات', regularly: 'بانتظام'
 };
 
 const WORD_STEMS = {

@@ -19,8 +19,16 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 | 13 | 13 · Day 5 – Finance, Transactions & Official Documentation – Part 2 (121–130) | 121–130 | 13.pdf |
 | 14 | 14 · Day 6 – Maintenance, Road Safety & Emergencies (131–140) | 131–140 | 14.pdf |
 | 15 | 15 · Day 6 – Maintenance, Road Safety & Emergencies – Part 2 (141–150) | 141–150 | 15.pdf |
+| 16 | 16 · Day 7 – Essential Action Verbs & Weekly Application (151–160) | 151–160 | 16.pdf |
+| 17 | 17 · Day 7 – Essential Action Verbs & Weekly Application – Part 2 (161–170) | 161–170 | 17.pdf |
+| 18 | 18 · Day 8 – Banking, Documents & Administrative Tasks (171–180) | 171–180 | 18.pdf |
+| 19 | 19 · Day 8 – Banking, Documents & Administrative Tasks – Part 2 (181–190) | 181–190 | 19.pdf |
+| 20 | 20 · Day 9 – Support, Operations & Problem Resolution (191–200) | 191–200 | 20.pdf |
+| 21 | 21 · Day 9 – Support, Operations & Problem Resolution – Part 2 (201–210) | 201–210 | 21.pdf |
+| 22 | 22 · Day 10 – Technology, Apps & Navigation (211–220) | 211–220 | 22.pdf |
+| 23 | 23 · Day 10 – Technology, Apps & Navigation – Part 2 (221–230) | 221–230 | 23.pdf |
 
-**Next one to add:** 16 — sentences 151–160
+**Next one to add:** 24 — sentences 231–240
 
 ## Checklist for adding the next PDF
 
