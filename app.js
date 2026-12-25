@@ -1809,7 +1809,7 @@ function showGuide() {
   ];
   const dtiles = [
     [225, "💬", "Open Dialogue", "Tap 💬 Dialogue at the top, then pick Beginner, Intermediate or Advanced.", "دوس 💬 Dialogue فوق، واختار Beginner أو Intermediate أو Advanced."],
-    [35, "🌅", "One full day", "10 scenes in order, from waking up to good night, on the topics of files 01–10.", "10 مشاهد بالترتيب من الصحيان لحد تصبح على خير، على مواضيع الملفات 01–10."],
+    [35, "🌅", "One full day", "Choose Files 01–10 or 11–20. Each is one day in 10 scenes, from morning to good night.", "اختار Files 01–10 أو 11–20. كل واحد يوم كامل في 10 مشاهد من الصبح لحد تصبح على خير."],
     [285, "▶️", "Play", "The big player reads it all and shows who is speaking. Tap again to stop. Play scene reads one scene.", "المشغل الكبير بيقرا الحوار كله ويوريك مين بيتكلم. دوس تاني يقف. و Play scene بيشغل مشهد واحد."],
     [150, "🐢", "Speed", "Slide between the turtle and the rabbit. It only changes the dialogue.", "حرك الشريط بين السلحفاة والأرنب. بيغير سرعة الحوار بس."],
     [330, "👆", "Tap a sentence", "Its Arabic and tools open below it: Listen, Write and Fill blanks.", "تنزل تحتها الترجمة والأدوات: Listen و Write و Fill blanks."],
@@ -1817,7 +1817,7 @@ function showGuide() {
     [170, "✍️", "Write", "The sentence hides and plays twice. Type it, then Check. Hear 3 times repeats it.", "الجملة بتستخبى وتتقال مرتين. اكتبها ودوس Check. و Hear 3 times بيكررها."],
     [12, "🧩", "Fill blanks", "Choose 1, 2 or 3 words from the list. They change each time.", "اختار من القايمة كلمة أو 2 أو 3. بتتغير كل مرة."],
     [100, "👇", "Close and continue", "Tap outside the box to close it. Continue appears for 4 seconds and plays from there.", "المس بره المربع يقفل. يظهر Continue لمدة 4 ثواني ويكمل من نفس المكان."],
-    [265, "🎙️", "Characters and voices", "Voices shows a card for each person: choose a voice and press Try.", "زرار Voices بيطلع كارت لكل شخصية: اختار صوتها ودوس Try."],
+    [265, "🎙️", "Characters and voices", "Voices shows a card for each main voice: choose one and press Try. New roles share these voices.", "زرار Voices بيطلع كارت لكل صوت أساسي: اختاره ودوس Try. الشخصيات الجديدة بتستخدم نفس الأصوات."],
     [310, "🎭", "Be Sam", "Sam's lines hide. Press Play, say each line in the gap, then it appears.", "جمل Sam بتستخبى. دوس Play وقول جملتك في الوقت الفاضي وبعدها تظهر."],
     [45, "⭐", "Stars", "A correct Write or Fill blanks earns a star for that line.", "إجابة صح في Write أو Fill blanks تديك نجمة للجملة."],
     [190, "🔄", "Fix voice", "After Listen it shows for 3 seconds. Tap it to remake a bad clip.", "بعد Listen بيظهر 3 ثواني. دوس عليه يعمل الصوت الغلط من جديد."]
