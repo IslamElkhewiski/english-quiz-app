@@ -16,7 +16,6 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const SKIP = new Set('the and you are was but for not did had has this that with your his him our its will can may'.split(' '));
   const meaning = w => { const k = w.toLowerCase().replace(/’/g, "'"); if (GLOSS[k]) return GLOSS[k]; const m = lookupWordAr(k); return m.startsWith('كلمة (') ? 'مفيش معنى محفوظ' : m; };
   let box, level = 'Beginner', set = 0, run = 0, pop, role = false, touched = 0;
-  const running = () => !!(box && box.querySelector('.player.on'));   // the whole dialogue or a scene is playing
   const follow = (node, at) => { if (Date.now() - touched > 4000) node.scrollIntoView({ block: at }); };   // never fight the user's own scrolling
   const lastPick = {}, done = new Set();
   const SCENE = { Beginner: ['🌅', 'The kitchen, 7:00 in the morning', '#f59e0b,#ec4899'], Intermediate: ['🚚', 'On the road, before a delivery', '#0ea5e9,#4f46e5'], Advanced: ['🚨', 'At work: a customer wants a refund', '#7c3aed,#be123c'] };
@@ -29,33 +28,40 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     p.querySelector('.now').textContent = !on ? (role ? '🎭 You are Sam' : '🎬 Play the whole scene') : FACE[who] + ' ' + who + ' is speaking';
     p.querySelector('.say').textContent = on ? node.textContent : (role ? 'Answer Maya in the gaps' : '10 scenes · or play one scene');
     p.querySelector('.bar i').style.width = on ? (i + 1) / n * 100 + '%' : '0'; p.querySelector('.count').textContent = on ? (i + 1) + ' / ' + n : ''; };
-  const halt = () => { player(); run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (box) box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
+  const halt = () => { awake(false); player(); run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (box) box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
   const busy = () => !getAu().paused || !!(window.speechSynthesis && speechSynthesis.speaking);
   const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function hear(en, who, mine) {   // say one line; never wait forever for a voice that got stuck
+    speak(en, who);
+    for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200);
+    const end = Date.now() + 5000 + en.split(' ').length * 900 / (voiceCfg.rate || 1);
+    while (busy() && run === mine && Date.now() < end) await wait(150);
+    if (run === mine && busy()) { stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); }
+  }
+  let lock = null;   // keep the screen on while playing, a locked phone cuts the voice
+  const awake = async on => { try { if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; }; } else if (!on && lock) { await lock.release(); lock = null; } } catch (e) { lock = null; } };
   async function play(list, times = 1) {          // list of [element, english]
     halt(); const mine = run;
     for (const [k, [node, en]] of list.entries()) for (let t = 0; t < times; t++) {
       if (list.length > 1) player(k, list.length, node);
       node.classList.add('playing'); follow(node, 'nearest');
-      speak(en, whoOf(node));
-      for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200);
-      while (busy() && run === mine) await wait(150);
+      awake(true); await hear(en, whoOf(node), mine);
       if (run !== mine) return;
       await wait(times > 1 ? 1500 : 250); node.classList.remove('playing');
       if (run !== mine) return;
     }
-    player();
+    awake(false); player();
   }
   async function acting(all) {
     halt(); const mine = run;
     for (const [k, [node, en]] of all.entries()) {
       player(k, all.length, node); node.classList.add('playing'); follow(node, 'center');
       if (node.closest('.turn').classList.contains('b')) await wait(1500 + en.split(' ').length * 550);   // your turn
-      else { speak(en, whoOf(node)); for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200); while (busy() && run === mine) await wait(150); }
+      else { awake(true); await hear(en, whoOf(node), mine); }
       if (run !== mine) return;
       node.classList.remove('playing', 'hide2');
     }
-    player();
+    awake(false); player();
   }
   const VK = 'sentencequiz-dlg-voices';
   const picked = () => { try { return JSON.parse(localStorage.getItem(VK)) || {}; } catch (e) { return {}; } };
@@ -67,7 +73,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     const female = FEMALE.has(who), v = en.find(x => (female ? /samantha|female|zira|jenny|aria/i : /daniel|\bmale|david|guy|alex|fred/i).test(x.name)) || en[female ? 0 : 1] || en[0];
     if (v) u.voice = v;
     u.lang = 'en-US'; u.pitch = PITCH[who]; u.rate = voiceCfg.rate || 1;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(u);
   }
   function speak(text, who) {
     who = AS[who] || who;
@@ -202,7 +208,6 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
         const sent = $('span', 's' + (role && who === 'Sam' ? ' hide2' : '')); sent.dataset.en = en; en.split(' ').forEach(w => sent.append(word(w, sent), ' '));
         turn.dataset.who = who; all.push([sent, en]); text.append(sent);
         sent.onclick = () => {
-          if (running()) return;   // a touch while scrolling must not stop the playback; the ■ button stops it
           const was = sent.classList.contains('open');
           body.querySelectorAll('.panel').forEach(p => p.remove()); body.querySelectorAll('.s').forEach(s => s.classList.remove('open', 'hide')); halt();
           box.querySelectorAll('.cont').forEach(x => x.remove());
@@ -213,7 +218,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
       body.append(turn);
     });
     const tabs = $('div', 'tabs', ...Object.keys(SETS[set].data).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
-    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label)), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
+    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · v50')), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
       $('div', 'tabs', ...SETS.map((x, i) => btn('📚 Files ' + x.label, () => { set = i; if (!x.data[level]) level = 'Beginner'; draw(); }, i === set ? 'on' : ''))),
       $('div', 'tools', btn('🎙 Voices', () => voices(box.querySelector('.vbox'))), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')),
       $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
