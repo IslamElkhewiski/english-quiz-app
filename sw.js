@@ -1,7 +1,7 @@
 /* Sentence Quiz. Copyright (c) 2026 Black Stone. All rights reserved. */
 /* Sentence Quiz — service worker
    - App files: network first (so edits show up immediately), cache as the offline fallback. */
-const VERSION = 'sq-app-45';
+const VERSION = 'sq-app-48';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
