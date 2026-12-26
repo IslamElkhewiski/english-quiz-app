@@ -15,7 +15,9 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const norm = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
   const SKIP = new Set('the and you are was but for not did had has this that with your his him our its will can may'.split(' '));
   const meaning = w => { const k = w.toLowerCase().replace(/’/g, "'"); if (GLOSS[k]) return GLOSS[k]; const m = lookupWordAr(k); return m.startsWith('كلمة (') ? 'مفيش معنى محفوظ' : m; };
-  let box, level = 'Beginner', set = 0, run = 0, pop, role = false;
+  let box, level = 'Beginner', set = 0, run = 0, pop, role = false, touched = 0;
+  const running = () => !!(box && box.querySelector('.player.on'));   // the whole dialogue or a scene is playing
+  const follow = (node, at) => { if (Date.now() - touched > 4000) node.scrollIntoView({ block: at }); };   // never fight the user's own scrolling
   const lastPick = {}, done = new Set();
   const SCENE = { Beginner: ['🌅', 'The kitchen, 7:00 in the morning', '#f59e0b,#ec4899'], Intermediate: ['🚚', 'On the road, before a delivery', '#0ea5e9,#4f46e5'], Advanced: ['🚨', 'At work: a customer wants a refund', '#7c3aed,#be123c'] };
   const star = en => { done.add(en); const m = box.querySelector('.meter'), all = SETS[set].data[level].turns.flatMap(t => t.slice(1)), n = all.filter(x => done.has(x[0])).length;
@@ -34,7 +36,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     halt(); const mine = run;
     for (const [k, [node, en]] of list.entries()) for (let t = 0; t < times; t++) {
       if (list.length > 1) player(k, list.length, node);
-      node.classList.add('playing'); node.scrollIntoView({ block: 'nearest' });
+      node.classList.add('playing'); follow(node, 'nearest');
       speak(en, whoOf(node));
       for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200);
       while (busy() && run === mine) await wait(150);
@@ -47,7 +49,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   async function acting(all) {
     halt(); const mine = run;
     for (const [k, [node, en]] of all.entries()) {
-      player(k, all.length, node); node.classList.add('playing'); node.scrollIntoView({ block: 'center' });
+      player(k, all.length, node); node.classList.add('playing'); follow(node, 'center');
       if (node.closest('.turn').classList.contains('b')) await wait(1500 + en.split(' ').length * 550);   // your turn
       else { speak(en, whoOf(node)); for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200); while (busy() && run === mine) await wait(150); }
       if (run !== mine) return;
@@ -200,6 +202,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
         const sent = $('span', 's' + (role && who === 'Sam' ? ' hide2' : '')); sent.dataset.en = en; en.split(' ').forEach(w => sent.append(word(w, sent), ' '));
         turn.dataset.who = who; all.push([sent, en]); text.append(sent);
         sent.onclick = () => {
+          if (running()) return;   // a touch while scrolling must not stop the playback; the ■ button stops it
           const was = sent.classList.contains('open');
           body.querySelectorAll('.panel').forEach(p => p.remove()); body.querySelectorAll('.s').forEach(s => s.classList.remove('open', 'hide')); halt();
           box.querySelectorAll('.cont').forEach(x => x.remove());
@@ -268,6 +271,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   document.head.append(css);
   const open = btn('💬 Dialogue', () => {
     box = $('div', document.documentElement.dataset.theme === 'dark' ? 'dk' : ''); box.id = 'dlg';
+    ['touchstart', 'touchmove', 'wheel'].forEach(t => box.addEventListener(t, () => { touched = Date.now(); }, { passive: true }));
     document.body.append(box); appRate = voiceCfg.rate; setRate(dlgRate()); draw(); autoCast();
   }, 'sec ico');
   document.querySelector('.top-actions').prepend(open);
