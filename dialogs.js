@@ -15,7 +15,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const norm = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
   const SKIP = new Set('the and you are was but for not did had has this that with your his him our its will can may'.split(' '));
   const meaning = w => { const k = w.toLowerCase().replace(/’/g, "'"); if (GLOSS[k]) return GLOSS[k]; const m = lookupWordAr(k); return m.startsWith('كلمة (') ? 'مفيش معنى محفوظ' : m; };
-  let box, level = 'Beginner', set = 0, run = 0, pop, role = false, touched = 0;
+  let box, level = 'Beginner', set = 0, run = 0, pop, role = false, touched = 0, note = '';   // note: why a line had no sound, shown in the player
   const follow = (node, at) => { if (Date.now() - touched > 4000) node.scrollIntoView({ block: at }); };   // never fight the user's own scrolling
   const lastPick = {}, done = new Set();
   const SCENE = { Beginner: ['🌅', 'The kitchen, 7:00 in the morning', '#f59e0b,#ec4899'], Intermediate: ['🚚', 'On the road, before a delivery', '#0ea5e9,#4f46e5'], Advanced: ['🚨', 'At work: a customer wants a refund', '#7c3aed,#be123c'] };
@@ -26,7 +26,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     const node = on && cur, who = node && node.closest('.turn').dataset.who;
     p.querySelector('.pbtn').textContent = on ? '■' : '▶';
     p.querySelector('.now').textContent = !on ? (role ? '🎭 You are Sam' : '🎬 Play the whole scene') : FACE[who] + ' ' + who + ' is speaking';
-    p.querySelector('.say').textContent = on ? node.textContent : (role ? 'Answer Maya in the gaps' : '10 scenes · or play one scene');
+    p.querySelector('.say').textContent = on ? note || node.textContent : (role ? 'Answer Maya in the gaps' : '10 scenes · or play one scene');
     p.querySelector('.bar i').style.width = on ? (i + 1) / n * 100 + '%' : '0'; p.querySelector('.count').textContent = on ? (i + 1) + ' / ' + n : ''; };
   const halt = () => { awake(false); player(); run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (box) box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
   const busy = () => !getAu().paused || !!(window.speechSynthesis && speechSynthesis.speaking);
@@ -34,9 +34,10 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   async function hear(en, who, mine) {   // say one line; if the voice gets stuck (common on iPhone), restart it once, then move on
     const limit = 2500 + en.split(' ').length * 600 / (voiceCfg.rate || 1), synth = window.speechSynthesis;
     for (let tries = 0; tries < 2 && run === mine; tries++) {
-      speak(en, who);
-      if (synth && synth.resume) synth.resume();
-      for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200);
+      try { speak(en, who); if (synth && synth.resume) synth.resume(); }
+      catch (e) { note = '⚠️ ' + e.message; }
+      for (let i = 0; i < 40 && !busy() && run === mine; i++) await wait(200);
+      if (run === mine && !busy()) { note = note || '⚠️ No sound from the voice on this line'; if (!tries) { stopAudio(); if (synth) synth.cancel(); await wait(300); continue; } }
       let end = Date.now() + limit, at = -1;
       while (busy() && run === mine && Date.now() < end) {
         await wait(150);
@@ -50,7 +51,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   let lock = null;   // keep the screen on while playing, a locked phone cuts the voice
   const awake = async on => { try { if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; }; } else if (!on && lock) { await lock.release(); lock = null; } } catch (e) { lock = null; } };
   async function play(list, times = 1) {          // list of [element, english]
-    halt(); const mine = run;
+    halt(); note = ''; const mine = run;
     for (const [k, [node, en]] of list.entries()) for (let t = 0; t < times; t++) {
       if (list.length > 1) player(k, list.length, node);
       node.classList.add('playing'); follow(node, 'nearest');
@@ -62,7 +63,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     awake(false); player();
   }
   async function acting(all) {
-    halt(); const mine = run;
+    halt(); note = ''; const mine = run;
     for (const [k, [node, en]] of all.entries()) {
       player(k, all.length, node); node.classList.add('playing'); follow(node, 'center');
       if (node.closest('.turn').classList.contains('b')) await wait(1500 + en.split(' ').length * 550);   // your turn
@@ -84,11 +85,16 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     u.lang = 'en-US'; u.pitch = PITCH[who]; u.rate = voiceCfg.rate || 1;
     speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(u);
   }
+  function failed(e, text, who) {      // the app voice failed: say why on screen, then use the phone voice
+    note = '⚠️ ' + (e && e.message || 'ElevenLabs failed') + ' · phone voice';
+    const p = box && box.querySelector('.player .say'); if (p) p.textContent = note;
+    phone(text, who);
+  }
   function speak(text, who) {
     who = AS[who] || who;
     const id = picked()[who] || auto[who];
-    if (id && elevenCfg().key) elevenSay(text, () => phone(text, who), id);
-    else if (elevenOn()) say(text);
+    if (id && elevenCfg().key) elevenSay(text, e => failed(e, text, who), id);
+    else if (hasAppVoice(text)) elevenSay(text, e => failed(e, text, who));
     else phone(text, who);
   }
   const whoOf = node => node.closest('.turn').dataset.who;
@@ -227,7 +233,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
       body.append(turn);
     });
     const tabs = $('div', 'tabs', ...Object.keys(SETS[set].data).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
-    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · v51')), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
+    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · v52')), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
       $('div', 'tabs', ...SETS.map((x, i) => btn('📚 Files ' + x.label, () => { set = i; if (!x.data[level]) level = 'Beginner'; draw(); }, i === set ? 'on' : ''))),
       $('div', 'tools', btn('🎙 Voices', () => voices(box.querySelector('.vbox'))), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')),
       $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
