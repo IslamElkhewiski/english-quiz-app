@@ -2,7 +2,8 @@
 """Run after adding a PDF:  python3 check-words.py [path/to/app.js]
 Checks (0) every sentence has a WORDS entry [word, Arabic meaning], (1) every word of every sentence has an Arabic meaning (no "كلمة (...)"),
 (2) each LIBRARY entry has equal numbers of sentences and translations (no audio recordings are needed),
-(3) sentence numbers continue without gaps."""
+(3) sentence numbers continue without gaps,
+(4) no single key word is repeated."""
 import sys, subprocess, tempfile, os
 p = sys.argv[1] if len(sys.argv) > 1 else 'app.js'
 L = open(p, encoding='utf-8').read().split('\n')
@@ -26,6 +27,14 @@ LIBRARY.forEach((e, k) => {
     });
   });
 });
+// (4) a single key word may appear only once; phrases of two words or more are allowed to repeat
+const seen = {};
+LIBRARY.forEach(e => e.sentences.forEach(s => String((WORDS[s.n] || [''])[0]).split(/\s*\/\s*/).forEach(p => {
+  const k = p.toLowerCase().replace(/[^a-z0-9' ]/g, '').trim();
+  if (!k || k.includes(' ')) return;
+  if (seen[k] && seen[k] !== s.n) { console.log('REPEATED KEY WORD: ' + p + ' -> sentence ' + s.n + ' (already in ' + seen[k] + '). Pick another word from sentence ' + s.n + ': ' + s.t); bad++; }
+  else seen[k] = s.n;
+})));
 const m = Object.keys(missing);
 if (m.length) { bad++; console.log('WORDS WITHOUT MEANING (add to WORD_DICT):'); m.forEach(w => console.log('  ' + w + '  -> sentence(s) ' + missing[w].join(','))); }
 console.log(bad ? 'PROBLEMS FOUND' : 'ALL GOOD', '| entries:', LIBRARY.length, '| sentences:', prev, '| words checked:', tokens);

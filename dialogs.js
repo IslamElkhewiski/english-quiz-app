@@ -13,6 +13,25 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const $ = (tag, cls, ...kids) => { const n = document.createElement(tag); n.className = cls; n.append(...kids); return n; };
   const btn = (label, fn, cls) => { const b = $('button', cls || '', label); b.type = 'button'; b.onclick = fn; return b; };
   const norm = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
+  // Writing check: word by word, in order. Capitals and punctuation do not count; anything else typed does.
+  const NUM = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
+  const words = s => String(s).replace(/[\u2018\u2019]/g, "'").split(/[\s\u2013\u2014-]+/).flatMap(raw => {
+    const w = raw.toLowerCase().replace(/^[.,!?;:"'()…]+|[.,!?;:"'()…]+$/g, '');
+    if (!w) return [];
+    const full = w.replace(/^can't$|^cannot$/, 'can not').replace(/^won't$/, 'will not').replace(/n't$/, ' not').replace(/'m$/, ' am').replace(/'re$/, ' are').replace(/'ll$/, ' will').replace(/'ve$/, ' have');
+    return full.split(' ').map(k => ({ show: raw, key: /^\d+$/.test(k) && NUM[k] ? NUM[k] : k.replace(/'/g, '') }));
+  });
+  function compare(right, typed) {
+    const a = words(right), b = words(typed), L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+    for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i].key === b[j].key ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const rows = []; let i = 0, j = 0;
+    while (i < a.length || j < b.length) {
+      if (i < a.length && j < b.length && a[i].key === b[j].key) { rows.push(['ok', a[i].show]); i++; j++; }
+      else if (j < b.length && (i >= a.length || L[i][j + 1] >= L[i + 1][j])) rows.push(['extra', b[j++].show]);
+      else rows.push(['miss', a[i++].show]);
+    }
+    return { good: rows.every(r => r[0] === 'ok'), rows: rows.filter((r, n) => !n || r[1] !== rows[n - 1][1] || r[0] !== rows[n - 1][0] || r[0] === 'ok') };
+  }
   const SKIP = new Set('the and you are was but for not did had has this that with your his him our its will can may'.split(' '));
   const meaning = w => { const k = w.toLowerCase().replace(/’/g, "'"); if (GLOSS[k]) return GLOSS[k]; const m = lookupWordAr(k); return m.startsWith('كلمة (') ? 'مفيش معنى محفوظ' : m; };
   let box, level = 'Beginner', set = 0, run = 0, pop, role = false, touched = 0, note = '';   // note: why a line had no sound, shown in the player
@@ -162,7 +181,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     });
     const res = $('div', 'res');
     const check = btn('Check', () => {
-      let ok = 0; inputs.forEach(x => { const good = norm(x.value) === norm(x.dataset.a); ok += good; x.className = good ? 'ok' : 'no'; });
+      let ok = 0; inputs.forEach(x => { const good = compare(x.dataset.a, x.value).good; ok += good; x.className = good ? 'ok' : 'no'; });
       if (ok === inputs.length) star(en);
       res.textContent = ok + ' / ' + inputs.length + (ok < inputs.length ? ' · ' + inputs.map(x => x.dataset.a).join(', ') : ' ✓');
     }, 'go');
@@ -174,10 +193,18 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
       const t = $('textarea', ''); t.rows = 2; t.placeholder = 'Write what you hear…'; t.autocapitalize = 'off'; t.spellcheck = false;
       const res = $('div', 'res');
       area.replaceChildren(t, btn('▶ Hear 3 times', () => play([[sent, en]], 3), 'go'), btn('Check', () => {
-        const good = norm(t.value) === norm(en); t.className = good ? 'ok' : 'no';
-        const got = t.value.split(/\s+/).map(norm), miss = en.split(' ').filter(w => !got.includes(norm(w)));
-        if (good) star(en);
-        res.textContent = good ? '✓ صح' : en + (miss.length ? '  (ناقص: ' + miss.join(' ') + ')' : '  (راجع الترتيب أو الزيادة)');
+        const r = compare(en, t.value);
+        t.className = r.good ? 'ok' : 'no';
+        if (r.good) { star(en); res.textContent = '✓ صح'; return; }
+        const line = $('div', ''); line.dir = 'ltr';
+        r.rows.forEach(([kind, w]) => {
+          const x = $('span', '', w);
+          if (kind === 'miss') x.style.cssText = 'color:var(--ok);font-weight:700;text-decoration:underline';
+          if (kind === 'extra') x.style.cssText = 'color:var(--bad);text-decoration:line-through';
+          line.append(x, ' ');
+        });
+        const key = $('div', '', 'الأحمر المشطوب: غلط أو زيادة · الأخضر: الصح الناقص'); key.dir = 'rtl';
+        res.replaceChildren('✗ فيه غلط', line, key);
       }, 'go'), res);
       sent.classList.add('hide'); play([[sent, en]], 2);
     };
@@ -233,7 +260,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
       body.append(turn);
     });
     const tabs = $('div', 'tabs', ...Object.keys(SETS[set].data).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
-    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · v52')), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
+    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · v53')), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
       $('div', 'tabs', ...SETS.map((x, i) => btn('📚 Files ' + x.label, () => { set = i; if (!x.data[level]) level = 'Beginner'; draw(); }, i === set ? 'on' : ''))),
       $('div', 'tools', btn('🎙 Voices', () => voices(box.querySelector('.vbox'))), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')),
       $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));

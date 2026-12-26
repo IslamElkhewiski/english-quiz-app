@@ -36,6 +36,8 @@ There are **no recordings** in this app. Never add an `audio` field or an `audio
 
 1. Add the new entry at the end of `LIBRARY` in `app.js` (`name`, `tr`, `sentences`; numbers continue from the last one).
 2. Add each sentence's target word to `WORDS`: `NNN: ['word or phrase', 'Arabic meaning']`. Take it from the PDF's word column; if there is no meaning, write a short one and say so.
+   - **No repeated key words:** a single word may be a key word only once in the whole app (phrases of two words or more may repeat). If a new one repeats, keep the older one and pick another word from the new sentence, keep the sentence, write its Arabic meaning, apply the same change to the word column of the new PDF and its page image, and list every change to the owner.
+   - First run `python3 filter-pdf.py NEW.pdf NN` (keep NEW.pdf outside `pdf/`): it replaces repeated key words and writes `pdf/NN.pdf`, the page image and `new-words-NN.txt`. Use those words in `WORDS`. Review each choice; override with `ROW=Word:meaning`.
 3. Save the original PDF as `pdf/NN.pdf` and its page image(s) as `pdf/NN-1.png`, `NN-2.png`, …
 4. Add the row to the table above and update **Next one to add**.
 5. Bump `LIB_VERSION` in `app.js` and `VERSION` in `sw.js`.
