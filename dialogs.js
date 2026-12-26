@@ -31,12 +31,21 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const halt = () => { awake(false); player(); run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (box) box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
   const busy = () => !getAu().paused || !!(window.speechSynthesis && speechSynthesis.speaking);
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  async function hear(en, who, mine) {   // say one line; never wait forever for a voice that got stuck
-    speak(en, who);
-    for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200);
-    const end = Date.now() + 5000 + en.split(' ').length * 900 / (voiceCfg.rate || 1);
-    while (busy() && run === mine && Date.now() < end) await wait(150);
-    if (run === mine && busy()) { stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); }
+  async function hear(en, who, mine) {   // say one line; if the voice gets stuck (common on iPhone), restart it once, then move on
+    const limit = 2500 + en.split(' ').length * 600 / (voiceCfg.rate || 1), synth = window.speechSynthesis;
+    for (let tries = 0; tries < 2 && run === mine; tries++) {
+      speak(en, who);
+      if (synth && synth.resume) synth.resume();
+      for (let i = 0; i < 75 && !busy() && run === mine; i++) await wait(200);
+      let end = Date.now() + limit, at = -1;
+      while (busy() && run === mine && Date.now() < end) {
+        await wait(150);
+        const au_ = getAu(); if (!au_.paused && au_.currentTime !== at) { at = au_.currentTime; end = Date.now() + limit; }   // a clip that is still moving is not stuck
+      }
+      if (run !== mine || !busy()) return;
+      stopAudio(); if (synth) synth.cancel();
+      await wait(300);
+    }
   }
   let lock = null;   // keep the screen on while playing, a locked phone cuts the voice
   const awake = async on => { try { if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; }; } else if (!on && lock) { await lock.release(); lock = null; } } catch (e) { lock = null; } };
@@ -218,7 +227,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
       body.append(turn);
     });
     const tabs = $('div', 'tabs', ...Object.keys(SETS[set].data).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
-    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · v50')), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
+    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · v51')), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
       $('div', 'tabs', ...SETS.map((x, i) => btn('📚 Files ' + x.label, () => { set = i; if (!x.data[level]) level = 'Beginner'; draw(); }, i === set ? 'on' : ''))),
       $('div', 'tools', btn('🎙 Voices', () => voices(box.querySelector('.vbox'))), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')),
       $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
