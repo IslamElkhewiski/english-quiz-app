@@ -326,7 +326,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v57', APP_DATE = '26 Dec 2026';
+const APP_VERSION = 'v58', APP_DATE = '26 Dec 2026';
 (function () {
   const p = document.querySelector('.brand p');
   if (!p || !p.parentElement) return;
@@ -1825,7 +1825,7 @@ function showGuide() {
     [330, "👆", "Tap a sentence", "Its Arabic and tools open below it: Listen, Write and Fill blanks.", "تنزل تحتها الترجمة والأدوات: Listen و Write و Fill blanks."],
     [200, "🔤", "Tap a word", "In the open sentence, tap a word to see its meaning and hear it.", "في الجملة المفتوحة، دوس على كلمة تشوف معناها وتسمعها."],
     [170, "✍️", "Write", "The sentence hides and plays twice. Type it, then Check. Hear 3 times repeats it.", "الجملة بتستخبى وتتقال مرتين. اكتبها ودوس Check. و Hear 3 times بيكررها."],
-    [350, "🎨", "Writing colours", "After Check: red crossed out means a wrong or extra word. Green underlined means the right word you missed. ✓ means all correct.", "بعد Check: الأحمر المشطوب يعني كلمة غلط أو زيادة. الأخضر اللي تحته خط يعني الكلمة الصح اللي ناقصة. و ✓ صح يعني الجملة كلها صح."],
+    [350, "🎨", "Write: your result", "After Check you see Correct ✓ or Wrong ✗ and the right sentence. In your answer, red crossed out is a wrong or extra word, green underlined is a missed word.", "بعد Check هتشوف Correct ✓ أو Wrong ✗ والجملة الصح. في إجابتك: الأحمر المشطوب كلمة غلط أو زيادة (Extra)، والأخضر اللي تحته خط كلمة ناقصة (Missing)."],
     [12, "🧩", "Fill blanks", "Choose 1, 2 or 3 words from the list. They change each time.", "اختار من القايمة كلمة أو 2 أو 3. بتتغير كل مرة."],
     [100, "👇", "Close and continue", "Tap outside the box to close it. Continue appears for 4 seconds and plays from there.", "المس بره المربع يقفل. يظهر Continue لمدة 4 ثواني ويكمل من نفس المكان."],
     [265, "🎙️", "Characters and voices", "Voices shows a card for each main voice: choose one and press Try. New roles share these voices.", "زرار Voices بيطلع كارت لكل صوت أساسي: اختاره ودوس Try. الشخصيات الجديدة بتستخدم نفس الأصوات."],

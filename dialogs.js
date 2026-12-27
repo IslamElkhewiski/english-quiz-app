@@ -183,7 +183,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     const check = btn('Check', () => {
       let ok = 0; inputs.forEach(x => { const good = compare(x.dataset.a, x.value).good; ok += good; x.className = good ? 'ok' : 'no'; });
       if (ok === inputs.length) star(en);
-      res.textContent = ok + ' / ' + inputs.length + (ok < inputs.length ? ' · ' + inputs.map(x => x.dataset.a).join(', ') : ' ✓');
+      res.dir = 'ltr'; res.textContent = ok < inputs.length ? `Wrong ✗ (${ok}/${inputs.length}) · Answer: ${inputs.map(x => x.dataset.a).join(', ')}` : `Correct ✓ (${ok}/${inputs.length})`;
     }, 'go');
     return $('div', '', line, check, res);
   }
@@ -195,15 +195,22 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
       area.replaceChildren(t, btn('▶ Hear 3 times', () => play([[sent, en]], 3), 'go'), btn('Check', () => {
         const r = compare(en, t.value);
         t.className = r.good ? 'ok' : 'no';
-        if (r.good) { star(en); res.textContent = '✓ صح'; return; }
-        const line = $('div', ''); line.dir = 'ltr';
+        // same result as Dictation on the normal sentences, plus your own answer with the mistakes marked
+        const total = r.rows.filter(x => x[0] !== 'extra').length, matched = r.rows.filter(x => x[0] === 'ok').length;
+        const list = kind => r.rows.filter(x => x[0] === kind).map(x => x[1]).join(', ');
+        const row = (label, cls, txt) => { const w = $('div', 'wl', label); w.append($('span', cls, txt)); return w; };
+        res.dir = 'ltr';
+        if (r.good) { star(en); res.replaceChildren($('b', 'right', `Correct ✓ (${matched}/${total})`)); return; }
+        const line = $('div', 'wl');
         r.rows.forEach(([kind, w]) => {
-          const x = $('span', '', w);
-          if (kind === 'miss') x.style.cssText = 'color:var(--ok);font-weight:700;text-decoration:underline';
-          if (kind === 'extra') x.style.cssText = 'color:var(--bad);text-decoration:line-through';
+          const x = $('span', kind === 'ok' ? '' : kind === 'miss' ? 'right' : 'wrong', w);
+          if (kind === 'miss') x.style.textDecoration = 'underline';
+          if (kind === 'extra') x.style.textDecoration = 'line-through';
           line.append(x, ' ');
         });
-        res.replaceChildren('✗ فيه غلط', line);
+        res.replaceChildren($('b', 'wrong', `Wrong ✗ (${matched}/${total})`), row('', 'right', en), line);
+        if (list('miss')) res.append(row('Missing: ', 'right', list('miss')));
+        if (list('extra')) res.append(row('Extra: ', 'wrong', list('extra')));
       }, 'go'), res);
       sent.classList.add('hide'); play([[sent, en]], 2);
     };

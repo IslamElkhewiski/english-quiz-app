@@ -41,7 +41,7 @@ There are **no recordings** in this app. Never add an `audio` field or an `audio
 3. Save the original PDF as `pdf/NN.pdf` and its page image(s) as `pdf/NN-1.png`, `NN-2.png`, …
 4. Add the row to the table above and update **Next one to add**.
 5. Bump `LIB_VERSION` in `app.js` and `VERSION` in `sw.js`.
-- **Version:** raise `APP_VERSION` and `APP_DATE` in `app.js` (same number as `VERSION` in `sw.js`, e.g. v58 and sq-app-58), and tell the owner the new version.
+- **Version:** raise `APP_VERSION` and `APP_DATE` in `app.js` (same number as `VERSION` in `sw.js`, e.g. v59 and sq-app-59), and tell the owner the new version.
 6. Run `python3 check-words.py app.js` until it prints `ALL GOOD`. Missing words go in `WORD_DICT` (sentence-specific meanings in `CONTEXT_WORD_DICT`) in simple Egyptian Arabic. Notes about PDFs missing from your local copy are expected for old files.
 7. Do not change `dialogs.js`, the Black Stone logo and footer, or the copyright lines.
 
