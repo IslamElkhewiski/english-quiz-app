@@ -203,8 +203,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
           if (kind === 'extra') x.style.cssText = 'color:var(--bad);text-decoration:line-through';
           line.append(x, ' ');
         });
-        const key = $('div', '', 'الأحمر المشطوب: غلط أو زيادة · الأخضر: الصح الناقص'); key.dir = 'rtl';
-        res.replaceChildren('✗ فيه غلط', line, key);
+        res.replaceChildren('✗ فيه غلط', line);
       }, 'go'), res);
       sent.classList.add('hide'); play([[sent, en]], 2);
     };
@@ -260,7 +259,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
       body.append(turn);
     });
     const tabs = $('div', 'tabs', ...Object.keys(SETS[set].data).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
-    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · v53')), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
+    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · ' + APP_VERSION)), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
       $('div', 'tabs', ...SETS.map((x, i) => btn('📚 Files ' + x.label, () => { set = i; if (!x.data[level]) level = 'Beginner'; draw(); }, i === set ? 'on' : ''))),
       $('div', 'tools', btn('🎙 Voices', () => voices(box.querySelector('.vbox'))), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')),
       $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));

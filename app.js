@@ -325,6 +325,16 @@ const LIBRARY = [
   }
 ];
 
+/* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
+const APP_VERSION = 'v56', APP_DATE = '26 Dec 2026';
+(function () {
+  const p = document.querySelector('.brand p');
+  if (!p || !p.parentElement) return;
+  const b = document.createElement('small');
+  b.id = 'appVer'; b.textContent = APP_VERSION + ' · ' + APP_DATE;
+  b.style.cssText = 'display:block;font-weight:700;font-size:11px;opacity:.8';
+  p.parentElement.append(b);
+})();
 const LIB_VERSION = 14;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
@@ -1167,7 +1177,7 @@ let guideLang = 'en';
     clearTimeout(timer); b.disabled = true; b.textContent = 'Making…';
     const text = lastVoice, vid = lastVid;
     try { await elevenBlob(text, true, vid); elevenSay(text, () => { }, vid); b.textContent = '✓ Fixed'; }
-    catch (err) { b.textContent = 'Failed, tap again'; }
+    catch (err) { b.textContent = /error (401|429)/.test(err.message) ? 'No credit or key (' + err.message.slice(-3) + ')' : 'Failed, tap again'; }
     b.disabled = false; hideLater();
   };
 })();
@@ -1815,6 +1825,7 @@ function showGuide() {
     [330, "👆", "Tap a sentence", "Its Arabic and tools open below it: Listen, Write and Fill blanks.", "تنزل تحتها الترجمة والأدوات: Listen و Write و Fill blanks."],
     [200, "🔤", "Tap a word", "In the open sentence, tap a word to see its meaning and hear it.", "في الجملة المفتوحة، دوس على كلمة تشوف معناها وتسمعها."],
     [170, "✍️", "Write", "The sentence hides and plays twice. Type it, then Check. Hear 3 times repeats it.", "الجملة بتستخبى وتتقال مرتين. اكتبها ودوس Check. و Hear 3 times بيكررها."],
+    [350, "🎨", "Writing colours", "After Check: red crossed out means a wrong or extra word. Green underlined means the right word you missed. ✓ means all correct.", "بعد Check: الأحمر المشطوب يعني كلمة غلط أو زيادة. الأخضر اللي تحته خط يعني الكلمة الصح اللي ناقصة. و ✓ صح يعني الجملة كلها صح."],
     [12, "🧩", "Fill blanks", "Choose 1, 2 or 3 words from the list. They change each time.", "اختار من القايمة كلمة أو 2 أو 3. بتتغير كل مرة."],
     [100, "👇", "Close and continue", "Tap outside the box to close it. Continue appears for 4 seconds and plays from there.", "المس بره المربع يقفل. يظهر Continue لمدة 4 ثواني ويكمل من نفس المكان."],
     [265, "🎙️", "Characters and voices", "Voices shows a card for each main voice: choose one and press Try. New roles share these voices.", "زرار Voices بيطلع كارت لكل صوت أساسي: اختاره ودوس Try. الشخصيات الجديدة بتستخدم نفس الأصوات."],
