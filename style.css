@@ -1435,3 +1435,14 @@ button#arr[aria-expanded="true"], button#sarr[aria-expanded="true"] {
 .bs-foot p{margin:0;font-weight:600;color:#7a5a16}
 .bs-foot small{opacity:.65}
 :root[data-theme="dark"] .bs-foot p{color:#d8b974}
+
+/* ---------- English Quiz header: name and logo on one row, buttons under it ---------- */
+.top{flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.top-actions{display:contents}
+.brand{order:0;flex:1 1 calc(100% - 64px);gap:12px;min-width:0}
+.brand img.logo{width:54px;height:54px;border-radius:16px;padding:0}
+.brand h1{font-family:Poppins,Inter,system-ui,sans-serif;font-size:25px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand #appVer{font-family:Poppins,Inter,system-ui,sans-serif}
+.top-actions #theme{order:1;flex:0 0 48px;height:48px;padding:0}
+.top-actions button:not(#theme){order:2;flex:1 1 40%;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
+.top-actions button:not(#theme) *{display:inline;white-space:nowrap}
