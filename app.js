@@ -326,7 +326,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v58', APP_DATE = '26 Dec 2026';
+const APP_VERSION = 'v59', APP_DATE = '26 Dec 2026';
 (function () {
   const p = document.querySelector('.brand p');
   if (!p || !p.parentElement) return;
@@ -1096,9 +1096,18 @@ async function voiceBlob(text) {
 async function makeVoiceFile(progress, alive) {
   const spokenSentences = LIBRARY.flatMap(e => e.sentences.map(s => s.t));
   const texts = [...new Set(Object.values(WORDS).map(w => phraseText(w[0])).concat(spokenSentences))], clips = {};
+  // Clips already in the published voice-words.json are reused, so a reinstalled app is not charged for them again.
+  let old = {};
+  try { const r = await fetch('voice-words.json', { cache: 'no-store' }); if (r.ok) old = (await r.json()).clips || {}; } catch (e) { }
   for (let i = 0; i < texts.length; i++) {
     if (!alive()) return null;
     progress(i + 1, texts.length);
+    const k = voiceKey(texts[i]);
+    if (old[k]) {   // a newer clip saved on this device (e.g. after Fix voice) wins over the published one
+      let local = null;
+      try { local = await (await caches.open(ELEVEN_CACHE)).match('https://tts.local/' + elevenCfg().voice + '/' + encodeURIComponent(texts[i])); } catch (e) { }
+      if (!local) { clips[k] = old[k]; continue; }
+    }
     const blob = await elevenBlob(texts[i]);   // already saved words are not charged again
     clips[voiceKey(texts[i])] = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(blob); });
   }
