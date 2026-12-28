@@ -29,8 +29,9 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 | 23 | 23 · Day 10 – Technology, Apps & Navigation – Part 2 (221–230) | 221–230 | 23.pdf |
 | 24 | 24 · Day 11 – Housing, Streets & Daily Errands – Part 1 (231–240) | 231–240 | 24.pdf |
 | 25 | 25 · Day 11 – Housing, Streets & Daily Errands – Part 2 (241–250) | 241–250 | 25.pdf |
+| 26 | 26 · Day 12 – Dining, Retail & Personal Services – Part 1 (251–260) | 251–260 | 26.pdf |
 
-**Next one to add:** 26 — sentences 251–260
+**Next one to add:** 27 — sentences 261–270
 
 ## Checklist for adding the next PDF
 

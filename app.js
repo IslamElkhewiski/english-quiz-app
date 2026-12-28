@@ -350,11 +350,38 @@ const LIBRARY = [
       { n: 249, t: "Heads up, the Wi-Fi has been super erratic since this morning." },
       { n: 250, t: "Plan ahead because my workload always doubles at the end of the month." }
     ]
+  },
+  {
+    name: "26 · Day 12 – Dining, Retail & Personal Services – Part 1 (251–260)",
+    tr: [
+      "خلي بالك، مبيسمحوش بأي تبديل في عرض الغداء بعد الظهر.",
+      "روح خد كوباية تانية، إعادة تعبئة القهوة مجانية عند الكاونتر.",
+      "للمعلومية بس، في إكرامية 20% مضافة بالفعل للمجموعات الكبيرة.",
+      "اطلب دايمًا فاتورة مفصلة بكل البنود قبل ما تدفع.",
+      "خد بالك، في رسوم إضافية بسيطة لو هتدفع بالفيزا لطلب أقل من 10 دولار.",
+      "ارجع يوم التلات الصبح عشان ده اليوم اللي بيمَلُوا فيه الرفوف تاني.",
+      "لقطت جاكيت حلو أوي في التصفية بنص التمن النهارده.",
+      "خلي معاك الفاتورة عشان تقدر تبدل المقاس خلال 30 يوم.",
+      "متنساش تحط كود الكوبون وإنت بتخلص الدفع.",
+      "روح سجل اسمنا في قائمة الانتظار عشان ترابيزة في القعدة اللي بره."
+    ],
+    sentences: [
+      { n: 251, t: "Heads up, they don't allow any substitutions on the lunch special after noon." },
+      { n: 252, t: "Go ahead and grab another cup—coffee refills are complimentary at the counter." },
+      { n: 253, t: "Just so you know, a 20% gratuity is already included for big groups." },
+      { n: 254, t: "Always ask for an itemized bill before you go ahead and pay." },
+      { n: 255, t: "Watch out, there's a small credit card surcharge on orders under ten bucks." },
+      { n: 256, t: "Come back Tuesday morning because that's when they restock the shelves." },
+      { n: 257, t: "I scored a really nice jacket on clearance for half price today." },
+      { n: 258, t: "Keep your receipt so you can exchange the size within 30 days." },
+      { n: 259, t: "Don't forget to drop in your voucher code right at checkout." },
+      { n: 260, t: "Go ahead and put our name on the waitlist for a patio table." }
+    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v61', APP_DATE = '28 Dec 2026';
+const APP_VERSION = 'v62', APP_DATE = '28 Dec 2026';
 (function () {
   const p = document.querySelector('.brand p');
   if (!p || !p.parentElement) return;
@@ -363,7 +390,7 @@ const APP_VERSION = 'v61', APP_DATE = '28 Dec 2026';
   b.style.cssText = 'display:block;font-weight:700;font-size:11px;opacity:.8';
   p.parentElement.append(b);
 })();
-const LIB_VERSION = 16;
+const LIB_VERSION = 17;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -617,7 +644,17 @@ const WORDS = {
   247: ["Outage", "انقطاع الخدمة"],
   248: ["Spare", "احتياطي"],
   249: ["Erratic", "متقلب / غير منتظم"],
-  250: ["Workload", "حجم العمل"]
+  250: ["Workload", "حجم العمل"],
+  251: ["Substitutions", "بدائل في الطلبات"],
+  252: ["Complimentary", "مجاني / مقدم من المكان"],
+  253: ["Gratuity", "إكرامية / بقشيش"],
+  254: ["Itemized", "مفصل بالبنود"],
+  255: ["Surcharge", "رسوم إضافية"],
+  256: ["Restock", "إعادة توفير البضاعة"],
+  257: ["Clearance", "تصفية / تخفيض نهائي"],
+  258: ["Exchange", "استبدال"],
+  259: ["Voucher", "قسيمة / كوبون"],
+  260: ["Waitlist", "قائمة الانتظار"]
 };
 
 function validateLibrary() {
@@ -829,7 +866,8 @@ const WORD_DICT = {
   // PDF 24
   hi: 'أهلًا / سلام', neighbor: 'جار', brought: 'جاب / دخّل', recycling: 'إعادة تدوير', bin: 'سلة / صندوق زبالة', curb: 'رصيف الشارع', seven: 'سبعة', sidewalk: 'ممر المشاة', bikes: 'عجل / دراجات', scooters: 'اسكوترات', crosswalk: 'ممر عبور المشاة', step: 'يخطو / ينزل', cross: 'متقاطع / يعبر', find: 'يلاقي / يجد', easily: 'بسهولة', tower: 'برج', landmark: 'معلم بارز / علامة مميزة', queue: 'طابور انتظار', outside: 'برّه / خارج', longer: 'أطول', spare: 'احتياطي', lobby: 'ردهة المدخل / اللوبي', elevator: 'أسانسير / مصعد', third: 'التالت / الثالث', floor: 'دور / أرضية',
   // PDF 25
-  stairwell: 'درج الطوارئ', power: 'كهرباء / طاقة', ever: 'أبدًا / في أي وقت', renewal: 'تجديد', tenant: 'مستأجر', lock: 'قفل / يقفل', security: 'تأمين / أمان', until: 'لحد ما / حتى', included: 'شامل / متضمّن', utility: 'مرفق خدمي (كهرباء / ماء)', outage: 'انقطاع الخدمة', three: 'تلاتة', yourself: 'نفسك', wifi: 'واي فاي', super: 'جدًا / أوي', erratic: 'متقلب / مش مستقر', workload: 'حجم العمل', doubles: 'بيتضاعف', end: 'آخر / نهاية'
+  stairwell: 'درج الطوارئ', power: 'كهرباء / طاقة', ever: 'أبدًا / في أي وقت', renewal: 'تجديد', tenant: 'مستأجر', lock: 'قفل / يقفل', security: 'تأمين / أمان', until: 'لحد ما / حتى', included: 'شامل / متضمّن', utility: 'مرفق خدمي (كهرباء / ماء)', outage: 'انقطاع الخدمة', three: 'تلاتة', yourself: 'نفسك', wifi: 'واي فاي', super: 'جدًا / أوي', erratic: 'متقلب / مش مستقر', workload: 'حجم العمل', doubles: 'بيتضاعف', end: 'آخر / نهاية',
+  heads: 'رؤوس', allow: 'يسمح', substitutions: 'بدائل في الطلبات', special: 'عرض خاص / مميز', noon: 'الظهر', another: 'تاني / أخرى', refills: 'إعادة تعبئة', complimentary: 'مجاني / مقدم من المكان', counter: 'الكاونتر', gratuity: 'إكرامية / بقشيش', already: 'بالفعل', groups: 'مجموعات', itemized: 'مفصل بالبنود', surcharge: 'رسوم إضافية', orders: 'طلبات', bucks: 'دولارات (عامية)', tuesday: 'يوم التلات', restock: 'إعادة توفير البضاعة', shelves: 'رفوف', scored: 'لقط / جاب بسعر حلو', nice: 'حلو / جميل', jacket: 'جاكيت', clearance: 'تصفية / تخفيض نهائي', half: 'نص', exchange: 'استبدال', days: 'أيام', voucher: 'قسيمة / كوبون', name: 'اسم', waitlist: 'قائمة الانتظار', patio: 'قعدة بره / فناء', table: 'ترابيزة'
 };
 
 const WORD_STEMS = {
@@ -936,7 +974,13 @@ const CONTEXT_WORD_DICT = {
   247: { knocked: '(knocked out = قطع عن)', block: 'المنطقة / المربع السكني' },
   248: { lock: '(lock yourself out = تقفل الباب عليك)', out: '(lock yourself out)' },
   249: { heads: '(heads up = خلي بالك / تنبيه)' },
-  250: { ahead: '(plan ahead = اعمل حسابك بدري)' }
+  250: { ahead: '(plan ahead = اعمل حسابك بدري)' },
+  251: { heads: '(heads up = خلي بالك / تنبيه)' },
+  252: { ahead: '(go ahead = اتفضل / ابدأ)' },
+  254: { ahead: '(go ahead = اتفضل / قبل ما)' },
+  255: { watch: '(watch out = خد بالك)', out: '(watch out = خد بالك)', under: 'أقل من' },
+  259: { drop: '(drop in = حط / أدخل)' },
+  260: { ahead: '(go ahead = اتفضل / روح)' }
 };
 
 const WORD_SPOKEN_ALIAS = {
