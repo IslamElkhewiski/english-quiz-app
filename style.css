@@ -1446,3 +1446,28 @@ button#arr[aria-expanded="true"], button#sarr[aria-expanded="true"] {
 .top-actions #theme{order:1;flex:0 0 48px;height:48px;padding:0}
 .top-actions button:not(#theme){order:2;flex:1 1 40%;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
 .top-actions button:not(#theme) *{display:inline;white-space:nowrap}
+
+/* ===== Fit and alignment: small phones, iOS, Android, computers ===== */
+.ring{width:176px;height:176px}
+.score-box{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-variant-numeric:tabular-nums}
+.score{font-size:42px}
+.score-of{font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
+.hero .actions .sec{flex:1 1 180px;max-width:320px}
+.qhead>span:first-child{flex:none;white-space:nowrap}
+.pill{min-width:0;max-width:none}
+.chk input{flex:none;margin:0}
+@media (max-width:380px){
+    .card{padding:14px}
+    .guide-hero-card{padding:14px}
+    .guide-top{flex-wrap:wrap}
+    .gstrip{gap:4px;padding:10px 6px}
+    .gstrip span{width:36px;height:36px;font-size:20px}
+    .gstrip i{font-size:14px}
+    #upcard{gap:10px;padding:10px}
+    #upcard .ucal{width:48px}
+    #upcard .uw{font-size:14px}
+    #upcard button{width:52px;height:52px}
+    #pbar{gap:4px!important}
+    #pbar button{padding:8px 10px}
+    #zlab{min-width:40px!important}
+}

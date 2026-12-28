@@ -408,15 +408,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v63', APP_DATE = '28 Dec 2026';
-(function () {
-  const p = document.querySelector('.brand p');
-  if (!p || !p.parentElement) return;
-  const b = document.createElement('small');
-  b.id = 'appVer'; b.textContent = APP_VERSION + ' · ' + APP_DATE;
-  b.style.cssText = 'display:block;font-weight:700;font-size:11px;opacity:.8';
-  p.parentElement.append(b);
-})();
+const APP_VERSION = 'v64', APP_DATE = '28 Dec 2026';
 const LIB_VERSION = 18;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
@@ -702,6 +694,16 @@ function validateLibrary() {
   });
 }
 validateLibrary();
+
+/* Version and date under the app name. */
+(function () {
+  const p = document.querySelector('.brand p');
+  if (!p || !p.parentElement) return;
+  const b = document.createElement('small');
+  b.id = 'appVer'; b.textContent = APP_VERSION + ' · ' + APP_DATE;
+  b.style.cssText = 'display:block;font-weight:700;font-size:11px;opacity:.8';
+  p.parentElement.append(b);
+})();
 
 const EMOJI_ICONS = { listen: '🎧', hint: '✨', translate: '🌍', review: '🎲', due: '🎯', search: '🔎', loop: '🔁', exit: '🚪' };
 const emoTag = (emoji, extraClass = '') => `<span class="em-ico ${extraClass}" aria-hidden="true">${emoji}</span>`;
@@ -1649,6 +1651,7 @@ function loadSession() {
     if (!raw) return null;
     const p = JSON.parse(raw);
     if (!p || p.libVersion !== LIB_VERSION || !Array.isArray(p.quiz) || !p.quiz.length) return null;
+    if (!p.quiz.every(q => q && q.src && typeof q.full === 'string' && Array.isArray(q.tokens))) return null;
     return { ...p, quiz: p.quiz.map(q => ({ ...q, rem: new Set(q.rem || []) })) };
   } catch (e) { return null; }
 }
@@ -1751,6 +1754,9 @@ try {
 } catch (e) { }
 
 /* ===================== Spaced repetition ===================== */
+// Rounds down, so 248 of 249 shows 99%, and 100% means no mistakes at all.
+const percent = (ok, total) => total ? Math.floor(ok / total * 100) : 0;
+
 function recordProgress(ok, total) {
   const now = Date.now();
   prog.rounds++;
@@ -1959,7 +1965,7 @@ function showPdfChooser(nums) {
   app.querySelectorAll('[data-pn]').forEach(b => { b.onclick = () => showPdf(b.dataset.pn); });
 }
 
-const GUIDE_MORE = [["Dialogue: how to study one scene", "الحوار: إزاي تذاكر مشهد", "1. Press Play scene and just listen. 2. Tap each line, read the Arabic and check new words. 3. Listen again, then try Fill blanks. 4. Try Write. 5. Turn on Be Sam and answer aloud.", "1. دوس Play scene واسمع بس. 2. دوس على كل جملة واقرا الترجمة وشوف الكلمات الجديدة. 3. اسمع تاني وحل Fill blanks. 4. جرب Write. 5. شغل Be Sam ورد بصوتك."], ["Dialogue: voices and credits", "الحوار: الأصوات والرصيد", "With your ElevenLabs key the app tries to give each character a different voice. If the list does not load, paste a Voice ID on the card. Without a key, phone voices are used. New clips use credits, so start with one scene.", "مع مفتاح ElevenLabs التطبيق بيحاول يدي كل شخصية صوت مختلف. لو القايمة ما اتحملتش الصق Voice ID في الكارت. من غير مفتاح بيستخدم أصوات الموبايل. المقاطع الجديدة بتستهلك رصيد، فابدأ بمشهد واحد."], ["Dialogue: what is not saved", "الحوار: إيه اللي ما بيتحفظش", "Your voice is never recorded. Stars and typed text are cleared when the app reloads. Chosen voices and speed are saved on this device.", "صوتك ما بيتسجلش. النجوم واللي كتبته بيتمسحوا لما التطبيق يتحمل من جديد. الأصوات المختارة والسرعة بيتحفظوا على الجهاز."], ["Start in 3 steps", "ابدأ في 3 خطوات", "Open Settings, choose Mode and Level, then tap a PDF.", "افتح Settings، اختار الوضع والمستوى، وبعدين دوس على ملف."], ["A library that keeps growing", "مكتبة بتكبر على طول", "New PDFs can be added at any time. Each gets the next number (01, 02, 03 and onwards) and sentence numbers continue. Review, Search, Words and Due today include them automatically.", "تقدر تضيف ملفات جديدة في أي وقت. كل ملف بياخد الرقم اللي بعده (01 و02 و03 وهكذا)، وترقيم الجمل بيكمل، و Review والبحث و Words و Due today بيشملوه لوحدهم."], ["Levels", "المستويات", "Beginner removes short everyday words. Intermediate removes medium words. Advanced removes long, less common words. Choose 2, 3 or 4 blanks. Each round picks again.", "Beginner بيشيل كلمات قصيرة وسهلة. Intermediate كلمات متوسطة. Advanced كلمات طويلة وأقل شيوعًا. اختار 2 أو 3 أو 4 فراغات، وكل جولة بيختار من جديد."], ["Fill blanks", "املأ الفراغات", "Type the missing words and tap Check. Enter jumps to the next blank. Hint shows the first letter. Translate shows the Arabic. Capitals and punctuation are not mistakes.", "اكتب الكلمات الناقصة ودوس Check. زرار Enter بينقلك للفراغ اللي بعده. Hint بيوريك أول حرف، و Translate الترجمة. الحروف الكبيرة والترقيم مش غلط."], ["Dictation", "الإملاء", "Listen as many times as you like, then type the whole sentence. Missing and extra words are listed.", "اسمع أي عدد مرات واكتب الجملة كلها، وهتظهر لك الكلمات الناقصة والزيادة."], ["Mistakes and review", "الأخطاء والمراجعة", "Retry mistakes tests your wrong words plus new ones. A sentence you got wrong comes back in Due today after 1 day, then 3, 7, 14 and 30 days.", "Retry mistakes بيختبرك في الغلط ومعاه كلمات جديدة. الجملة اللي غلطت فيها بترجع في Due today بعد يوم، ثم 3 و7 و14 و30 يوم."], ["Voice and Fix voice", "الصوت وتصليحه", "With App voice on, a Fix voice button appears after a clip plays. Tap it if a word sounded wrong: a new, higher quality clip replaces it on this device. It uses ElevenLabs credits.", "لما App voice يكون شغال، بيظهر زرار Fix voice بعد تشغيل الصوت. لو كلمة طلعت غلط دوس عليه، وهيتعمل صوت جديد بجودة أعلى مكانه على الجهاز ده. ده بيستهلك من رصيد ElevenLabs."], ["Updates and Refresh", "التحديث", "The card at the top of the home screen shows the date and time of the last upload. The app checks when you come back to it. Refresh loads the newest version now. GitHub can take a few minutes to publish.", "فوق في الصفحة الرئيسية كارت فيه تاريخ ووقت آخر رفع. التطبيق بيتأكد لما ترجع له، و Refresh بيجيب أحدث نسخة فورًا. GitHub ممكن ياخد كام دقيقة عشان ينشر."], ["Phone and computer", "الموبايل والكمبيوتر", "iPhone: open in Safari, Share, Add to Home Screen. Computer: use the install icon in Chrome or Edge. Recordings work offline after the first play.", "على الآيفون: افتحه في Safari ثم Share ثم Add to Home Screen. على الكمبيوتر: دوس علامة التثبيت في Chrome أو Edge. التسجيلات بتشتغل من غير نت بعد أول تشغيل."]];
+const GUIDE_MORE = [["Dialogue: how to study one scene", "الحوار: إزاي تذاكر مشهد", "1. Press Play scene and just listen. 2. Tap each line, read the Arabic and check new words. 3. Listen again, then try Fill blanks. 4. Try Write. 5. Turn on Be Sam and answer aloud.", "1. دوس Play scene واسمع بس. 2. دوس على كل جملة واقرا الترجمة وشوف الكلمات الجديدة. 3. اسمع تاني وحل Fill blanks. 4. جرب Write. 5. شغل Be Sam ورد بصوتك."], ["Dialogue: voices and credits", "الحوار: الأصوات والرصيد", "With your ElevenLabs key the app tries to give each character a different voice. If the list does not load, paste a Voice ID on the card. Without a key, phone voices are used. New clips use credits, so start with one scene.", "مع مفتاح ElevenLabs التطبيق بيحاول يدي كل شخصية صوت مختلف. لو القايمة ما اتحملتش الصق Voice ID في الكارت. من غير مفتاح بيستخدم أصوات الموبايل. المقاطع الجديدة بتستهلك رصيد، فابدأ بمشهد واحد."], ["Dialogue: what is not saved", "الحوار: إيه اللي ما بيتحفظش", "Your voice is never recorded. Stars and typed text are cleared when the app reloads. Chosen voices and speed are saved on this device.", "صوتك ما بيتسجلش. النجوم واللي كتبته بيتمسحوا لما التطبيق يتحمل من جديد. الأصوات المختارة والسرعة بيتحفظوا على الجهاز."], ["Start in 3 steps", "ابدأ في 3 خطوات", "Open Settings, choose Mode and Level, then tap a PDF.", "افتح Settings، اختار الوضع والمستوى، وبعدين دوس على ملف."], ["A library that keeps growing", "مكتبة بتكبر على طول", "New PDFs can be added at any time. Each gets the next number (01, 02, 03 and onwards) and sentence numbers continue. Review, Search, Words and Due today include them automatically.", "تقدر تضيف ملفات جديدة في أي وقت. كل ملف بياخد الرقم اللي بعده (01 و02 و03 وهكذا)، وترقيم الجمل بيكمل، و Review والبحث و Words و Due today بيشملوه لوحدهم."], ["Levels", "المستويات", "Beginner removes short everyday words. Intermediate removes medium words. Advanced removes long, less common words. Choose 2, 3 or 4 blanks. Each round picks again.", "Beginner بيشيل كلمات قصيرة وسهلة. Intermediate كلمات متوسطة. Advanced كلمات طويلة وأقل شيوعًا. اختار 2 أو 3 أو 4 فراغات، وكل جولة بيختار من جديد."], ["Fill blanks", "املأ الفراغات", "Type the missing words and tap Check. Enter jumps to the next blank. Hint shows the first letter. Translate shows the Arabic. Capitals and punctuation are not mistakes.", "اكتب الكلمات الناقصة ودوس Check. زرار Enter بينقلك للفراغ اللي بعده. Hint بيوريك أول حرف، و Translate الترجمة. الحروف الكبيرة والترقيم مش غلط."], ["Dictation", "الإملاء", "Listen as many times as you like, then type the whole sentence. Missing and extra words are listed.", "اسمع أي عدد مرات واكتب الجملة كلها، وهتظهر لك الكلمات الناقصة والزيادة."], ["Mistakes and review", "الأخطاء والمراجعة", "Retry mistakes tests your wrong words plus new ones. A sentence you got wrong comes back in Due today after 1 day, then 3, 7, 14 and 30 days.", "Retry mistakes بيختبرك في الغلط ومعاه كلمات جديدة. الجملة اللي غلطت فيها بترجع في Due today بعد يوم، ثم 3 و7 و14 و30 يوم."], ["Voice and Fix voice", "الصوت وتصليحه", "With App voice on, a Fix voice button appears after a clip plays. Tap it if a word sounded wrong: a new, higher quality clip replaces it on this device. It uses ElevenLabs credits.", "لما App voice يكون شغال، بيظهر زرار Fix voice بعد تشغيل الصوت. لو كلمة طلعت غلط دوس عليه، وهيتعمل صوت جديد بجودة أعلى مكانه على الجهاز ده. ده بيستهلك من رصيد ElevenLabs."], ["Updates and Refresh", "التحديث", "The card at the top of the home screen shows the date and time of the last upload. The app checks when you come back to it. Refresh loads the newest version now. GitHub can take a few minutes to publish.", "فوق في الصفحة الرئيسية كارت فيه تاريخ ووقت آخر رفع. التطبيق بيتأكد لما ترجع له، و Refresh بيجيب أحدث نسخة فورًا. GitHub ممكن ياخد كام دقيقة عشان ينشر."], ["Phone and computer", "الموبايل والكمبيوتر", "iPhone: open in Safari, Share, Add to Home Screen. Computer: use the install icon in Chrome or Edge. After the first visit the app opens offline, and clips you already heard play offline too.", "على الآيفون: افتحه في Safari ثم Share ثم Add to Home Screen. على الكمبيوتر: دوس علامة التثبيت في Chrome أو Edge. بعد أول فتح التطبيق بيشتغل من غير نت، والمقاطع اللي سمعتها قبل كده بتشتغل كمان."]];
 function showGuide() {
   stopAudio();
   scrollTopApp();
@@ -2105,7 +2111,7 @@ function home() {
   active = false;
   stopAudio();
   scrollTopApp();
-  const n = dueList().length, acc = prog.total ? Math.round(prog.ok / prog.total * 100) : 0;
+  const n = dueList().length, acc = percent(prog.ok, prog.total);
   const draft = loadSession();
   const resumeHtml = draft ? `<div class="card resume-card"><div class="resume-title">Resume last quiz?</div><div class="muted">${esc(draft.baseLabel)} · Sentence ${(draft.idx || 0) + 1} of ${draft.quiz.length}</div><div class="row"><button class="main" id="resumeYes" type="button">Continue quiz</button><button class="sec" id="resumeNo" type="button">Dismiss</button></div></div>` : '';
   app.innerHTML = `${resumeHtml}<div class="stats"><span class="chip">🔥 Rounds <b>${prog.rounds}</b></span><span class="chip">🎯 Accuracy <b>${acc}%</b></span></div><div class="tiles"><button class="tile" id="review" type="button"><b>${emoLabel(EMOJI_ICONS.review, 'Review')}</b><span>Mix several PDFs</span></button><button class="tile alt" id="due" type="button"><b>${emoLabel(EMOJI_ICONS.due, 'Due today')}</b><span>${n} sentence${n === 1 ? '' : 's'} to review</span></button></div><div class="card"><div class="sechead"><button class="sec ico" id="arr" type="button" aria-label="Show or hide the list" aria-expanded="${listOpen}">${listOpen ? '▾' : '▸'}</button><h2>Your PDFs</h2><button class="sec ico" id="stg" type="button">${emoLabel(EMOJI_ICONS.search, 'Search')}</button></div><div id="sbox" style="display:${searchOpen ? 'block' : 'none'}"><input id="sq" class="field" type="search" placeholder="Search by file name…" value="${esc(searchQ)}" autocomplete="off"></div><div id="flist" style="display:${listOpen ? 'block' : 'none'}">${fileListHtml()}</div></div><div class="card"><div class="sechead" id="shead" style="cursor:pointer"><button class="sec ico" id="sarr" type="button" aria-label="Show or hide settings" aria-expanded="${settingsOpen}">${settingsOpen ? '▾' : '▸'}</button><h2>Settings</h2></div><div id="ssum" class="muted" style="margin-top:6px;display:${settingsOpen ? 'none' : 'block'}">${esc(settingsSummary())}</div><div id="sbody" style="display:${settingsOpen ? 'block' : 'none'}">${settingsHtml()}</div></div>`;
@@ -2521,12 +2527,12 @@ function result(pre) {
       else { q.bad.push(i); errs += `<div class="err mcard"><div class="muted">Sentence #${q.num}</div><div class="right">${esc(right)}</div><div class="wrong">${esc(mine || '(empty)')}</div><div class="muted ctx">${esc(q.full)}</div></div>`; }
     });
   });
-  const pct = total ? Math.round(ok / total * 100) : 0;
+  const pct = percent(ok, total);
   rounds.push({ mode: mode + ' · ' + (isDict ? 'Dictation' : cfg.mode), ok, total, pct });
   recordProgress(ok, total);
   const hasBad = quiz.some(q => q.bad && q.bad.length);
   const medal = pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : pct >= 40 ? '💪' : '🌱';
-  app.innerHTML = `<div class="card hero"><div class="medal" aria-hidden="true">${medal}</div><div class="sub">Your score</div><div class="ring" style="--p:${pct}"><span class="score">${ok} / ${total}</span></div><div class="sub pct">${pct}%</div><div class="actions"><button class="main" id="again" type="button">Retake quiz</button>${hasBad ? '<button class="sec" id="retry" type="button">Retry mistakes</button>' : ''}<button class="sec" id="newpdf" type="button">Choose another PDF</button></div></div><div class="card"><h2>${hasBad ? 'Mistakes' : 'No mistakes.'}</h2>${errs}</div><div class="card rounds"><h2>Rounds this session</h2>${rounds.map((r, i) => `<div><span>${i + 1}. ${esc(r.mode)}</span><span>${r.ok}/${r.total} (${r.pct}%)</span></div>`).join('')}</div>`;
+  app.innerHTML = `<div class="card hero"><div class="medal" aria-hidden="true">${medal}</div><div class="sub">Your score</div><div class="ring" style="--p:${pct}"><span class="score-box"><span class="score">${ok}</span><span class="score-of">out of ${total}</span></span></div><div class="sub pct">${pct}%</div><div class="actions"><button class="main" id="again" type="button">Retake quiz</button>${hasBad ? '<button class="sec" id="retry" type="button">Retry mistakes</button>' : ''}<button class="sec" id="newpdf" type="button">Choose another PDF</button></div></div><div class="card"><h2>${hasBad ? 'Mistakes' : 'No mistakes.'}</h2>${errs}</div><div class="card rounds"><h2>Rounds this session</h2>${rounds.map((r, i) => `<div><span>${i + 1}. ${esc(r.mode)}</span><span>${r.ok}/${r.total} (${r.pct}%)</span></div>`).join('')}</div>`;
   if (pct >= 80) { confetti(app.querySelector('.hero')); buzz([14, 30, 14, 30, 26]); }
   document.getElementById('again').onclick = () => startQuiz(sentences.map(s => ({ s, forced: [], dictOnly: isDict })), baseLabel);
   const rb = document.getElementById('retry');
