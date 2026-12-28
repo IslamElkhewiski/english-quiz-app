@@ -52,6 +52,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const wait = ms => new Promise(r => setTimeout(r, ms));
   async function hear(en, who, mine) {   // say one line; if the voice gets stuck (common on iPhone), restart it once, then move on
     const limit = 2500 + en.split(' ').length * 600 / (voiceCfg.rate || 1), synth = window.speechSynthesis;
+    await loadPub();
     for (let tries = 0; tries < 2 && run === mine; tries++) {
       try { speak(en, who); if (synth && synth.resume) synth.resume(); }
       catch (e) { note = '⚠️ ' + e.message; }
@@ -109,11 +110,37 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     const p = box && box.querySelector('.player .say'); if (p) p.textContent = note;
     phone(text, who);
   }
+  // Published dialogue voices (voice-dialog.json), loaded the first time the dialogue opens.
+  let pub = { cast: {}, clips: {} }, loading = null;
+  const loadPub = () => loading || (loading = fetch('voice-dialog.json')
+    .then(r => { if (r.ok) return r.json(); if (r.status !== 404) loading = null; return null; })
+    .then(d => { if (d && d.clips) pub = { cast: d.cast || {}, clips: d.clips }; })
+    .catch(() => { loading = null; }));
+  // What "Make voice file" must record: the voice of each character, then every line.
+  window.dialogVoiceJobs = async published => {
+    await autoCast();
+    const cast = {}, lines = new Map();
+    SETS.forEach(s => Object.values(s.data).forEach(lv => lv.turns.forEach(([name, [en]]) => {
+      const who = AS[name] || name;
+      cast[who] = picked()[who] || published[who] || auto[who] || elevenCfg().voice;
+      lines.set(who + '|' + voiceKey(en), { who, text: en });
+    })));
+    const tap = new Set();
+    lines.forEach(l => l.text.split(' ').forEach(w => {
+      const clean = w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '').toLowerCase().replace(/^[^a-z0-9\u00e0-\u00ff']+|[^a-z0-9\u00e0-\u00ff']+$/g, '');
+      if (clean) tap.add(WORD_SPOKEN_ALIAS[clean] || clean);
+    }));
+    return { cast, lines: [...lines.values()], words: [...tap] };
+  };
   function speak(text, who) {
     who = AS[who] || who;
-    const id = picked()[who] || auto[who];
-    if (id && elevenCfg().key) elevenSay(text, e => failed(e, text, who), id);
-    else if (hasAppVoice(text)) elevenSay(text, e => failed(e, text, who));
+    const key = elevenCfg().key, mine = picked()[who], theirs = pub.cast[who];
+    const id = mine || theirs || auto[who] || elevenCfg().voice;
+    // the published clip, unless this user chose another voice for this character
+    const shared = (!key || !mine || !theirs || mine === theirs) ? b64Blob(pub.clips[who + '|' + voiceKey(text)]) : null;
+    const fail = e => failed(e, text, who);
+    if (shared || (key && id)) elevenSay(text, fail, id, async () => (id && await localBlob(id, text)) || shared || elevenBlob(text, false, id));
+    else if (hasAppVoice(text)) elevenSay(text, fail);
     else phone(text, who);
   }
   const whoOf = node => node.closest('.turn').dataset.who;
@@ -144,7 +171,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     catch (e) { note = 'Could not load the list (' + e.message + '). Paste a Voice ID from ElevenLabs instead.'; }
     area.replaceChildren($('small', 'note', note));
     Object.keys(FACE).filter(w => !AS[w]).forEach(who => {
-      const id = picked()[who] || auto[who], cur = list.find(v => v.voice_id === id), hi = () => speak('Hi, I am ' + who + '.', who);
+      const id = picked()[who] || pub.cast[who] || auto[who], cur = list.find(v => v.voice_id === id), hi = () => speak('Hi, I am ' + who + '.', who);
       const card = $('div', 'char ' + who, $('div', 'face', FACE[who]), $('b', '', who));
       if (list.length) card.append(menu(cur ? cur.name : 'Choose voice', list.map(v => [v.name, head => { keep(who, v.voice_id); head.textContent = v.name + ' ▾'; hi(); }])));
       else { const x = $('input', ''); x.placeholder = 'Voice ID'; x.value = id || ''; x.onchange = () => { keep(who, x.value.trim()); hi(); }; card.append(x); }
@@ -325,7 +352,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const open = btn('💬 Dialogue', () => {
     box = $('div', document.documentElement.dataset.theme === 'dark' ? 'dk' : ''); box.id = 'dlg';
     ['touchstart', 'touchmove', 'wheel'].forEach(t => box.addEventListener(t, () => { touched = Date.now(); }, { passive: true }));
-    document.body.append(box); appRate = voiceCfg.rate; setRate(dlgRate()); draw(); autoCast();
+    document.body.append(box); appRate = voiceCfg.rate; setRate(dlgRate()); draw(); loadPub(); autoCast();
   }, 'sec ico');
   document.querySelector('.top-actions').prepend(open);
 })();

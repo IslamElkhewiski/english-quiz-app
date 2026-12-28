@@ -408,7 +408,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v64', APP_DATE = '28 Dec 2026';
+const APP_VERSION = 'v66', APP_DATE = '28 Dec 2026';
 const LIB_VERSION = 18;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
@@ -1230,46 +1230,74 @@ const ELEVEN_API = 'https://api.elevenlabs.io/v1/';
 function elevenCfg() { try { return JSON.parse(localStorage.getItem(ELEVEN_KEY)) || {}; } catch (e) { return {}; } }
 const elevenOn = () => { const c = elevenCfg(); return !!(c.key && c.voice); };
 /* Shared voice: voice-words.json (made with the owner's key) lets anyone hear the Words list in the same voice, with no key. */
-let sharedVoice = null;
+let sharedVoice = null, sharedOwner = '';   // the published clips, and the voice id they were made with
 const voiceKey = t => String(t).toLowerCase().replace(/\.+$/, '').trim();
 const phraseText = t => String(t || '').trim().replace(/\s*\/\s*/g, '. ');
 function loadSharedVoice() {
-  fetch('voice-words.json').then(r => (r.ok ? r.json() : null)).then(d => { if (d && d.clips) sharedVoice = d.clips; }).catch(() => { });
+  for (const f of ['voice-words.json', 'voice-tap.json']) {   // words and sentences + single dialogue words
+    fetch(f).then(r => (r.ok ? r.json() : null)).then(d => { if (d && d.clips) { sharedVoice = { ...sharedVoice, ...d.clips }; sharedOwner = d.voice || sharedOwner; } }).catch(() => { });
+  }
 }
 const hasAppVoice = t => elevenOn() || !!(sharedVoice && sharedVoice[voiceKey(t)]);
-function sharedBlob(text) {
-  const clip = sharedVoice && sharedVoice[voiceKey(text)];
+function b64Blob(clip) {
   if (!clip) return null;
   const bin = atob(clip), bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new Blob([bytes], { type: 'audio/mpeg' });
 }
-// Own key first; if it fails (offline, no credit), use the shared voice file.
-async function voiceBlob(text) {
-  if (elevenOn()) {
-    try { return await elevenBlob(text); } catch (e) { const b = sharedBlob(text); if (b) return b; throw e; }
-  }
-  return sharedBlob(text);
+const blob64 = blob => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(blob); });
+const sharedBlob = text => b64Blob(sharedVoice && sharedVoice[voiceKey(text)]);
+// A clip already saved on this device for this voice (never costs credit).
+async function localBlob(voice, text) {
+  try { const hit = await (await caches.open(ELEVEN_CACHE)).match('https://tts.local/' + voice + '/' + encodeURIComponent(text)); return hit ? await hit.blob() : null; } catch (e) { return null; }
 }
+// Order: saved on this device (includes Fix voice), then the published file, then ElevenLabs.
+// A user who chose a different voice from the published one hears their own voice.
+async function voiceBlob(text) {
+  const c = elevenCfg(), shared = sharedBlob(text);
+  if (!elevenOn()) return shared;
+  const local = await localBlob(c.voice, text);
+  if (local) return local;
+  if (shared && (!sharedOwner || sharedOwner === c.voice)) return shared;
+  try { return await elevenBlob(text); } catch (e) { if (shared) return shared; throw e; }
+}
+// Builds voice-words.json (Words list + sentences) and voice-dialog.json (every dialogue line, in its character's voice).
+// Published clips are reused, so only new or changed items cost credit. If ElevenLabs stops (no credit, offline),
+// both files are still returned with everything done so far.
 async function makeVoiceFile(progress, alive) {
-  const spokenSentences = LIBRARY.flatMap(e => e.sentences.map(s => s.t));
-  const texts = [...new Set(Object.values(WORDS).map(w => phraseText(w[0])).concat(spokenSentences))], clips = {};
-  // Clips already in the published voice-words.json are reused, so a reinstalled app is not charged for them again.
-  let old = {};
-  try { const r = await fetch('voice-words.json', { cache: 'no-store' }); if (r.ok) old = (await r.json()).clips || {}; } catch (e) { }
-  for (let i = 0; i < texts.length; i++) {
+  const mine = elevenCfg().voice;
+  const readJson = async f => { try { const r = await fetch(f, { cache: 'no-store' }); return r.ok ? await r.json() : {}; } catch (e) { return {}; } };
+  const oldW = await readJson('voice-words.json'), oldD = await readJson('voice-dialog.json'), oldT = await readJson('voice-tap.json');
+  const spoken = LIBRARY.flatMap(e => e.sentences.map(s => s.t));
+  const texts = [...new Set(Object.values(WORDS).map(w => phraseText(w[0])).concat(spoken))];
+  const { cast, lines, words } = await window.dialogVoiceJobs(oldD.cast || {});
+  const sameVoice = !oldW.voice || oldW.voice === mine;
+  const jobs = texts.map(t => ({ out: 'w', key: voiceKey(t), text: t, voice: mine, old: sameVoice ? (oldW.clips || {})[voiceKey(t)] : null }))
+    .concat(lines.map(l => ({ out: 'd', key: l.who + '|' + voiceKey(l.text), text: l.text, voice: cast[l.who], old: (oldD.cast || {})[l.who] === cast[l.who] ? (oldD.clips || {})[l.who + '|' + voiceKey(l.text)] : null })));
+  // single words of the dialogues: only the ones not already in the Words list file
+  const have = new Set(jobs.filter(j => j.out === 'w').map(j => j.key)), sameTap = !oldT.voice || oldT.voice === mine;
+  words.filter(t => !have.has(voiceKey(t))).forEach(t => jobs.push({ out: 't', key: voiceKey(t), text: t, voice: mine, old: sameTap ? (oldT.clips || {})[voiceKey(t)] : null }));
+  const clips = { w: {}, d: {}, t: {} };
+  let stopped = '';
+  for (let i = 0; i < jobs.length; i++) {
+    const j = jobs[i];
     if (!alive()) return null;
-    progress(i + 1, texts.length);
-    const k = voiceKey(texts[i]);
-    if (old[k]) {   // a newer clip saved on this device (e.g. after Fix voice) wins over the published one
-      let local = null;
-      try { local = await (await caches.open(ELEVEN_CACHE)).match('https://tts.local/' + elevenCfg().voice + '/' + encodeURIComponent(texts[i])); } catch (e) { }
-      if (!local) { clips[k] = old[k]; continue; }
+    progress(i + 1, jobs.length);
+    const local = await localBlob(j.voice, j.text);   // a newer clip on this device (e.g. after Fix voice) wins
+    if (local) clips[j.out][j.key] = await blob64(local);
+    else if (j.old) clips[j.out][j.key] = j.old;
+    else if (!stopped) {
+      try { clips[j.out][j.key] = await blob64(await elevenBlob(j.text, false, j.voice)); }
+      catch (e) { stopped = e.message; }
     }
-    const blob = await elevenBlob(texts[i]);   // already saved words are not charged again
-    clips[voiceKey(texts[i])] = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(blob); });
   }
-  return new File([JSON.stringify({ by: 'ElevenLabs', clips })], 'voice-words.json', { type: 'application/json' });
+  const file = (name, data) => new File([JSON.stringify(data)], name, { type: 'application/json' });
+  return {
+    words: file('voice-words.json', { by: 'ElevenLabs', voice: mine, clips: clips.w }),
+    dialog: file('voice-dialog.json', { by: 'ElevenLabs', cast, clips: clips.d }),
+    tap: file('voice-tap.json', { by: 'ElevenLabs', voice: mine, clips: clips.t }),
+    done: Object.keys(clips.w).length + Object.keys(clips.d).length + Object.keys(clips.t).length, total: jobs.length, stopped
+  };
 }
 // Phones and tablets: the share sheet. Computers: a normal download.
 function downloadFile(file) {
@@ -1311,11 +1339,11 @@ async function elevenBlob(text, redo, vid) {
   return blob;
 }
 let elevenUrl = null;
-function elevenSay(text, fallback, vid) {
+function elevenSay(text, fallback, vid, get) {
   stopAudio();
   const tok = audioTok;
-  if (vid || elevenOn()) { lastVoice = text; lastVid = vid || ''; }
-  return (vid ? elevenBlob(text, false, vid) : voiceBlob(text)).then(blob => {
+  if (elevenCfg().key && (vid || elevenOn())) { lastVoice = text; lastVid = vid || ''; }
+  return (get ? get() : vid ? elevenBlob(text, false, vid) : voiceBlob(text)).then(blob => {
     if (tok !== audioTok) return;
     const a = getAu();
     if (elevenUrl) URL.revokeObjectURL(elevenUrl);
@@ -1361,7 +1389,7 @@ function showVoiceSetup() {
   stopAudio();
   scrollTopApp();
   const c = elevenCfg();
-  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words and sentences are spoken with your ElevenLabs voice. The key stays on this device only.</p><div id="eguide"></div><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p><h2 style="margin:18px 0 6px">Share my voice</h2><p class="muted" style="margin:0 0 10px">Makes one file with the Words list, and all sentences, in your voice. Upload it next to app.js so everyone hears it. Voice by ElevenLabs (elevenlabs.io).</p><div class="actions"><button class="main" id="emake" type="button">Make voice file</button><button class="sec" id="esave" type="button" style="display:none">Save voice-words.json</button></div><p class="muted" id="emsg2" role="status"></p></div>`;
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words and sentences are spoken with your ElevenLabs voice. The key stays on this device only.</p><div id="eguide"></div><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p><h2 style="margin:18px 0 6px">Share my voice</h2><p class="muted" style="margin:0 0 10px">Makes three files: the words and sentences, the dialogues with each character’s voice, and the single dialogue words. Upload all three next to app.js so every device hears the same voices, with no key. Voice by ElevenLabs (elevenlabs.io).</p><div class="actions"><button class="main" id="emake" type="button">Make voice file</button><button class="sec" id="esave" type="button" style="display:none">Save voice-words.json</button><button class="sec" id="esaved" type="button" style="display:none">Save voice-dialog.json</button><button class="sec" id="esavet" type="button" style="display:none">Save voice-tap.json</button></div><p class="muted" id="emsg2" role="status"></p></div>`;
   const $ = id => document.getElementById(id), msg = t => { $('emsg').textContent = t; };
   const save = () => {
     const o = $('evoice').selectedOptions[0];
@@ -1398,11 +1426,15 @@ function showVoiceSetup() {
     if (!elevenOn()) { out.textContent = 'Load voices and choose one first.'; return; }
     btn.disabled = true;
     try {
-      const file = await makeVoiceFile((i, n) => { out.textContent = 'Item ' + i + ' of ' + n; }, () => btn.isConnected);
-      if (!file) return;
-      out.textContent = 'Ready. Tap Save.';
-      $('esave').style.display = '';
-      $('esave').onclick = () => saveVoiceFile(file, t => { out.textContent = t; });
+      const made = await makeVoiceFile((i, n) => { out.textContent = 'Item ' + i + ' of ' + n; }, () => btn.isConnected);
+      if (!made) return;
+      out.textContent = made.stopped
+        ? 'Stopped at ' + made.done + ' of ' + made.total + ' (' + made.stopped + '). Save and upload all three files, then make again later to finish.'
+        : 'Ready. Save the three files and upload them.';
+      for (const [id, file] of [['esave', made.words], ['esaved', made.dialog], ['esavet', made.tap]]) {
+        $(id).style.display = '';
+        $(id).onclick = () => saveVoiceFile(file, t => { out.textContent = t; });
+      }
     } catch (e) { out.textContent = 'Stopped. ' + e.message + '. Tap Make again to continue.'; }
     btn.disabled = false;
   };
@@ -1985,7 +2017,7 @@ function showGuide() {
     [255, "⚙️", "Settings", "Tap the arrow to open it. Choose the number of sentences, words removed, level, mode and look.", "دوس على السهم تفتحها. اختار عدد الجمل والكلمات المشالة والمستوى والوضع والشكل."],
     [310, "🗣️", "Voice", "Pick a phone voice. This list is hidden while App voice is on.", "اختار صوت من أصوات الموبايل. القايمة دي بتختفي لما App voice يكون شغال."],
     [265, "🎙️", "App voice", "Use your own ElevenLabs key for a natural voice. Open it from Settings for the full steps.", "استخدم مفتاح ElevenLabs بتاعك عشان صوت طبيعي. افتحها من Settings وهتلاقي الخطوات كاملة."],
-    [190, "📤", "Share my voice", "Inside App voice: make the voice file and upload it, so everyone hears the words and sentences in your voice. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملف الصوت وارفعه، والكل هيسمع الكلمات والجمل بصوتك. الصوت من ElevenLabs (elevenlabs.io)."],
+    [190, "📤", "Share my voice", "Inside App voice: make the voice files and upload all three, so everyone hears the words, sentences and dialogues in the same voices. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملفات الصوت الثلاثة وارفعهم، والكل هيسمع الكلمات والجمل والديالوج بنفس الأصوات. الصوت من ElevenLabs (elevenlabs.io)."],
     [100, "🆕", "Update", "At the top of the home screen: last update time and an Update button.", "فوق في الصفحة الرئيسية: وقت آخر تحديث وزرار Update."],
   ];
   const dtiles = [
