@@ -377,11 +377,38 @@ const LIBRARY = [
       { n: 259, t: "Don't forget to drop in your voucher code right at checkout." },
       { n: 260, t: "Go ahead and put our name on the waitlist for a patio table." }
     ]
+  },
+  {
+    name: "27 · Day 12 – Dining, Retail & Personal Services – Part 2 (261–270)",
+    tr: [
+      "تقدروا تقسموا طبق واحد هنا عادي عشان كمية الوجبة كبيرة جداً.",
+      "اطلب منهم يحطوا التتبيلة على جنب لو مبتحبش الأكل حراق أوي.",
+      "خد شوية مناديل وصوصات زيادة من عند مكان استلام الطلبات.",
+      "سؤال سريع: هو عرض الغداء بيجي معاه مشروب ولا لأ؟",
+      "خلينا نتقابل في الكافيه والمطعم الصغير اللي جنب الشارع الرئيسي.",
+      "خلي بالك، مندوب التوصيل ساب الطرد بتاعك عند غرفة البريد.",
+      "سيبه بدري بس، عادةً بيسلموا طلبات الدراي كلين تاني يوم على طول.",
+      "اتأكد إنك محطيتش البالطو ده في الغسالة، ده لازم يتغسل دراي كلين.",
+      "الترزي خلص تقصير طرف البنطلون في ميعاده بالظبط قبل الويك إند.",
+      "وفر نفسك، مينفعش تفاصل في الأسعار جوه المحلات والسلاسل الكبيرة."
+    ],
+    sentences: [
+      { n: 261, t: "You can totally split a plate here because the portion sizes are huge." },
+      { n: 262, t: "Ask them to keep the seasoning on the side if you don't like it too spicy." },
+      { n: 263, t: "Grab some extra napkins and condiments over by the pickup station." },
+      { n: 264, t: "Quick question—does the lunch combo already come with a beverage?" },
+      { n: 265, t: "Let's meet up at that little bistro right off the main avenue." },
+      { n: 266, t: "Heads up, the courier dropped your package off right by the mailroom." },
+      { n: 267, t: "Just drop it off early—their dry cleaning turnaround is usually one day." },
+      { n: 268, t: "Make sure you don't throw that coat in the washer—it needs to be dry-cleaned." },
+      { n: 269, t: "The tailor knocked out the hem alteration right on time for the weekend." },
+      { n: 270, t: "Save your breath—you can't haggle over prices at big chain stores." }
+    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v62', APP_DATE = '28 Dec 2026';
+const APP_VERSION = 'v63', APP_DATE = '28 Dec 2026';
 (function () {
   const p = document.querySelector('.brand p');
   if (!p || !p.parentElement) return;
@@ -390,7 +417,7 @@ const APP_VERSION = 'v62', APP_DATE = '28 Dec 2026';
   b.style.cssText = 'display:block;font-weight:700;font-size:11px;opacity:.8';
   p.parentElement.append(b);
 })();
-const LIB_VERSION = 17;
+const LIB_VERSION = 18;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -654,7 +681,17 @@ const WORDS = {
   257: ["Clearance", "تصفية / تخفيض نهائي"],
   258: ["Exchange", "استبدال"],
   259: ["Voucher", "قسيمة / كوبون"],
-  260: ["Waitlist", "قائمة الانتظار"]
+  260: ["Waitlist", "قائمة الانتظار"],
+  261: ["Portion", "حصة / كمية الوجبة"],
+  262: ["Seasoning", "تتبيلة / بهارات"],
+  263: ["Condiments", "صلصات وتوابل مرافقة"],
+  264: ["Beverage", "مشروب"],
+  265: ["Bistro", "مقهى ومطعم صغير"],
+  266: ["Courier", "مندوب توصيل"],
+  267: ["Turnaround", "مدة الإنجاز / التسليم"],
+  268: ["Dry-clean", "تنظيف جاف"],
+  269: ["Alteration", "تعديل / تقصير ملابس"],
+  270: ["Haggle", "مساومة / فصال"]
 };
 
 function validateLibrary() {
@@ -867,7 +904,8 @@ const WORD_DICT = {
   hi: 'أهلًا / سلام', neighbor: 'جار', brought: 'جاب / دخّل', recycling: 'إعادة تدوير', bin: 'سلة / صندوق زبالة', curb: 'رصيف الشارع', seven: 'سبعة', sidewalk: 'ممر المشاة', bikes: 'عجل / دراجات', scooters: 'اسكوترات', crosswalk: 'ممر عبور المشاة', step: 'يخطو / ينزل', cross: 'متقاطع / يعبر', find: 'يلاقي / يجد', easily: 'بسهولة', tower: 'برج', landmark: 'معلم بارز / علامة مميزة', queue: 'طابور انتظار', outside: 'برّه / خارج', longer: 'أطول', spare: 'احتياطي', lobby: 'ردهة المدخل / اللوبي', elevator: 'أسانسير / مصعد', third: 'التالت / الثالث', floor: 'دور / أرضية',
   // PDF 25
   stairwell: 'درج الطوارئ', power: 'كهرباء / طاقة', ever: 'أبدًا / في أي وقت', renewal: 'تجديد', tenant: 'مستأجر', lock: 'قفل / يقفل', security: 'تأمين / أمان', until: 'لحد ما / حتى', included: 'شامل / متضمّن', utility: 'مرفق خدمي (كهرباء / ماء)', outage: 'انقطاع الخدمة', three: 'تلاتة', yourself: 'نفسك', wifi: 'واي فاي', super: 'جدًا / أوي', erratic: 'متقلب / مش مستقر', workload: 'حجم العمل', doubles: 'بيتضاعف', end: 'آخر / نهاية',
-  heads: 'رؤوس', allow: 'يسمح', substitutions: 'بدائل في الطلبات', special: 'عرض خاص / مميز', noon: 'الظهر', another: 'تاني / أخرى', refills: 'إعادة تعبئة', complimentary: 'مجاني / مقدم من المكان', counter: 'الكاونتر', gratuity: 'إكرامية / بقشيش', already: 'بالفعل', groups: 'مجموعات', itemized: 'مفصل بالبنود', surcharge: 'رسوم إضافية', orders: 'طلبات', bucks: 'دولارات (عامية)', tuesday: 'يوم التلات', restock: 'إعادة توفير البضاعة', shelves: 'رفوف', scored: 'لقط / جاب بسعر حلو', nice: 'حلو / جميل', jacket: 'جاكيت', clearance: 'تصفية / تخفيض نهائي', half: 'نص', exchange: 'استبدال', days: 'أيام', voucher: 'قسيمة / كوبون', name: 'اسم', waitlist: 'قائمة الانتظار', patio: 'قعدة بره / فناء', table: 'ترابيزة'
+  heads: 'رؤوس', allow: 'يسمح', substitutions: 'بدائل في الطلبات', special: 'عرض خاص / مميز', noon: 'الظهر', another: 'تاني / أخرى', refills: 'إعادة تعبئة', complimentary: 'مجاني / مقدم من المكان', counter: 'الكاونتر', gratuity: 'إكرامية / بقشيش', already: 'بالفعل', groups: 'مجموعات', itemized: 'مفصل بالبنود', surcharge: 'رسوم إضافية', orders: 'طلبات', bucks: 'دولارات (عامية)', tuesday: 'يوم التلات', restock: 'إعادة توفير البضاعة', shelves: 'رفوف', scored: 'لقط / جاب بسعر حلو', nice: 'حلو / جميل', jacket: 'جاكيت', clearance: 'تصفية / تخفيض نهائي', half: 'نص', exchange: 'استبدال', days: 'أيام', voucher: 'قسيمة / كوبون', name: 'اسم', waitlist: 'قائمة الانتظار', patio: 'قعدة بره / فناء', table: 'ترابيزة',
+  totally: 'تمامًا / عادي خالص', split: 'يقسم', plate: 'طبق', portion: 'حصة / كمية الوجبة', sizes: 'أحجام / مقاسات', huge: 'ضخم / كبير أوي', seasoning: 'تتبيلة / بهارات', side: 'جنب', too: 'زيادة عن اللزوم', spicy: 'حراق / مشطشط', napkins: 'مناديل', condiments: 'صلصات وتوابل مرافقة', question: 'سؤال', combo: 'وجبة كومبو / عرض', beverage: 'مشروب', bistro: 'مقهى ومطعم صغير', avenue: 'شارع رئيسي / جادة', courier: 'مندوب توصيل', dropped: 'ساب / نزل', mailroom: 'غرفة البريد', dry: 'جاف', cleaning: 'تنظيف', turnaround: 'مدة الإنجاز / التسليم', throw: 'يرمي / يحط', coat: 'بالطو / معطف', washer: 'غسالة', needs: 'بيحتاج', cleaned: 'يتنضف', tailor: 'ترزي', knocked: 'خلص / أنجز', hem: 'طرف / تَنية البنطلون', alteration: 'تعديل / تقصير ملابس', breath: 'نَفَس', haggle: 'مساومة / فصال', prices: 'أسعار', chain: 'سلسلة محلات', stores: 'محلات'
 };
 
 const WORD_STEMS = {
@@ -980,7 +1018,14 @@ const CONTEXT_WORD_DICT = {
   254: { ahead: '(go ahead = اتفضل / قبل ما)' },
   255: { watch: '(watch out = خد بالك)', out: '(watch out = خد بالك)', under: 'أقل من' },
   259: { drop: '(drop in = حط / أدخل)' },
-  260: { ahead: '(go ahead = اتفضل / روح)' }
+  260: { ahead: '(go ahead = اتفضل / روح)' },
+  262: { side: '(on the side = على جنب)' },
+  265: { meet: '(meet up = نتقابل)', off: '(right off = متفرع من / جنب)' },
+  266: { heads: '(heads up = خلي بالك / تنبيه)', dropped: '(dropped off = ساب / وصل)', off: '(dropped off = ساب / وصل)' },
+  267: { drop: '(drop off = سيبه / سلمه)', off: '(drop off = سيبه / سلمه)' },
+  268: { dry: '(dry-cleaned = يتغسل دراي كلين)', cleaned: '(dry-cleaned = يتغسل دراي كلين)' },
+  269: { knocked: '(knocked out = خلص بسرعة)', out: '(knocked out = خلص بسرعة)' },
+  270: { save: '(save your breath = وفر نفسك / متتعبش نفسك)', over: 'على / بخصوص' }
 };
 
 const WORD_SPOKEN_ALIAS = {
