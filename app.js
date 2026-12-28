@@ -322,11 +322,25 @@ const LIBRARY = [
       { n: 229, t: "The ETA for your next drop-off is right around 8:30 AM." },
       { n: 230, t: "Remember to sync your app data regularly so everything stays up to date." }
     ]
+  },
+  {
+    name: '24 · Day 11 – Housing, Streets & Daily Errands – Part 1 (231–240)', tr: ["سلم على جارك، هو اللي دخل الطرود بتاعتك وإنت بره.", "اتأكد إنك طلعت سلة إعادة التدوير على رصيف الشارع قبل الساعة 7.", "خلي دايمًا ممر المشاة فاضي من العجل والاسكوترات عشان الناس تعرف تمشي.", "استنى إشارة المشاة عند ممر العبور قبل ما تنزل الشارع.", "ابعتلي بس أقرب شارع متقاطع عشان ألاقي مكانك بسهولة.", "خلي البرج الكبير ده علامة مميزة عشان متفوتش اللفة.", "لازم أخلص كام مشوار سريع قبل العشا النهارده.", "روح اقف في الطابور بره مكتب البريد قبل ما يطول أكتر.", "سيب دايمًا المفتاح الاحتياطي في الاستقبال اللي في اللوبي.", "خلي بالك، الأسانسير عطلان في الدور التالت النهارده."], sentences: [
+      { n: 231, t: "Say hi to your neighbor—they brought your packages in while you were out." },
+      { n: 232, t: "Make sure you roll the recycling bin out to the curb before seven." },
+      { n: 233, t: "Always keep the sidewalk clear of bikes and scooters so people can walk." },
+      { n: 234, t: "Wait for the walk sign at the crosswalk before you step into the street." },
+      { n: 235, t: "Just text me the nearest cross street so I can find your spot easily." },
+      { n: 236, t: "Use that big tower as a landmark so you don't miss the turn." },
+      { n: 237, t: "I gotta run a couple of quick errands before dinner tonight." },
+      { n: 238, t: "Go ahead and hop in the queue outside the post office before it gets longer." },
+      { n: 239, t: "Always leave your spare key with the front desk in the lobby." },
+      { n: 240, t: "Heads up, the elevator is out of service on the third floor today." }
+    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v59', APP_DATE = '26 Dec 2026';
+const APP_VERSION = 'v60', APP_DATE = '28 Dec 2026';
 (function () {
   const p = document.querySelector('.brand p');
   if (!p || !p.parentElement) return;
@@ -335,7 +349,7 @@ const APP_VERSION = 'v59', APP_DATE = '26 Dec 2026';
   b.style.cssText = 'display:block;font-weight:700;font-size:11px;opacity:.8';
   p.parentElement.append(b);
 })();
-const LIB_VERSION = 14;
+const LIB_VERSION = 15;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -569,7 +583,17 @@ const WORDS = {
   227: ["Log out", "تسجيل الخروج"],
   228: ["GPS", "نظام تحديد المواقع"],
   229: ["ETA (Estimated Time of Arrival)", "الوقت المتوقع للوصول"],
-  230: ["Sync", "مزامنة البيانات"]
+  230: ["Sync", "مزامنة البيانات"],
+  231: ["Neighbor", "جار"],
+  232: ["Curb", "رصيف الشارع"],
+  233: ["Sidewalk", "ممر المشاة"],
+  234: ["Crosswalk", "ممر عبور المشاة"],
+  235: ["Cross street", "الشارع المتقاطع"],
+  236: ["Landmark", "معلم بارز"],
+  237: ["Errand", "مشوار / مهمة سريعة"],
+  238: ["Queue", "طابور انتظار"],
+  239: ["Lobby", "ردهة المدخل / اللوبي"],
+  240: ["Elevator", "مصعد / أسانسير"]
 };
 
 function validateLibrary() {
@@ -777,7 +801,9 @@ const WORD_DICT = {
   // PDF 14–15
   regular: 'منتظم / دوري', smoothly: 'بسلاسة', pass: 'يعدّي / ينجح في', inspection: 'فحص', mechanics: 'ميكانيكية', engine: 'موتور', repair: 'تصليح', under: 'أقل من / تحت', kit: 'شنطة عدة', trunk: 'شنطة العربية', something: 'حاجة', caution: 'حذر', wet: 'مبلول', slick: 'زلق', hazards: 'مخاطر', deep: 'عميق', potholes: 'حفر في الطريق', damage: 'يبوظ / تلف', tires: 'كاوتش', detour: 'تحويلة', area: 'منطقة', heavy: 'تقيل / شديد', pushed: 'زق / أخّر', thirty: 'تلاتين', roll: 'يتحرك بالعربية', intersection: 'تقاطع', speed: 'سرعة', residential: 'سكني', fuel: 'بنزين / وقود', roadside: 'على جنب الطريق', breakdown: 'عطل مفاجئ', city: 'المدينة', arranged: 'رتّب', towing: 'سحب العربية', zone: 'منطقة', copy: 'نسخة', auto: 'خاص بالعربيات', file: 'يقدّم (طلب رسمي)', claim: 'مطالبة', clear: 'واضح', visible: 'ظاهر', report: 'يبلّغ', minor: 'بسيط', local: 'محلي', law: 'القانون', enforcement: 'تنفيذ', passenger: 'راكب', seatbelt: 'حزام الأمان', fastest: 'أسرع', distance: 'مسافة',
   // PDFs 16-23
-  monday: 'يوم الاثنين', review: 'يراجع', details: 'تفاصيل', form: 'استمارة', request: 'يطلب', turn: 'يسلّم / يلف', yet: 'لسه', complete: 'يكمل', fields: 'خانات', website: 'موقع إلكتروني', provide: 'يقدم', photo: 'صورة', manage: 'يدير / يعرف ينظم', stressed: 'متضغط', practicing: 'التمرين', improve: 'يحسن', english: 'الإنجليزي', sat: 'قعدنا', together: 'سوا', resolve: 'يحل', fast: 'بسرعة / سريع', forget: 'ينسى', submit: 'يقدم / يرفع', weekly: 'أسبوعي', friday: 'يوم الجمعة', afternoon: 'بعد الضهر', arrange: 'يرتب', chat: 'دردشة / كلام', support: 'الدعم', maintain: 'يصون / يحافظ على', deal: 'يتعامل مع', team: 'فريق', happy: 'مبسوط / يسعده', assist: 'يساعد', whenever: 'في أي وقت', process: 'يعتمد / يخلص المعاملة', within: 'خلال', please: 'من فضلك', notify: 'يبلغ', behind: 'متأخر / ورا', obtain: 'يحصل على', prepare: 'يجهز', paperwork: 'أوراق', select: 'يختار', menu: 'قائمة', remember: 'افتكر', new: 'جديد', branch: 'فرع', mobile: 'موبايل', cover: 'يغطي', teller: 'موظف الشباك', withdrawal: 'سحب فلوس', innetwork: 'تابع للشبكة', download: 'ينزّل', records: 'سجلات', information: 'معلومات', secretary: 'سكرتير', setting: 'بتجهز / بتفتح', vendors: 'موردين', operating: 'تشتغل / تبدأ النشاط', anything: 'أي حاجة', fill: 'املأ', application: 'استمارة تقديم', approved: 'يتوافق عليه', faster: 'أسرع', verification: 'إثبات / تأكيد', record: 'سجل', throughout: 'طول', year: 'سنة', vehicle: 'عربية', authorization: 'تفويض', grant: 'يمنح / يدي', access: 'صلاحية الوصول / دخول', compliance: 'التزام بالقوانين', sort: 'يحل / يظبط', escalate: 'يصعّد', ticket: 'تذكرة بلاغ', senior: 'أعلى / أقدم', resolution: 'حل', during: 'أثناء', agent: 'موظف الخدمة', answered: 'رد على', questions: 'أسئلة', careful: 'حريص / خلي بالك', loading: 'بتحمّل', house: 'البيت / المكان', barcode: 'باركود', fourhour: 'أربع ساعات', caused: 'سبّب', short: 'قصير / بسيط', second: 'تاني', attempt: 'محاولة', locked: 'مقفول', type: 'اكتب', apartment: 'شقة / عمارة', nothing: 'ولا حاجة', appeal: 'اعتراض', think: 'يفتكر / شايف', penalty: 'مخالفة / جزاء', fair: 'عادل', latest: 'آخر / أحدث', version: 'نسخة', notifications: 'إشعارات', switch: 'غيّر / حوّل', settings: 'إعدادات', accuracy: 'دقة', builtin: 'مدمج في التطبيق', navigation: 'الملاحة', steer: 'تبعد عن', ten: 'عشرة', internet: 'إنترنت', connection: 'اتصال', offline: 'من غير نت', signal: 'إشارة', might: 'ممكن', weak: 'ضعيف', inside: 'جوه', garage: 'جراج', eye: 'عين', battery: 'بطارية', portable: 'متنقل', charger: 'شاحن', backup: 'احتياطي', ahead: 'قدام / اتفضل', approve: 'يوافق', terms: 'شروط', decline: 'يرفض', offer: 'عرض', strong: 'قوي', password: 'كلمة السر', username: 'اسم المستخدم', log: 'يسجل (دخول / خروج)', using: 'استخدام', shared: 'مشترك', device: 'جهاز', turned: 'متشغل', eta: 'الوقت المتوقع للوصول', sync: 'يعمل مزامنة', data: 'بيانات', regularly: 'بانتظام'
+  monday: 'يوم الاثنين', review: 'يراجع', details: 'تفاصيل', form: 'استمارة', request: 'يطلب', turn: 'يسلّم / يلف', yet: 'لسه', complete: 'يكمل', fields: 'خانات', website: 'موقع إلكتروني', provide: 'يقدم', photo: 'صورة', manage: 'يدير / يعرف ينظم', stressed: 'متضغط', practicing: 'التمرين', improve: 'يحسن', english: 'الإنجليزي', sat: 'قعدنا', together: 'سوا', resolve: 'يحل', fast: 'بسرعة / سريع', forget: 'ينسى', submit: 'يقدم / يرفع', weekly: 'أسبوعي', friday: 'يوم الجمعة', afternoon: 'بعد الضهر', arrange: 'يرتب', chat: 'دردشة / كلام', support: 'الدعم', maintain: 'يصون / يحافظ على', deal: 'يتعامل مع', team: 'فريق', happy: 'مبسوط / يسعده', assist: 'يساعد', whenever: 'في أي وقت', process: 'يعتمد / يخلص المعاملة', within: 'خلال', please: 'من فضلك', notify: 'يبلغ', behind: 'متأخر / ورا', obtain: 'يحصل على', prepare: 'يجهز', paperwork: 'أوراق', select: 'يختار', menu: 'قائمة', remember: 'افتكر', new: 'جديد', branch: 'فرع', mobile: 'موبايل', cover: 'يغطي', teller: 'موظف الشباك', withdrawal: 'سحب فلوس', innetwork: 'تابع للشبكة', download: 'ينزّل', records: 'سجلات', information: 'معلومات', secretary: 'سكرتير', setting: 'بتجهز / بتفتح', vendors: 'موردين', operating: 'تشتغل / تبدأ النشاط', anything: 'أي حاجة', fill: 'املأ', application: 'استمارة تقديم', approved: 'يتوافق عليه', faster: 'أسرع', verification: 'إثبات / تأكيد', record: 'سجل', throughout: 'طول', year: 'سنة', vehicle: 'عربية', authorization: 'تفويض', grant: 'يمنح / يدي', access: 'صلاحية الوصول / دخول', compliance: 'التزام بالقوانين', sort: 'يحل / يظبط', escalate: 'يصعّد', ticket: 'تذكرة بلاغ', senior: 'أعلى / أقدم', resolution: 'حل', during: 'أثناء', agent: 'موظف الخدمة', answered: 'رد على', questions: 'أسئلة', careful: 'حريص / خلي بالك', loading: 'بتحمّل', house: 'البيت / المكان', barcode: 'باركود', fourhour: 'أربع ساعات', caused: 'سبّب', short: 'قصير / بسيط', second: 'تاني', attempt: 'محاولة', locked: 'مقفول', type: 'اكتب', apartment: 'شقة / عمارة', nothing: 'ولا حاجة', appeal: 'اعتراض', think: 'يفتكر / شايف', penalty: 'مخالفة / جزاء', fair: 'عادل', latest: 'آخر / أحدث', version: 'نسخة', notifications: 'إشعارات', switch: 'غيّر / حوّل', settings: 'إعدادات', accuracy: 'دقة', builtin: 'مدمج في التطبيق', navigation: 'الملاحة', steer: 'تبعد عن', ten: 'عشرة', internet: 'إنترنت', connection: 'اتصال', offline: 'من غير نت', signal: 'إشارة', might: 'ممكن', weak: 'ضعيف', inside: 'جوه', garage: 'جراج', eye: 'عين', battery: 'بطارية', portable: 'متنقل', charger: 'شاحن', backup: 'احتياطي', ahead: 'قدام / اتفضل', approve: 'يوافق', terms: 'شروط', decline: 'يرفض', offer: 'عرض', strong: 'قوي', password: 'كلمة السر', username: 'اسم المستخدم', log: 'يسجل (دخول / خروج)', using: 'استخدام', shared: 'مشترك', device: 'جهاز', turned: 'متشغل', eta: 'الوقت المتوقع للوصول', sync: 'يعمل مزامنة', data: 'بيانات', regularly: 'بانتظام',
+  // PDF 24
+  hi: 'أهلًا / سلام', neighbor: 'جار', brought: 'جاب / دخّل', recycling: 'إعادة تدوير', bin: 'سلة / صندوق زبالة', curb: 'رصيف الشارع', seven: 'سبعة', sidewalk: 'ممر المشاة', bikes: 'عجل / دراجات', scooters: 'اسكوترات', crosswalk: 'ممر عبور المشاة', step: 'يخطو / ينزل', cross: 'متقاطع / يعبر', find: 'يلاقي / يجد', easily: 'بسهولة', tower: 'برج', landmark: 'معلم بارز / علامة مميزة', queue: 'طابور انتظار', outside: 'برّه / خارج', longer: 'أطول', spare: 'احتياطي', lobby: 'ردهة المدخل / اللوبي', elevator: 'أسانسير / مصعد', third: 'التالت / الثالث', floor: 'دور / أرضية'
 };
 
 const WORD_STEMS = {
@@ -869,7 +895,14 @@ const CONTEXT_WORD_DICT = {
   146: { head: '(head out = تتحرك / تمشي)', out: '(head out)' },
   148: { make: '(make sure = اتأكد)', on: '(has on = رابط / لابس)' },
   149: { let: 'خلّي', stop: 'محطة / نقطة وقوف' },
-  150: { leave: 'سيب', front: '(in front of = قدام)' }
+  150: { leave: 'سيب', front: '(in front of = قدام)' },
+  231: { out: 'برّه البيت' },
+  232: { roll: 'تطلّع / تدحرج' },
+  233: { clear: 'فاضي / خالي' },
+  236: { turn: 'لفة / منعطف' },
+  237: { run: 'أخلص / أقضي' },
+  238: { hop: 'روح اقف / انضم' },
+  240: { heads: '(heads up = خلي بالك / تنبيه)', out: '(out of service = عطلان)' }
 };
 
 const WORD_SPOKEN_ALIAS = {
