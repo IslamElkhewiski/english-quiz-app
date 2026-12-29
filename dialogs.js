@@ -113,8 +113,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   }
   // Published dialogue voices (voice-dialog.json), loaded the first time the dialogue opens.
   let pub = { cast: {}, clips: {} }, loading = null;
-  const loadPub = () => loading || (loading = fetch('voice-dialog.json')
-    .then(r => { if (r.ok) return r.json(); if (r.status !== 404) loading = null; return null; })
+  const loadPub = () => loading || (loading = readVoice('voice-dialog.json')
     .then(d => { if (d && d.clips) pub = { cast: d.cast || {}, clips: d.clips }; })
     .catch(() => { loading = null; }));
   // What "Make voice file" must record: the voice of each character, then every line.

@@ -62,4 +62,4 @@ The in-app viewer (zoom, Fit, Small, pinch) shows page images made from each PDF
 
 ## Voice
 
-There are no recordings. Sentences, words and dialogues are read by ElevenLabs (your key, or the three published files `voice-words.json`, `voice-dialog.json`, `voice-tap.json`), otherwise by the phone voice. After adding a PDF or changing a dialogue, open App voice, tap Make voice file, and upload all three files. Only new items cost credit.
+There are no recordings. Sentences, words and dialogues are read by ElevenLabs (your key, or the three published files `voice-words.json`, `voice-dialog.json`, `voice-tap.json`), otherwise by the phone voice. After adding a PDF or changing a dialogue, open App voice, tap Make voice file, and upload every file it gives you, one at a time (big files are split into numbered parts). Only new items cost credit.

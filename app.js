@@ -516,7 +516,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v73', APP_DATE = '29 Dec 2026';
+const APP_VERSION = 'v74', APP_DATE = '29 Dec 2026';
 const LIB_VERSION = 22;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
@@ -1420,9 +1420,34 @@ const elevenOn = () => { const c = elevenCfg(); return !!(c.key && c.voice); };
 let sharedVoice = null, sharedOwner = '';   // the published clips, and the voice id they were made with
 const voiceKey = t => String(t).toLowerCase().replace(/\.+$/, '').trim();
 const phraseText = t => String(t || '').trim().replace(/\s*\/\s*/g, '. ');
+/* Big voice files are split so each stays under GitHub's browser upload limit (25 MB): name.json, name-2.json, …
+   The first part says how many parts there are. Audio is stored as is, so quality does not change. */
+const VOICE_PART_MAX = 18e6;
+async function readVoice(name, opts, strict) {
+  const r = await fetch(name, opts);
+  if (!r.ok) return null;
+  const d = await r.json();
+  for (let i = 2; i <= (d.parts || 1); i++) {
+    const part = name.replace('.json', '-' + i + '.json'), p = await fetch(part, opts);
+    if (p.ok) Object.assign(d.clips, (await p.json()).clips);
+    else if (strict) throw new Error(part + ' is missing. Upload it first');
+  }
+  return d;
+}
+function voiceFiles(name, head, clips) {
+  const parts = [{}];
+  let size = 0;
+  for (const [k, v] of Object.entries(clips)) {
+    const n = new Blob([k]).size + v.length + 8;
+    if (size && size + n > VOICE_PART_MAX) { parts.push({}); size = 0; }
+    parts[parts.length - 1][k] = v; size += n;
+  }
+  return parts.map((c, i) => new File([JSON.stringify(i ? { clips: c } : { ...head, parts: parts.length, clips: c })],
+    i ? name.replace('.json', '-' + (i + 1) + '.json') : name, { type: 'application/json' }));
+}
 function loadSharedVoice() {
   for (const f of ['voice-words.json', 'voice-tap.json']) {   // words and sentences + single dialogue words
-    fetch(f).then(r => (r.ok ? r.json() : null)).then(d => { if (d && d.clips) { sharedVoice = { ...sharedVoice, ...d.clips }; sharedOwner = d.voice || sharedOwner; } }).catch(() => { });
+    readVoice(f).then(d => { if (d && d.clips) { sharedVoice = { ...sharedVoice, ...d.clips }; sharedOwner = d.voice || sharedOwner; } }).catch(() => { });
   }
 }
 const hasAppVoice = t => elevenOn() || !!(sharedVoice && sharedVoice[voiceKey(t)]);
@@ -1453,7 +1478,7 @@ async function voiceBlob(text) {
 // both files are still returned with everything done so far.
 async function makeVoiceFile(progress, alive) {
   const mine = elevenCfg().voice;
-  const readJson = async f => { try { const r = await fetch(f, { cache: 'no-store' }); return r.ok ? await r.json() : {}; } catch (e) { return {}; } };
+  const readJson = async f => (await readVoice(f, { cache: 'no-store' }, true)) || {};   // a missing part stops here, so nothing is paid twice
   const oldW = await readJson('voice-words.json'), oldD = await readJson('voice-dialog.json'), oldT = await readJson('voice-tap.json');
   const spoken = LIBRARY.flatMap(e => e.sentences.map(s => s.t));
   const texts = [...new Set(Object.values(WORDS).map(w => phraseText(w[0])).concat(spoken))];
@@ -1478,11 +1503,10 @@ async function makeVoiceFile(progress, alive) {
       catch (e) { stopped = e.message; }
     }
   }
-  const file = (name, data) => new File([JSON.stringify(data)], name, { type: 'application/json' });
   return {
-    words: file('voice-words.json', { by: 'ElevenLabs', voice: mine, clips: clips.w }),
-    dialog: file('voice-dialog.json', { by: 'ElevenLabs', cast, clips: clips.d }),
-    tap: file('voice-tap.json', { by: 'ElevenLabs', voice: mine, clips: clips.t }),
+    files: [...voiceFiles('voice-words.json', { by: 'ElevenLabs', voice: mine }, clips.w),
+      ...voiceFiles('voice-dialog.json', { by: 'ElevenLabs', cast }, clips.d),
+      ...voiceFiles('voice-tap.json', { by: 'ElevenLabs', voice: mine }, clips.t)],
     done: Object.keys(clips.w).length + Object.keys(clips.d).length + Object.keys(clips.t).length, total: jobs.length, stopped
   };
 }
@@ -1576,7 +1600,7 @@ function showVoiceSetup() {
   stopAudio();
   scrollTopApp();
   const c = elevenCfg();
-  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words and sentences are spoken with your ElevenLabs voice. The key stays on this device only.</p><div id="eguide"></div><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p><h2 style="margin:18px 0 6px">Share my voice</h2><p class="muted" style="margin:0 0 10px">Makes three files: the words and sentences, the dialogues with each character’s voice, and the single dialogue words. Upload all three next to app.js so every device hears the same voices, with no key. Voice by ElevenLabs (elevenlabs.io).</p><div class="actions"><button class="main" id="emake" type="button">Make voice file</button><button class="sec" id="esave" type="button" style="display:none">Save voice-words.json</button><button class="sec" id="esaved" type="button" style="display:none">Save voice-dialog.json</button><button class="sec" id="esavet" type="button" style="display:none">Save voice-tap.json</button></div><p class="muted" id="emsg2" role="status"></p></div>`;
+  app.innerHTML = `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">App voice</h2><button class="sec" id="eback" type="button">Back</button></div><p class="muted" style="margin:8px 0 12px">Words and sentences are spoken with your ElevenLabs voice. The key stays on this device only.</p><div id="eguide"></div><input id="ekey" class="field" type="password" placeholder="API key" autocomplete="off" value="${esc(c.key || '')}"><div class="actions"><button class="main" id="eload" type="button">Load voices</button></div><select id="evoice" class="field" style="display:none"></select><div class="actions"><button class="sec" id="etest" type="button">Test</button><button class="sec" id="eoff" type="button">Turn off</button></div><p class="muted" id="emsg" role="status">${c.voice ? 'On: ' + esc(c.name || '') : 'Off'}</p><h2 style="margin:18px 0 6px">Share my voice</h2><p class="muted" style="margin:0 0 10px">Makes the voice files (big ones are split into numbered parts): the words and sentences, the dialogues with each character’s voice, and the single dialogue words. Upload every one next to app.js so every device hears the same voices, with no key. Voice by ElevenLabs (elevenlabs.io).</p><div class="actions"><button class="main" id="emake" type="button">Make voice file</button></div><div class="actions" id="esaves" style="flex-wrap:wrap"></div><p class="muted" id="emsg2" role="status"></p></div>`;
   const $ = id => document.getElementById(id), msg = t => { $('emsg').textContent = t; };
   const save = () => {
     const o = $('evoice').selectedOptions[0];
@@ -1616,12 +1640,14 @@ function showVoiceSetup() {
       const made = await makeVoiceFile((i, n) => { out.textContent = 'Item ' + i + ' of ' + n; }, () => btn.isConnected);
       if (!made) return;
       out.textContent = made.stopped
-        ? 'Stopped at ' + made.done + ' of ' + made.total + ' (' + made.stopped + '). Save and upload all three files, then make again later to finish.'
-        : 'Ready. Save the three files and upload them.';
-      for (const [id, file] of [['esave', made.words], ['esaved', made.dialog], ['esavet', made.tap]]) {
-        $(id).style.display = '';
-        $(id).onclick = () => saveVoiceFile(file, t => { out.textContent = t; });
-      }
+        ? 'Stopped at ' + made.done + ' of ' + made.total + ' (' + made.stopped + '). Save and upload all the files, one at a time, then make again later to finish.'
+        : 'Ready. Save ' + made.files.length + ' files and upload them one at a time.';
+      $('esaves').replaceChildren(...made.files.map(file => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'sec'; b.textContent = 'Save ' + file.name;
+        b.onclick = () => saveVoiceFile(file, t => { out.textContent = t; });
+        return b;
+      }));
     } catch (e) { out.textContent = 'Stopped. ' + e.message + '. Tap Make again to continue.'; }
     btn.disabled = false;
   };
