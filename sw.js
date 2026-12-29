@@ -1,11 +1,11 @@
 /* Sentence Quiz. Copyright (c) 2026 Black Stone. All rights reserved. */
 /* Sentence Quiz — service worker
    - App files: network first (so edits show up immediately), cache as the offline fallback. */
-const VERSION = 'sq-app-76';
+const VERSION = 'sq-app-78';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL).then(() => Promise.all(['icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/blackstone-logo.png', 'voice-words.json'].map(u => c.add(u).catch(() => { }))))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL).then(() => Promise.all(['icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/blackstone-logo.png', 'voice-words.json', 'my-sentences.js'].map(u => c.add(u).catch(() => { }))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
