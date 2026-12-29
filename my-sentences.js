@@ -17,6 +17,13 @@
       const button = (label, fn) => { const b = el('button', 'width:auto;margin:4px 8px 4px 0;padding:9px 16px;min-height:0', label); b.type = 'button'; b.className = 'sec'; b.onclick = fn; return b; };
       const key = el('input', field); key.type = 'password'; key.placeholder = 'Gemini API key'; key.value = load();
       key.onchange = () => store(key.value.trim());
+      const help = el('div', 'margin:4px 0 8px');
+      const link = el('a', 'display:inline-block;margin:4px 8px 4px 0;padding:9px 16px;border-radius:999px;background:#4f46e5;color:#fff;font-weight:700;text-decoration:none', '🔑 Get my key');
+      link.href = 'https://aistudio.google.com/app/apikey'; link.target = '_blank'; link.rel = 'noopener';
+      help.append(link, button('Paste key', async () => {
+        try { key.value = (await navigator.clipboard.readText()).trim(); store(key.value); }
+        catch (e) { key.focus(); }
+      }), el('p', 'direction:rtl;text-align:right;white-space:pre-line;font-size:14px', '١) دوس Get my key وادخل بحساب Gmail.\n٢) دوس Create API key وبعدين Copy.\n٣) ارجع هنا ودوس Paste key.\nمرة واحدة بس على كل جهاز.'));
       const word = el('h3', 'margin:14px 0 0');
       const text = el('textarea', field); text.rows = 3; text.placeholder = 'Write your sentence in English';
       const out = el('div', `background:${card};border-radius:14px;padding:12px;margin-top:10px;display:none`);
@@ -30,7 +37,8 @@
       const say = (lines) => {
         out.style.display = ''; out.replaceChildren(...lines.filter(l => l[1]).map(([label, value, rtl]) => {
           const p = el('p', 'margin:6px 0' + (rtl ? ';direction:rtl;text-align:right' : ''));
-          p.append(el('b', '', label + ' '), el('span', '', value)); return p;
+          p.append(el('b', '', label + ' '), el('span', '', value));
+          return p;
         }));
       };
       const check = button('Check', async () => {
@@ -52,7 +60,8 @@
           const a = JSON.parse((await r.json()).candidates[0].content.parts.map(p => p.text || '').join(''));
           if (mine === run) {
             const problems = Array.isArray(a.problems) ? a.problems : [];
-            say([['✅', a.correct], ['المعنى:', a.arabic, true],
+            const same = String(a.correct).trim() === sentence;
+            say([...(same ? [] : [['Yours:', sentence]]), [same ? '✅ Yours is right:' : '✅ Correct:', a.correct], ['المعنى:', a.arabic, true],
               ...(problems.length ? problems.map(p => ['•', p, true]) : [['', 'الجملة صح 👍', true]]), ['🗣️', a.natural]]);
           }
         } catch (e) {
@@ -60,7 +69,7 @@
         } finally { clearTimeout(timer); if (mine === run) check.disabled = false; }
       });
       page.append(el('h2', 'margin:0', 'My sentences (test)'), button('Back', () => { run++; box.remove(); }),
-        key, button('Delete key', () => { key.value = ''; store(''); }),
+        key, help, button('Delete key', () => { key.value = ''; store(''); }),
         el('p', 'opacity:.7;font-size:13px', 'On the free plan Google may use what you send, so do not write private details.'),
         word, text, check, button('Another word', () => next()), out);
       box.append(page); document.body.append(box); next();
