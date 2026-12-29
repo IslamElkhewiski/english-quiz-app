@@ -404,12 +404,39 @@ const LIBRARY = [
       { n: 269, t: "The tailor knocked out the hem alteration right on time for the weekend." },
       { n: 270, t: "Save your breath—you can't haggle over prices at big chain stores." }
     ]
+  },
+  {
+    name: "28 · Day 13 – Clinics, Health Insurance & Pharmacy – Part 1 (271–280)",
+    tr: [
+      "بتدفع بس مبلغ تحمل ثابت 20 دولار عند الاستقبال في العيادة.",
+      "خلي بالك، التأمين بتاعك مش هيبدأ يغطي غير بعد ما تخلص المبلغ المقتطع السنوي.",
+      "اطلب من دكتورك الأساسي تحويل طبي عشان تقدر تروح لدكتور جلدية.",
+      "اختار دايماً معمل جوه شبكة التأمين عشان متتفاجئش بفواتير عالية.",
+      "خد الأدوية البديلة عشان تخلي اللي هتدفعه من جيبك قليل جداً.",
+      "فعّل رسايل التنبيه عشان الصيدلية تبعتلك لما الدواء بتاعك يجهز.",
+      "افتح تطبيق الصيدلية واطلب إعادة صرف الدواء قبل ما يخلص من عندك.",
+      "راجع مع الصيدلي عشان تتأكد من الجرعة المظبوطة بعد الأكل.",
+      "خد بالك، النعاس من ضمن الأعراض الجانبية المحتملة للدواء ده.",
+      "فكك من الطوارئ وروح على طول مركز الرعاية العاجلة للالتواءات البسيطة."
+    ],
+    sentences: [
+      { n: 271, t: "You just pay a twenty-dollar copay right at the clinic front desk." },
+      { n: 272, t: "Heads up, your insurance only kicks in after you meet your deductible." },
+      { n: 273, t: "Ask your primary doctor for a referral so you can see a dermatologist." },
+      { n: 274, t: "Always pick an in-network lab so you don't get hit with surprise bills." },
+      { n: 275, t: "Go with generic meds to keep your out-of-pocket costs super low." },
+      { n: 276, t: "Sign up for text alerts so the pharmacy pings you when your prescription is ready." },
+      { n: 277, t: "Just tap the pharmacy app to request a refill before you run out." },
+      { n: 278, t: "Double-check with the pharmacist to confirm your dosage after meals." },
+      { n: 279, t: "Watch out, drowsiness is one of the possible side effects of this med." },
+      { n: 280, t: "Skip the ER and head straight to urgent care for minor sprains." }
+    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v66', APP_DATE = '28 Dec 2026';
-const LIB_VERSION = 18;
+const APP_VERSION = 'v67', APP_DATE = '28 Dec 2026';
+const LIB_VERSION = 19;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -683,7 +710,17 @@ const WORDS = {
   267: ["Turnaround", "مدة الإنجاز / التسليم"],
   268: ["Dry-clean", "تنظيف جاف"],
   269: ["Alteration", "تعديل / تقصير ملابس"],
-  270: ["Haggle", "مساومة / فصال"]
+  270: ["Haggle", "مساومة / فصال"],
+  271: ["Copay", "مبلغ التحمل الثابت للزيارة"],
+  272: ["Deductible", "المبلغ المقتطع السنوي قبل التغطية"],
+  273: ["Referral", "تحويل طبي لمتخصص"],
+  274: ["In-network", "ضمن شبكة التأمين المعتمدة"],
+  275: ["Out-of-pocket", "الدفع المباشر من جيبك"],
+  276: ["Prescription", "وصفة طبية / روشتة"],
+  277: ["Refill", "إعادة صرف الدواء"],
+  278: ["Dosage", "الجرعة المحددة"],
+  279: ["Side effects", "أعراض جانبية"],
+  280: ["Urgent care", "مركز رعاية عاجلة"]
 };
 
 function validateLibrary() {
@@ -907,7 +944,8 @@ const WORD_DICT = {
   // PDF 25
   stairwell: 'درج الطوارئ', power: 'كهرباء / طاقة', ever: 'أبدًا / في أي وقت', renewal: 'تجديد', tenant: 'مستأجر', lock: 'قفل / يقفل', security: 'تأمين / أمان', until: 'لحد ما / حتى', included: 'شامل / متضمّن', utility: 'مرفق خدمي (كهرباء / ماء)', outage: 'انقطاع الخدمة', three: 'تلاتة', yourself: 'نفسك', wifi: 'واي فاي', super: 'جدًا / أوي', erratic: 'متقلب / مش مستقر', workload: 'حجم العمل', doubles: 'بيتضاعف', end: 'آخر / نهاية',
   heads: 'رؤوس', allow: 'يسمح', substitutions: 'بدائل في الطلبات', special: 'عرض خاص / مميز', noon: 'الظهر', another: 'تاني / أخرى', refills: 'إعادة تعبئة', complimentary: 'مجاني / مقدم من المكان', counter: 'الكاونتر', gratuity: 'إكرامية / بقشيش', already: 'بالفعل', groups: 'مجموعات', itemized: 'مفصل بالبنود', surcharge: 'رسوم إضافية', orders: 'طلبات', bucks: 'دولارات (عامية)', tuesday: 'يوم التلات', restock: 'إعادة توفير البضاعة', shelves: 'رفوف', scored: 'لقط / جاب بسعر حلو', nice: 'حلو / جميل', jacket: 'جاكيت', clearance: 'تصفية / تخفيض نهائي', half: 'نص', exchange: 'استبدال', days: 'أيام', voucher: 'قسيمة / كوبون', name: 'اسم', waitlist: 'قائمة الانتظار', patio: 'قعدة بره / فناء', table: 'ترابيزة',
-  totally: 'تمامًا / عادي خالص', split: 'يقسم', plate: 'طبق', portion: 'حصة / كمية الوجبة', sizes: 'أحجام / مقاسات', huge: 'ضخم / كبير أوي', seasoning: 'تتبيلة / بهارات', side: 'جنب', too: 'زيادة عن اللزوم', spicy: 'حراق / مشطشط', napkins: 'مناديل', condiments: 'صلصات وتوابل مرافقة', question: 'سؤال', combo: 'وجبة كومبو / عرض', beverage: 'مشروب', bistro: 'مقهى ومطعم صغير', avenue: 'شارع رئيسي / جادة', courier: 'مندوب توصيل', dropped: 'ساب / نزل', mailroom: 'غرفة البريد', dry: 'جاف', cleaning: 'تنظيف', turnaround: 'مدة الإنجاز / التسليم', throw: 'يرمي / يحط', coat: 'بالطو / معطف', washer: 'غسالة', needs: 'بيحتاج', cleaned: 'يتنضف', tailor: 'ترزي', knocked: 'خلص / أنجز', hem: 'طرف / تَنية البنطلون', alteration: 'تعديل / تقصير ملابس', breath: 'نَفَس', haggle: 'مساومة / فصال', prices: 'أسعار', chain: 'سلسلة محلات', stores: 'محلات'
+  totally: 'تمامًا / عادي خالص', split: 'يقسم', plate: 'طبق', portion: 'حصة / كمية الوجبة', sizes: 'أحجام / مقاسات', huge: 'ضخم / كبير أوي', seasoning: 'تتبيلة / بهارات', side: 'جنب', too: 'زيادة عن اللزوم', spicy: 'حراق / مشطشط', napkins: 'مناديل', condiments: 'صلصات وتوابل مرافقة', question: 'سؤال', combo: 'وجبة كومبو / عرض', beverage: 'مشروب', bistro: 'مقهى ومطعم صغير', avenue: 'شارع رئيسي / جادة', courier: 'مندوب توصيل', dropped: 'ساب / نزل', mailroom: 'غرفة البريد', dry: 'جاف', cleaning: 'تنظيف', turnaround: 'مدة الإنجاز / التسليم', throw: 'يرمي / يحط', coat: 'بالطو / معطف', washer: 'غسالة', needs: 'بيحتاج', cleaned: 'يتنضف', tailor: 'ترزي', knocked: 'خلص / أنجز', hem: 'طرف / تَنية البنطلون', alteration: 'تعديل / تقصير ملابس', breath: 'نَفَس', haggle: 'مساومة / فصال', prices: 'أسعار', chain: 'سلسلة محلات', stores: 'محلات',
+  twentydollar: 'عشرين دولار', copay: 'مبلغ التحمل الثابت للزيارة', only: 'بس / فقط', deductible: 'المبلغ المقتطع السنوي قبل التغطية', primary: 'أساسي / أولي', doctor: 'دكتور', referral: 'تحويل طبي لمتخصص', dermatologist: 'دكتور جلدية', lab: 'معمل تحاليل', surprise: 'مفاجئ / فجأة', generic: 'بديل (دواء بنفس المادة الفعالة)', meds: 'أدوية', outofpocket: 'الدفع المباشر من جيبك', costs: 'تكاليف / مصاريف', low: 'قليل / منخفض', pharmacy: 'صيدلية', pings: 'يبعت تنبيه / إشعار', prescription: 'وصفة طبية / روشتة', tap: 'افتح / دوس على', refill: 'إعادة صرف الدواء', pharmacist: 'صيدلي', dosage: 'الجرعة المحددة', meals: 'وجبات / أكل', drowsiness: 'نعاس / دوخة بسيطة', possible: 'محتمل / ممكن', effects: 'آثار / أعراض', med: 'دواء', skip: 'فكك من / سيّبك من', er: 'الطوارئ (ER)', care: 'رعاية', sprains: 'التواءات'
 };
 
 const WORD_STEMS = {
@@ -1027,7 +1065,15 @@ const CONTEXT_WORD_DICT = {
   267: { drop: '(drop off = سيبه / سلمه)', off: '(drop off = سيبه / سلمه)' },
   268: { dry: '(dry-cleaned = يتغسل دراي كلين)', cleaned: '(dry-cleaned = يتغسل دراي كلين)' },
   269: { knocked: '(knocked out = خلص بسرعة)', out: '(knocked out = خلص بسرعة)' },
-  270: { save: '(save your breath = وفر نفسك / متتعبش نفسك)', over: 'على / بخصوص' }
+  270: { save: '(save your breath = وفر نفسك / متتعبش نفسك)', over: 'على / بخصوص' },
+  272: { heads: '(heads up = خلي بالك / تنبيه)', kicks: '(kicks in = يبدأ يشتغل / يغطي)', in: '(kicks in)', meet: 'تخلص / توصل لـ' },
+  273: { see: 'تروح تكشف عند' },
+  274: { get: '(get hit with = تتفاجئ بـ)', hit: '(get hit with = تتفاجئ بـ)' },
+  275: { go: '(go with = اختار / خد)' },
+  276: { sign: '(sign up = فعّل / اشترك في)', up: '(sign up)' },
+  277: { run: '(run out = يخلص من عندك)', out: '(run out = يخلص من عندك)' },
+  279: { watch: '(watch out = خد بالك)', out: '(watch out = خد بالك)', side: '(side effects = أعراض جانبية)', effects: '(side effects = أعراض جانبية)' },
+  280: { head: 'روح على طول', urgent: '(urgent care = مركز رعاية عاجلة)', care: '(urgent care = مركز رعاية عاجلة)' }
 };
 
 const WORD_SPOKEN_ALIAS = {
