@@ -87,8 +87,13 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     halt(); note = ''; const mine = run;
     for (const [k, [node, en]] of all.entries()) {
       player(k, all.length, node); node.classList.add('playing'); follow(node, 'center');
-      if (node.closest('.turn').classList.contains('b')) await wait(1500 + en.split(' ').length * 550);   // your turn
-      else { awake(true); await hear(en, whoOf(node), mine); }
+      awake(true);
+      if (node.closest('.turn').classList.contains('b')) {   // your turn: say it, then hear it to compare
+        await wait(1500 + en.split(' ').length * 550);
+        if (run !== mine) return;
+        node.classList.remove('hide2');
+      }
+      await hear(en, whoOf(node), mine);
       if (run !== mine) return;
       node.classList.remove('playing', 'hide2');
     }
@@ -289,6 +294,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
           if (!was) { sent.classList.add('open'); turn.append(panel(en, ar, sent)); } else offer(sent, all);
         };
       });
+      if (role && who === 'Sam') turn.append($('div', 'ar', pair[1]));   // Arabic cue for your line
       if (role && who === 'Sam') turn.append(btn('👀 Show my line', () => text.querySelectorAll('.s').forEach(x => x.classList.remove('hide2'))));
       body.append(turn);
     });

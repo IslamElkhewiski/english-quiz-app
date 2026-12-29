@@ -516,7 +516,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v74', APP_DATE = '29 Dec 2026';
+const APP_VERSION = 'v76', APP_DATE = '29 Dec 2026';
 const LIB_VERSION = 22;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
@@ -2230,12 +2230,12 @@ function showGuide() {
     [255, "⚙️", "Settings", "Tap the arrow to open it. Choose the number of sentences, words removed, level, mode and look.", "دوس على السهم تفتحها. اختار عدد الجمل والكلمات المشالة والمستوى والوضع والشكل."],
     [310, "🗣️", "Voice", "Pick a phone voice. This list is hidden while App voice is on.", "اختار صوت من أصوات الموبايل. القايمة دي بتختفي لما App voice يكون شغال."],
     [265, "🎙️", "App voice", "Use your own ElevenLabs key for a natural voice. Open it from Settings for the full steps.", "استخدم مفتاح ElevenLabs بتاعك عشان صوت طبيعي. افتحها من Settings وهتلاقي الخطوات كاملة."],
-    [190, "📤", "Share my voice", "Inside App voice: make the voice files and upload all three, so everyone hears the words, sentences and dialogues in the same voices. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملفات الصوت الثلاثة وارفعهم، والكل هيسمع الكلمات والجمل والديالوج بنفس الأصوات. الصوت من ElevenLabs (elevenlabs.io)."],
+    [190, "📤", "Share my voice", "Inside App voice: make the voice files, save every one (big ones come in numbered parts) and upload them one at a time, so everyone hears the words, sentences and dialogues in the same voices. Voice by ElevenLabs (elevenlabs.io).", "من جوه App voice: اعمل ملفات الصوت، واحفظهم كلهم (الكبير بيتقسم لأجزاء مرقمة) وارفعهم واحد واحد، والكل هيسمع الكلمات والجمل والديالوج بنفس الأصوات. الصوت من ElevenLabs (elevenlabs.io)."],
     [100, "🆕", "Update", "At the top of the home screen: last update time and an Update button.", "فوق في الصفحة الرئيسية: وقت آخر تحديث وزرار Update."],
   ];
   const dtiles = [
     [225, "💬", "Open Dialogue", "Tap 💬 Dialogue at the top, then pick Beginner, Intermediate or Advanced.", "دوس 💬 Dialogue فوق، واختار Beginner أو Intermediate أو Advanced."],
-    [35, "🌅", "One full day", "Choose Files 01–10 or 11–20. Each is one day in 10 scenes, from morning to good night.", "اختار Files 01–10 أو 11–20. كل واحد يوم كامل في 10 مشاهد من الصبح لحد تصبح على خير."],
+    [35, "🌅", "Choose your story", "Choose Files 01–10, 11–20 or 21–30. Each is one connected story in 10 scenes.", "اختار Files 01–10 أو 11–20 أو 21–30. كل واحد قصة مترابطة في 10 مشاهد."],
     [285, "▶️", "Play", "The big player reads it all and shows who is speaking. Tap again to stop. Play scene reads one scene.", "المشغل الكبير بيقرا الحوار كله ويوريك مين بيتكلم. دوس تاني يقف. و Play scene بيشغل مشهد واحد."],
     [150, "🐢", "Speed", "Slide between the turtle and the rabbit. It only changes the dialogue.", "حرك الشريط بين السلحفاة والأرنب. بيغير سرعة الحوار بس."],
     [330, "👆", "Tap a sentence", "Its Arabic and tools open below it: Listen, Write and Fill blanks.", "تنزل تحتها الترجمة والأدوات: Listen و Write و Fill blanks."],
@@ -2245,7 +2245,7 @@ function showGuide() {
     [12, "🧩", "Fill blanks", "Choose 1, 2 or 3 words from the list. They change each time.", "اختار من القايمة كلمة أو 2 أو 3. بتتغير كل مرة."],
     [100, "👇", "Close and continue", "Tap outside the box to close it. Continue appears for 4 seconds and plays from there.", "المس بره المربع يقفل. يظهر Continue لمدة 4 ثواني ويكمل من نفس المكان."],
     [265, "🎙️", "Characters and voices", "Voices shows a card for each main voice: choose one and press Try. New roles share these voices.", "زرار Voices بيطلع كارت لكل صوت أساسي: اختاره ودوس Try. الشخصيات الجديدة بتستخدم نفس الأصوات."],
-    [310, "🎭", "Be Sam", "Sam's lines hide. Press Play, say each line in the gap, then it appears.", "جمل Sam بتستخبى. دوس Play وقول جملتك في الوقت الفاضي وبعدها تظهر."],
+    [310, "🎭", "Be Sam", "Sam's lines hide and the Arabic shows. Press Play, say your line, then see and hear it to compare.", "جمل Sam بتستخبى ويظهر لك العربي. دوس Play وقول جملتك بالإنجليزي، وبعدها تظهر وتسمعها وتقارن."],
     [45, "⭐", "Stars", "A correct Write or Fill blanks earns a star for that line.", "إجابة صح في Write أو Fill blanks تديك نجمة للجملة."],
     [190, "🔄", "Fix voice", "After Listen it shows for 3 seconds. Tap it to remake a bad clip.", "بعد Listen بيظهر 3 ثواني. دوس عليه يعمل الصوت الغلط من جديد."]
   ];
