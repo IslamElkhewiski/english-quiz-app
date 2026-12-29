@@ -72,20 +72,26 @@
     <script>
         /* If the code ever fails, show a way out instead of a frozen screen. */
         addEventListener('error', function (e) {
-            if (!e.message || document.getElementById('oops')) return;
-            try {
+            /* Ignore harmless errors and errors from browser extensions or other sites. */
+            if (!e.message || /ResizeObserver|^Script error/i.test(e.message)) return;
+            if (e.filename && e.filename.indexOf(location.origin) !== 0) return;
+            if (document.getElementById('oops')) return;
+            try {   /* 1st failure: reload and KEEP the unfinished quiz */
                 if (Date.now() - Number(sessionStorage.getItem('sq-healed') || 0) > 60000) {
                     sessionStorage.setItem('sq-healed', Date.now());
-                    addEventListener('pagehide', function (x) { x.stopImmediatePropagation(); }, true);
-                    localStorage.removeItem('sentencequiz-active-session');
                     location.reload();
                     return;
                 }
             } catch (x) { }
+            if (!document.body) return;   /* 2nd failure within a minute: let the user restart clean */
             var b = document.createElement('button');
             b.id = 'oops'; b.textContent = 'Something went wrong. Tap to restart';
             b.style.cssText = 'position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:99;padding:14px';
-            b.onclick = function () { try { localStorage.removeItem('sentencequiz-active-session'); } catch (x) { } location.reload(); };
+            b.onclick = function () {
+                addEventListener('pagehide', function (x) { x.stopImmediatePropagation(); }, true);
+                try { localStorage.removeItem('sentencequiz-active-session'); } catch (x) { }
+                location.reload();
+            };
             document.body.appendChild(b);
         });
     </script>
