@@ -516,7 +516,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v1.1.1', APP_DATE = '29 Dec 2026';
+const APP_VERSION = 'v1.1.2', APP_DATE = '29 Dec 2026';
 const LIB_VERSION = 22;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
@@ -1450,6 +1450,8 @@ function loadSharedVoice() {
     readVoice(f).then(d => { if (d && d.clips) { sharedVoice = { ...sharedVoice, ...d.clips }; sharedOwner = d.voice || sharedOwner; } }).catch(() => { });
   }
 }
+// If the first download failed (weak internet), try again when the connection returns.
+addEventListener('online', () => { if (!sharedVoice) loadSharedVoice(); });
 const hasAppVoice = t => elevenOn() || !!(sharedVoice && sharedVoice[voiceKey(t)]);
 function b64Blob(clip) {
   if (!clip) return null;
@@ -1534,15 +1536,32 @@ const SAY_AS = [[/\b0?7:30\b/g, 'seven thirty'], [/\b0?7:45\b/g, 'seven forty fi
 const spokenText = t => SAY_AS.reduce((a, [r, w]) => a.replace(r, w), String(t));
 let lastVoice = '';
 let lastVid = '';
-async function elevenBlob(text, redo, vid) {
+/* fetch that never hangs: gives up after ms. */
+async function timedFetch(url, opts, ms) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), ms);
+  try {
+    const r = await fetch(url, { ...opts, signal: stop.signal });
+    const body = await r.blob();   // the timer also covers a stalled download
+    return new Response(body, { status: r.status, headers: r.headers });
+  } finally { clearTimeout(timer); }
+}
+const elevenPending = new Map();   // double taps share one request, so credit is paid once
+function elevenBlob(text, redo, vid) {
+  const k = [vid || elevenCfg().voice, !!redo, text].join('|');
+  if (!elevenPending.has(k)) elevenPending.set(k, elevenFetch(text, redo, vid).finally(() => elevenPending.delete(k)));
+  return elevenPending.get(k);
+}
+async function elevenFetch(text, redo, vid) {
   const c = { ...elevenCfg() }; if (vid) c.voice = vid;
   const id = 'https://tts.local/' + c.voice + '/' + encodeURIComponent(text);
   let store = null;
   try { store = await caches.open(ELEVEN_CACHE); const hit = redo ? null : await store.match(id); if (hit) return await hit.blob(); } catch (e) { }
-  const r = await fetch(ELEVEN_API + 'text-to-speech/' + encodeURIComponent(c.voice) + '?output_format=mp3_44100_64', {   // smaller files
+  const send = () => timedFetch(ELEVEN_API + 'text-to-speech/' + encodeURIComponent(c.voice) + '?output_format=mp3_44100_64', {   // smaller files
     method: 'POST', headers: { 'xi-api-key': c.key, 'Content-Type': 'application/json' },
     body: JSON.stringify({ text: spokenText(text), model_id: redo ? 'eleven_multilingual_v2' : 'eleven_flash_v2_5', voice_settings: { stability: 0.7, similarity_boost: 0.8 } })
-  });
+  }, 15000);
+  let r = await send();
+  if (r.status === 429 || r.status >= 500) { await new Promise(ok => setTimeout(ok, 900)); r = await send(); }   // busy: try once more
   if (!r.ok) throw new Error('ElevenLabs error ' + r.status);
   const blob = await r.blob();
   if (blob.size < 800) throw new Error('ElevenLabs sent an empty clip');
@@ -1611,7 +1630,7 @@ function showVoiceSetup() {
     const key = $('ekey').value.trim();
     if (!key) return msg('Paste your API key first.');
     msg('Loading…');
-    fetch(ELEVEN_API + 'voices', { headers: { 'xi-api-key': key } })
+    timedFetch(ELEVEN_API + 'voices', { headers: { 'xi-api-key': key } }, 15000)
       .then(r => { if (!r.ok) throw new Error('ElevenLabs error ' + r.status); return r.json(); })
       .then(d => {
         const sel = $('evoice');
