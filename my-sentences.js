@@ -20,18 +20,28 @@
       const help = el('div', 'margin:4px 0 8px');
       const link = el('a', 'display:inline-block;margin:4px 8px 4px 0;padding:9px 16px;border-radius:999px;background:#4f46e5;color:#fff;font-weight:700;text-decoration:none', '🔑 Get my key');
       link.href = 'https://aistudio.google.com/app/apikey'; link.target = '_blank'; link.rel = 'noopener';
-      help.append(link, button('Paste key', async () => {
-        try { key.value = (await navigator.clipboard.readText()).trim(); store(key.value); }
-        catch (e) { key.focus(); }
-      }), el('p', 'direction:rtl;text-align:right;white-space:pre-line;font-size:14px', '١) دوس Get my key وادخل بحساب Gmail.\n٢) دوس Create API key وبعدين Copy.\n٣) ارجع هنا ودوس Paste key.\nمرة واحدة بس على كل جهاز.'));
-      const word = el('h3', 'margin:14px 0 0');
+      const state = el('p', 'margin:6px 0;font-weight:700');
+      state.setAttribute('role', 'status');
+      help.append(link, button('✔ Check key', async () => {
+        const k = key.value.trim();
+        if (!k) { state.textContent = '⚠️ Paste your key in the box first.'; return; }
+        store(k); state.textContent = 'Checking…';
+        const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+        try {
+          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODEL, { headers: { 'x-goog-api-key': k }, signal: stop.signal });
+          state.textContent = r.ok ? '✅ The key works.' : [400, 401, 403].includes(r.status) ? '❌ The key was not accepted.' : '⚠️ Could not check (' + r.status + '). Try again.';
+        } catch (e) { state.textContent = '⚠️ No connection. Try again.'; }
+        finally { clearTimeout(timer); }
+      }), state, el('p', 'direction:rtl;text-align:right;white-space:pre-line;font-size:14px', '١) دوس Get my key وادخل بحساب Gmail.\n٢) دوس Create API key وبعدين Copy.\n٣) ارجع هنا، الصق المفتاح في الخانة، ودوس Check key.\nمرة واحدة بس على كل جهاز.'));
+      const word = el('div', 'margin:16px 0 6px;padding:16px;border-radius:18px;text-align:center;color:#fff;background:linear-gradient(135deg,#4f46e5,#be185d);box-shadow:0 10px 24px #4f46e555');
       const text = el('textarea', field); text.rows = 3; text.placeholder = 'Write your sentence in English';
       const out = el('div', `background:${card};border-radius:14px;padding:12px;margin-top:10px;display:none`);
       let current = '', run = 0;
       const next = () => {
         const all = typeof WORDS === 'object' ? Object.values(WORDS) : [];
         current = all.length ? all[Math.floor(Math.random() * all.length)][0] : '';
-        word.textContent = current ? 'Use: ' + current : 'Write any sentence';
+        word.replaceChildren(el('div', 'font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.85', current ? '🎯 USE THIS WORD' : 'WRITE ANY SENTENCE'),
+          el('div', 'font-size:30px;font-weight:800;margin-top:4px;overflow-wrap:anywhere', current));
         text.value = ''; out.style.display = 'none'; run++; check.disabled = false;
       };
       const say = (lines) => {
