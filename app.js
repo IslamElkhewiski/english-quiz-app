@@ -485,12 +485,39 @@ const LIBRARY = [
       { n: 299, t: "Local zoning rules don't allow big business signs on residential blocks." },
       { n: 300, t: "Ask the clerk to certify that copy so you can hand it in at the consulate." }
     ]
+  },
+  {
+    name: "31 · Day 14 – Government, Mail & Civic Life – Part 2 (301–310)",
+    tr: [
+      "ابعت الإخطار ده بريد مسجل بعلم الوصول عشان يبقى معاك إثبات تسليم أكيد.",
+      "أجر صندوق بريد لو مش عايز جواباتك تفضل مرمية قدام البيت.",
+      "افتكر تعمل تحويل للبريد على طول أول ما تنقل شقة جديدة.",
+      "متكسلش في موضوع استدعاء هيئة المحلفين، رد عليهم قبل الميعاد النهائي.",
+      "حط ورقة التصويت بتاعتك في صندوق المقاطعة الرسمي على طول.",
+      "بص في دليل الناخبين، هتلاقي لجنتك الانتخابية مكتوبة عليه بالظبط.",
+      "جدد باسبورك بدري من على موقع القنصلية عشان متعطلش نفسك.",
+      "اسأل لو ورقك ده ينطبق عليه إعفاء من الرسوم.",
+      "اعمل خطة تقسيط عشان تخلص متأخرات الضرايب اللي عليك واحدة واحدة.",
+      "خبي دايماً رقم الضمان الاجتماعي (SSN) قبل ما ترفع أي مستند على النت."
+    ],
+    sentences: [
+      { n: 301, t: "Send that notice by certified mail so you have solid proof of delivery." },
+      { n: 302, t: "Grab a PO box if you don't want your home mail sitting out in the open." },
+      { n: 303, t: "Remember to set up mail forwarding right away when you move apartments." },
+      { n: 304, t: "Don't sleep on that jury duty summons—respond before the deadline." },
+      { n: 305, t: "Just drop your mail ballot inside an official county drop box." },
+      { n: 306, t: "Check the voter guide—your exact polling precinct is printed right on it." },
+      { n: 307, t: "Renew your passport early through the consulate portal so you don't get stuck." },
+      { n: 308, t: "Go ahead and ask if your paperwork qualifies for a fee exemption." },
+      { n: 309, t: "Set up a payment plan so you can knock out those tax arrears slowly." },
+      { n: 310, t: "Always do a quick redaction of your SSN before you upload any document." }
+    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v69', APP_DATE = '28 Dec 2026';
-const LIB_VERSION = 21;
+const APP_VERSION = 'v70', APP_DATE = '28 Dec 2026';
+const LIB_VERSION = 22;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -794,7 +821,17 @@ const WORDS = {
   297: ["Jurisdiction", "الاختصاص القضائي / النطاق الإداري"],
   298: ["Ordinance", "قرار بلدي / لائحة محلية"],
   299: ["Zoning", "تصنيف استخدام الأراضي"],
-  300: ["Certify", "يصادق / يعتمد رسمياً"]
+  300: ["Certify", "يصادق / يعتمد رسمياً"],
+  301: ["Certified mail", "بريد مسجل بعلم الوصول"],
+  302: ["PO box", "صندوق بريد"],
+  303: ["Forwarding", "تحويل البريد"],
+  304: ["Jury duty", "خدمة هيئة المحلفين"],
+  305: ["Ballot", "بطاقة الاقتراع"],
+  306: ["Precinct", "دائرة انتخابية"],
+  307: ["Consulate", "قنصلية"],
+  308: ["Exemption", "إعفاء"],
+  309: ["Arrears", "متأخرات مستحقة"],
+  310: ["Redaction", "حجب / طمس البيانات الحساسة"]
 };
 
 function validateLibrary() {
@@ -1021,7 +1058,7 @@ const WORD_DICT = {
   totally: 'تمامًا / عادي خالص', split: 'يقسم', plate: 'طبق', portion: 'حصة / كمية الوجبة', sizes: 'أحجام / مقاسات', huge: 'ضخم / كبير أوي', seasoning: 'تتبيلة / بهارات', side: 'جنب', too: 'زيادة عن اللزوم', spicy: 'حراق / مشطشط', napkins: 'مناديل', condiments: 'صلصات وتوابل مرافقة', question: 'سؤال', combo: 'وجبة كومبو / عرض', beverage: 'مشروب', bistro: 'مقهى ومطعم صغير', avenue: 'شارع رئيسي / جادة', courier: 'مندوب توصيل', dropped: 'ساب / نزل', mailroom: 'غرفة البريد', dry: 'جاف', cleaning: 'تنظيف', turnaround: 'مدة الإنجاز / التسليم', throw: 'يرمي / يحط', coat: 'بالطو / معطف', washer: 'غسالة', needs: 'بيحتاج', cleaned: 'يتنضف', tailor: 'ترزي', knocked: 'خلص / أنجز', hem: 'طرف / تَنية البنطلون', alteration: 'تعديل / تقصير ملابس', breath: 'نَفَس', haggle: 'مساومة / فصال', prices: 'أسعار', chain: 'سلسلة محلات', stores: 'محلات',
   twentydollar: 'عشرين دولار', copay: 'مبلغ التحمل الثابت للزيارة', only: 'بس / فقط', deductible: 'المبلغ المقتطع السنوي قبل التغطية', primary: 'أساسي / أولي', doctor: 'دكتور', referral: 'تحويل طبي لمتخصص', dermatologist: 'دكتور جلدية', lab: 'معمل تحاليل', surprise: 'مفاجئ / فجأة', generic: 'بديل (دواء بنفس المادة الفعالة)', meds: 'أدوية', outofpocket: 'الدفع المباشر من جيبك', costs: 'تكاليف / مصاريف', low: 'قليل / منخفض', pharmacy: 'صيدلية', pings: 'يبعت تنبيه / إشعار', prescription: 'وصفة طبية / روشتة', tap: 'افتح / دوس على', refill: 'إعادة صرف الدواء', pharmacist: 'صيدلي', dosage: 'الجرعة المحددة', meals: 'وجبات / أكل', drowsiness: 'نعاس / دوخة بسيطة', possible: 'محتمل / ممكن', effects: 'آثار / أعراض', med: 'دواء', skip: 'فكك من / سيّبك من', er: 'الطوارئ (ER)', care: 'رعاية', sprains: 'التواءات',
   intake: 'تسجيل / إدخال بيانات', symptom: 'عرض مرضي', triage: 'فرز الحالات حسب الأولوية', decides: 'بيحدد / بيقرر', who: 'مين / اللي', seen: 'يتشاف / يدخل للدكتور', checkup: 'فحص دوري', member: 'عضو / مشترك', portal: 'بوابة / موقع إلكتروني', dental: 'أسنان', coverage: 'التغطية التأمينية', stress: 'يقلق / يتوتر', denial: 'رفض', hydration: 'ترطيب الجسم بالسوائل', heat: 'حر / حرارة', recovery: 'تعافٍ / فترة استشفاء', bounce: 'يرجع / يقوم تاني',
-  either: 'يا إما / أي منهما', fight: 'يعترض على / يقاوم', citation: 'مخالفة مرورية / استدعاء', court: 'محكمة', ignore: 'طنّش / تجاهل', spam: 'رسايل مزعجة / وهمية', claiming: 'بتدّعي / بتقول', legal: 'قانوني / رسمي', subpoena: 'أمر استدعاء رسمي', notary: 'موثق رسمي', attorney: 'محامي / وكيل قانوني', attach: 'يرفق', affidavit: 'إقرار مشفوع بالقسم', rules: 'قوانين / قواعد', jurisdiction: 'الاختصاص القضائي / النطاق الإداري', across: 'في كل أنحاء / عبر', la: 'لوس أنجلوس (LA)', county: 'مقاطعة', ordinance: 'قرار بلدي / لائحة محلية', zoning: 'تصنيف استخدام الأراضي / تقسيم المناطق', clerk: 'موظف', certify: 'يصادق / يعتمد رسمياً', hand: 'يسلم / يدي باليد', consulate: 'قنصلية'
+  either: 'يا إما / أي منهما', fight: 'يعترض على / يقاوم', citation: 'مخالفة مرورية / استدعاء', court: 'محكمة', ignore: 'طنّش / تجاهل', spam: 'رسايل مزعجة / وهمية', claiming: 'بتدّعي / بتقول', legal: 'قانوني / رسمي', subpoena: 'أمر استدعاء رسمي', notary: 'موثق رسمي', attorney: 'محامي / وكيل قانوني', attach: 'يرفق', affidavit: 'إقرار مشفوع بالقسم', rules: 'قوانين / قواعد', jurisdiction: 'الاختصاص القضائي / النطاق الإداري', across: 'في كل أنحاء / عبر', la: 'لوس أنجلوس (LA)', county: 'مقاطعة', ordinance: 'قرار بلدي / لائحة محلية', zoning: 'تصنيف استخدام الأراضي / تقسيم المناطق', clerk: 'موظف', certify: 'يصادق / يعتمد رسمياً', hand: 'يسلم / يدي باليد', consulate: 'قنصلية', certified: 'مسجل / معتمد', mail: 'بريد / جوابات', po: 'بريد (PO Box = صندوق بريد)', sitting: 'قاعد / موجود', forwarding: 'تحويل البريد', sleep: 'ينام / يكسل', jury: 'هيئة محلفين', duty: 'واجب / خدمة', summons: 'استدعاء رسمي', respond: 'يرد / يستجيب', ballot: 'بطاقة اقتراع / ورقة تصويت', official: 'رسمي', voter: 'ناخب', guide: 'دليل / إرشاد', polling: 'تصويت / اقتراع', precinct: 'دائرة انتخابية / لجنة', passport: 'جواز سفر / باسبور', stuck: 'متعطل / محشور', qualifies: 'يستحق / ينطبق عليه', exemption: 'إعفاء', arrears: 'متأخرات مستحقة', slowly: 'ببطء / واحدة واحدة', redaction: 'حجب / طمس بيانات حساسة', ssn: 'رقم الضمان الاجتماعي (SSN)', upload: 'يرفع (ملف على النت)'
 };
 
 const WORD_STEMS = {
@@ -1167,7 +1204,17 @@ const CONTEXT_WORD_DICT = {
   297: { heads: '(heads up = خلي بالك / تنبيه)' },
   298: { sweeping: 'تنظيف / كنس' },
   299: { blocks: 'الشوارع / المربعات السكنية', signs: 'يافطات / لافتات' },
-  300: { hand: '(hand it in = تقدمها / تسلمها)', in: '(hand it in)' }
+  300: { hand: '(hand it in = تقدمها / تسلمها)', in: '(hand it in)' },
+  301: { solid: 'أكيد / موثوق' },
+  302: { grab: 'أجر / خد', sitting: '(sitting out = مرمية بره / مكشوفة)', open: '(in the open = في المكشوف / قدام الناس)' },
+  303: { set: '(set up = تعمل / تظبط)', right: '(right away = على طول / فوراً)' },
+  304: { sleep: "(don't sleep on = متكسلش في / متتجاهلش)", on: "(don't sleep on)" },
+  305: { drop: 'حط / ارمي (drop box = صندوق تسليم)' },
+  306: { right: '(right on it = مكتوبة عليه بالظبط)' },
+  307: { portal: 'بوابة إلكترونية / موقع', stuck: '(get stuck = تتعطل)' },
+  308: { go: '(go ahead = اسأل / اتفضل)', ahead: '(go ahead)' },
+  309: { knock: '(knock out = تخلص / تسدد)', slowly: 'واحدة واحدة / بالتدريج' },
+  310: { ssn: 'رقم الضمان الاجتماعي (Social Security Number)' }
 };
 
 const WORD_SPOKEN_ALIAS = {

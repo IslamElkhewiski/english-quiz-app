@@ -34,8 +34,9 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 | 28 | 28 · Day 13 – Clinics, Health Insurance & Pharmacy – Part 1 (271–280) | 271–280 | 28.pdf |
 | 29 | 29 · Day 13 – Clinics, Health Insurance & Pharmacy – Part 2 (281–290) | 281–290 | 29.pdf |
 | 30 | 30 · Day 14 – Government, Mail & Civic Life – Part 1 (291–300) | 291–300 | 30.pdf |
+| 31 | 31 · Day 14 – Government, Mail & Civic Life – Part 2 (301–310) | 301–310 | 31.pdf |
 
-**Next one to add:** 31 — sentences 301–310
+**Next one to add:** 32 — sentences 311–320
 
 ## Checklist for adding the next PDF
 
