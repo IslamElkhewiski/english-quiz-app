@@ -431,12 +431,39 @@ const LIBRARY = [
       { n: 279, t: "Watch out, drowsiness is one of the possible side effects of this med." },
       { n: 280, t: "Skip the ER and head straight to urgent care for minor sprains." }
     ]
+  },
+  {
+    name: "29 · Day 13 – Clinics, Health Insurance & Pharmacy – Part 2 (281–290)",
+    tr: [
+      "اوصل بدري 10 دقايق عشان تلحق تملى استمارة البيانات الطبية.",
+      "قول للممرضة على أكتر عرض تعبك قبل ما الدكتور يدخل.",
+      "للمعلومية بس، فرز الحالات هو اللي بيحدد مين يدخل الأول في العيادة الزحمة.",
+      "احجز ميعاد الفحص الدوري بتاعك قبل ما الجدول يتملي.",
+      "افتكر تصوم من بالليل لو رايح تعمل تحاليل الصبح.",
+      "اتأكد إنك حدثت بيانات دكتور الرعاية الأولية بتاعك على الموقع.",
+      "راجع دايماً تغطية تأمين الأسنان بتاعك قبل ما تحجز تنضيف.",
+      "متقلقش، تقدر تعترض على رفض المطالبة التأمينية بفاتورة مفصلة.",
+      "حافظ دايماً على شرب المية وإنت سايق في حر كاليفورنيا الناشف ده.",
+      "ادي لنفسك يوم راحة كامل تتعافى فيه بعد الإجراء الطبي."
+    ],
+    sentences: [
+      { n: 281, t: "Show up ten minutes early so you have time to fill out the intake form." },
+      { n: 282, t: "Let the nurse know your main symptom before the doctor comes in." },
+      { n: 283, t: "Just so you know, triage decides who gets seen first at a busy clinic." },
+      { n: 284, t: "Go ahead and book your routine checkup before the schedule fills up." },
+      { n: 285, t: "Remember to fast overnight if you're heading in for morning lab work." },
+      { n: 286, t: "Make sure you update your primary care doctor in the member portal." },
+      { n: 287, t: "Always double-check your dental coverage before you book a cleaning." },
+      { n: 288, t: "Don't stress—you can appeal a claim denial with an itemized receipt." },
+      { n: 289, t: "Keep up with your hydration when you're driving in that dry California heat." },
+      { n: 290, t: "Give yourself a full day of recovery to bounce back after the procedure." }
+    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v67', APP_DATE = '28 Dec 2026';
-const LIB_VERSION = 19;
+const APP_VERSION = 'v68', APP_DATE = '28 Dec 2026';
+const LIB_VERSION = 20;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -720,7 +747,17 @@ const WORDS = {
   277: ["Refill", "إعادة صرف الدواء"],
   278: ["Dosage", "الجرعة المحددة"],
   279: ["Side effects", "أعراض جانبية"],
-  280: ["Urgent care", "مركز رعاية عاجلة"]
+  280: ["Urgent care", "مركز رعاية عاجلة"],
+  281: ["Intake form", "استمارة تسجيل البيانات الطبية"],
+  282: ["Symptom", "عرض مرضي"],
+  283: ["Triage", "فرز الحالات حسب الأولوية"],
+  284: ["Checkup", "فحص دوري"],
+  285: ["Lab work", "تحاليل مخبرية"],
+  286: ["Primary care", "الرعاية الصحية الأولية"],
+  287: ["Coverage", "التغطية التأمينية"],
+  288: ["Claim denial", "رفض مطالبة تأمينية"],
+  289: ["Hydration", "ترطيب الجسم بالسوائل"],
+  290: ["Recovery", "تعاف / فترة استشفاء"]
 };
 
 function validateLibrary() {
@@ -945,7 +982,8 @@ const WORD_DICT = {
   stairwell: 'درج الطوارئ', power: 'كهرباء / طاقة', ever: 'أبدًا / في أي وقت', renewal: 'تجديد', tenant: 'مستأجر', lock: 'قفل / يقفل', security: 'تأمين / أمان', until: 'لحد ما / حتى', included: 'شامل / متضمّن', utility: 'مرفق خدمي (كهرباء / ماء)', outage: 'انقطاع الخدمة', three: 'تلاتة', yourself: 'نفسك', wifi: 'واي فاي', super: 'جدًا / أوي', erratic: 'متقلب / مش مستقر', workload: 'حجم العمل', doubles: 'بيتضاعف', end: 'آخر / نهاية',
   heads: 'رؤوس', allow: 'يسمح', substitutions: 'بدائل في الطلبات', special: 'عرض خاص / مميز', noon: 'الظهر', another: 'تاني / أخرى', refills: 'إعادة تعبئة', complimentary: 'مجاني / مقدم من المكان', counter: 'الكاونتر', gratuity: 'إكرامية / بقشيش', already: 'بالفعل', groups: 'مجموعات', itemized: 'مفصل بالبنود', surcharge: 'رسوم إضافية', orders: 'طلبات', bucks: 'دولارات (عامية)', tuesday: 'يوم التلات', restock: 'إعادة توفير البضاعة', shelves: 'رفوف', scored: 'لقط / جاب بسعر حلو', nice: 'حلو / جميل', jacket: 'جاكيت', clearance: 'تصفية / تخفيض نهائي', half: 'نص', exchange: 'استبدال', days: 'أيام', voucher: 'قسيمة / كوبون', name: 'اسم', waitlist: 'قائمة الانتظار', patio: 'قعدة بره / فناء', table: 'ترابيزة',
   totally: 'تمامًا / عادي خالص', split: 'يقسم', plate: 'طبق', portion: 'حصة / كمية الوجبة', sizes: 'أحجام / مقاسات', huge: 'ضخم / كبير أوي', seasoning: 'تتبيلة / بهارات', side: 'جنب', too: 'زيادة عن اللزوم', spicy: 'حراق / مشطشط', napkins: 'مناديل', condiments: 'صلصات وتوابل مرافقة', question: 'سؤال', combo: 'وجبة كومبو / عرض', beverage: 'مشروب', bistro: 'مقهى ومطعم صغير', avenue: 'شارع رئيسي / جادة', courier: 'مندوب توصيل', dropped: 'ساب / نزل', mailroom: 'غرفة البريد', dry: 'جاف', cleaning: 'تنظيف', turnaround: 'مدة الإنجاز / التسليم', throw: 'يرمي / يحط', coat: 'بالطو / معطف', washer: 'غسالة', needs: 'بيحتاج', cleaned: 'يتنضف', tailor: 'ترزي', knocked: 'خلص / أنجز', hem: 'طرف / تَنية البنطلون', alteration: 'تعديل / تقصير ملابس', breath: 'نَفَس', haggle: 'مساومة / فصال', prices: 'أسعار', chain: 'سلسلة محلات', stores: 'محلات',
-  twentydollar: 'عشرين دولار', copay: 'مبلغ التحمل الثابت للزيارة', only: 'بس / فقط', deductible: 'المبلغ المقتطع السنوي قبل التغطية', primary: 'أساسي / أولي', doctor: 'دكتور', referral: 'تحويل طبي لمتخصص', dermatologist: 'دكتور جلدية', lab: 'معمل تحاليل', surprise: 'مفاجئ / فجأة', generic: 'بديل (دواء بنفس المادة الفعالة)', meds: 'أدوية', outofpocket: 'الدفع المباشر من جيبك', costs: 'تكاليف / مصاريف', low: 'قليل / منخفض', pharmacy: 'صيدلية', pings: 'يبعت تنبيه / إشعار', prescription: 'وصفة طبية / روشتة', tap: 'افتح / دوس على', refill: 'إعادة صرف الدواء', pharmacist: 'صيدلي', dosage: 'الجرعة المحددة', meals: 'وجبات / أكل', drowsiness: 'نعاس / دوخة بسيطة', possible: 'محتمل / ممكن', effects: 'آثار / أعراض', med: 'دواء', skip: 'فكك من / سيّبك من', er: 'الطوارئ (ER)', care: 'رعاية', sprains: 'التواءات'
+  twentydollar: 'عشرين دولار', copay: 'مبلغ التحمل الثابت للزيارة', only: 'بس / فقط', deductible: 'المبلغ المقتطع السنوي قبل التغطية', primary: 'أساسي / أولي', doctor: 'دكتور', referral: 'تحويل طبي لمتخصص', dermatologist: 'دكتور جلدية', lab: 'معمل تحاليل', surprise: 'مفاجئ / فجأة', generic: 'بديل (دواء بنفس المادة الفعالة)', meds: 'أدوية', outofpocket: 'الدفع المباشر من جيبك', costs: 'تكاليف / مصاريف', low: 'قليل / منخفض', pharmacy: 'صيدلية', pings: 'يبعت تنبيه / إشعار', prescription: 'وصفة طبية / روشتة', tap: 'افتح / دوس على', refill: 'إعادة صرف الدواء', pharmacist: 'صيدلي', dosage: 'الجرعة المحددة', meals: 'وجبات / أكل', drowsiness: 'نعاس / دوخة بسيطة', possible: 'محتمل / ممكن', effects: 'آثار / أعراض', med: 'دواء', skip: 'فكك من / سيّبك من', er: 'الطوارئ (ER)', care: 'رعاية', sprains: 'التواءات',
+  intake: 'تسجيل / إدخال بيانات', symptom: 'عرض مرضي', triage: 'فرز الحالات حسب الأولوية', decides: 'بيحدد / بيقرر', who: 'مين / اللي', seen: 'يتشاف / يدخل للدكتور', checkup: 'فحص دوري', member: 'عضو / مشترك', portal: 'بوابة / موقع إلكتروني', dental: 'أسنان', coverage: 'التغطية التأمينية', stress: 'يقلق / يتوتر', denial: 'رفض', hydration: 'ترطيب الجسم بالسوائل', heat: 'حر / حرارة', recovery: 'تعافٍ / فترة استشفاء', bounce: 'يرجع / يقوم تاني'
 };
 
 const WORD_STEMS = {
@@ -1073,7 +1111,15 @@ const CONTEXT_WORD_DICT = {
   276: { sign: '(sign up = فعّل / اشترك في)', up: '(sign up)' },
   277: { run: '(run out = يخلص من عندك)', out: '(run out = يخلص من عندك)' },
   279: { watch: '(watch out = خد بالك)', out: '(watch out = خد بالك)', side: '(side effects = أعراض جانبية)', effects: '(side effects = أعراض جانبية)' },
-  280: { head: 'روح على طول', urgent: '(urgent care = مركز رعاية عاجلة)', care: '(urgent care = مركز رعاية عاجلة)' }
+  280: { head: 'روح على طول', urgent: '(urgent care = مركز رعاية عاجلة)', care: '(urgent care = مركز رعاية عاجلة)' },
+  281: { show: '(show up = توصل / تحضر)', up: '(show up = توصل)', fill: '(fill out = تملى)', out: '(fill out = تملى)' },
+  282: { comes: '(comes in = يدخل)', in: '(comes in)' },
+  283: { gets: '(gets seen = يدخل للدكتور)' },
+  284: { ahead: '(go ahead = اتفضل / روح)', fills: '(fills up = يتملي)', up: '(fills up = يتملي)' },
+  285: { fast: 'تصوم', heading: '(heading in = رايح)', in: '(heading in)' },
+  286: { make: '(make sure = اتأكد)' },
+  289: { keep: '(keep up with = حافظ على)', up: '(keep up with = حافظ على)', dry: 'ناشف / جاف' },
+  290: { bounce: '(bounce back = تتعافى وترجع لنشاطك)', back: '(bounce back = تتعافى)' }
 };
 
 const WORD_SPOKEN_ALIAS = {
