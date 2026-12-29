@@ -458,12 +458,39 @@ const LIBRARY = [
       { n: 289, t: "Keep up with your hydration when you're driving in that dry California heat." },
       { n: 290, t: "Give yourself a full day of recovery to bounce back after the procedure." }
     ]
+  },
+  {
+    name: "30 · Day 14 – Government, Mail & Civic Life – Part 1 (291–300)",
+    tr: [
+      "احجز ميعاد أونلاين دايماً قبل ما تروح إدارة المرور (DMV).",
+      "اتأكد إنك خلصت تجديد الرخصة قبل ما غرامات التأخير تنزل عليك.",
+      "يا إما تدفع المخالفة يا تعترض عليها قبل ما ميعاد المحكمة ييجي.",
+      "طنّش الرسايل الوهمية اللي بتقولك إن جالك استدعاء رسمي من المحكمة.",
+      "لازم تروح لموثق رسمي عشان يعتمد ويمضي على التوكيل ده.",
+      "اتأكد إنك مرفق إقرار ممضي عشان يدعم الطلب بتاعك.",
+      "خلي بالك، قوانين المرور بتتغير من مدينة للتانية جوه مقاطعة لوس أنجلوس.",
+      "راجع القرار المحلي للمنطقة عشان تعرف مواعيد تنظيف الشوارع بالظبط.",
+      "قوانين تقسيم المناطق مبتسمحش بيافطات تجارية كبيرة في الشوارع السكنية.",
+      "اطلب من الموظف يختم ويعتمد النسخة دي عشان تقدر تقدمها في القنصلية."
+    ],
+    sentences: [
+      { n: 291, t: "Always book an appointment online before you head to the DMV." },
+      { n: 292, t: "Make sure you finish your registration renewal before the late fees kick in." },
+      { n: 293, t: "Either pay or fight the citation before your court date comes up." },
+      { n: 294, t: "Just ignore those spam texts claiming you got hit with a legal subpoena." },
+      { n: 295, t: "You gotta grab a notary to sign off on that power of attorney." },
+      { n: 296, t: "Make sure you attach a signed affidavit to back up your claim." },
+      { n: 297, t: "Heads up, traffic rules can change by city jurisdiction all across LA County." },
+      { n: 298, t: "Check the local ordinance so you know the exact street sweeping hours." },
+      { n: 299, t: "Local zoning rules don't allow big business signs on residential blocks." },
+      { n: 300, t: "Ask the clerk to certify that copy so you can hand it in at the consulate." }
+    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v68', APP_DATE = '28 Dec 2026';
-const LIB_VERSION = 20;
+const APP_VERSION = 'v69', APP_DATE = '28 Dec 2026';
+const LIB_VERSION = 21;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -757,7 +784,17 @@ const WORDS = {
   287: ["Coverage", "التغطية التأمينية"],
   288: ["Claim denial", "رفض مطالبة تأمينية"],
   289: ["Hydration", "ترطيب الجسم بالسوائل"],
-  290: ["Recovery", "تعاف / فترة استشفاء"]
+  290: ["Recovery", "تعاف / فترة استشفاء"],
+  291: ["DMV", "إدارة المركبات والمحركات"],
+  292: ["Renewal", "تجديد"],
+  293: ["Citation", "مخالفة مرورية / استدعاء"],
+  294: ["Subpoena", "أمر استدعاء رسمي"],
+  295: ["Notary", "موثق رسمي"],
+  296: ["Affidavit", "إقرار مشفوع بالقسم"],
+  297: ["Jurisdiction", "الاختصاص القضائي / النطاق الإداري"],
+  298: ["Ordinance", "قرار بلدي / لائحة محلية"],
+  299: ["Zoning", "تصنيف استخدام الأراضي"],
+  300: ["Certify", "يصادق / يعتمد رسمياً"]
 };
 
 function validateLibrary() {
@@ -983,7 +1020,8 @@ const WORD_DICT = {
   heads: 'رؤوس', allow: 'يسمح', substitutions: 'بدائل في الطلبات', special: 'عرض خاص / مميز', noon: 'الظهر', another: 'تاني / أخرى', refills: 'إعادة تعبئة', complimentary: 'مجاني / مقدم من المكان', counter: 'الكاونتر', gratuity: 'إكرامية / بقشيش', already: 'بالفعل', groups: 'مجموعات', itemized: 'مفصل بالبنود', surcharge: 'رسوم إضافية', orders: 'طلبات', bucks: 'دولارات (عامية)', tuesday: 'يوم التلات', restock: 'إعادة توفير البضاعة', shelves: 'رفوف', scored: 'لقط / جاب بسعر حلو', nice: 'حلو / جميل', jacket: 'جاكيت', clearance: 'تصفية / تخفيض نهائي', half: 'نص', exchange: 'استبدال', days: 'أيام', voucher: 'قسيمة / كوبون', name: 'اسم', waitlist: 'قائمة الانتظار', patio: 'قعدة بره / فناء', table: 'ترابيزة',
   totally: 'تمامًا / عادي خالص', split: 'يقسم', plate: 'طبق', portion: 'حصة / كمية الوجبة', sizes: 'أحجام / مقاسات', huge: 'ضخم / كبير أوي', seasoning: 'تتبيلة / بهارات', side: 'جنب', too: 'زيادة عن اللزوم', spicy: 'حراق / مشطشط', napkins: 'مناديل', condiments: 'صلصات وتوابل مرافقة', question: 'سؤال', combo: 'وجبة كومبو / عرض', beverage: 'مشروب', bistro: 'مقهى ومطعم صغير', avenue: 'شارع رئيسي / جادة', courier: 'مندوب توصيل', dropped: 'ساب / نزل', mailroom: 'غرفة البريد', dry: 'جاف', cleaning: 'تنظيف', turnaround: 'مدة الإنجاز / التسليم', throw: 'يرمي / يحط', coat: 'بالطو / معطف', washer: 'غسالة', needs: 'بيحتاج', cleaned: 'يتنضف', tailor: 'ترزي', knocked: 'خلص / أنجز', hem: 'طرف / تَنية البنطلون', alteration: 'تعديل / تقصير ملابس', breath: 'نَفَس', haggle: 'مساومة / فصال', prices: 'أسعار', chain: 'سلسلة محلات', stores: 'محلات',
   twentydollar: 'عشرين دولار', copay: 'مبلغ التحمل الثابت للزيارة', only: 'بس / فقط', deductible: 'المبلغ المقتطع السنوي قبل التغطية', primary: 'أساسي / أولي', doctor: 'دكتور', referral: 'تحويل طبي لمتخصص', dermatologist: 'دكتور جلدية', lab: 'معمل تحاليل', surprise: 'مفاجئ / فجأة', generic: 'بديل (دواء بنفس المادة الفعالة)', meds: 'أدوية', outofpocket: 'الدفع المباشر من جيبك', costs: 'تكاليف / مصاريف', low: 'قليل / منخفض', pharmacy: 'صيدلية', pings: 'يبعت تنبيه / إشعار', prescription: 'وصفة طبية / روشتة', tap: 'افتح / دوس على', refill: 'إعادة صرف الدواء', pharmacist: 'صيدلي', dosage: 'الجرعة المحددة', meals: 'وجبات / أكل', drowsiness: 'نعاس / دوخة بسيطة', possible: 'محتمل / ممكن', effects: 'آثار / أعراض', med: 'دواء', skip: 'فكك من / سيّبك من', er: 'الطوارئ (ER)', care: 'رعاية', sprains: 'التواءات',
-  intake: 'تسجيل / إدخال بيانات', symptom: 'عرض مرضي', triage: 'فرز الحالات حسب الأولوية', decides: 'بيحدد / بيقرر', who: 'مين / اللي', seen: 'يتشاف / يدخل للدكتور', checkup: 'فحص دوري', member: 'عضو / مشترك', portal: 'بوابة / موقع إلكتروني', dental: 'أسنان', coverage: 'التغطية التأمينية', stress: 'يقلق / يتوتر', denial: 'رفض', hydration: 'ترطيب الجسم بالسوائل', heat: 'حر / حرارة', recovery: 'تعافٍ / فترة استشفاء', bounce: 'يرجع / يقوم تاني'
+  intake: 'تسجيل / إدخال بيانات', symptom: 'عرض مرضي', triage: 'فرز الحالات حسب الأولوية', decides: 'بيحدد / بيقرر', who: 'مين / اللي', seen: 'يتشاف / يدخل للدكتور', checkup: 'فحص دوري', member: 'عضو / مشترك', portal: 'بوابة / موقع إلكتروني', dental: 'أسنان', coverage: 'التغطية التأمينية', stress: 'يقلق / يتوتر', denial: 'رفض', hydration: 'ترطيب الجسم بالسوائل', heat: 'حر / حرارة', recovery: 'تعافٍ / فترة استشفاء', bounce: 'يرجع / يقوم تاني',
+  either: 'يا إما / أي منهما', fight: 'يعترض على / يقاوم', citation: 'مخالفة مرورية / استدعاء', court: 'محكمة', ignore: 'طنّش / تجاهل', spam: 'رسايل مزعجة / وهمية', claiming: 'بتدّعي / بتقول', legal: 'قانوني / رسمي', subpoena: 'أمر استدعاء رسمي', notary: 'موثق رسمي', attorney: 'محامي / وكيل قانوني', attach: 'يرفق', affidavit: 'إقرار مشفوع بالقسم', rules: 'قوانين / قواعد', jurisdiction: 'الاختصاص القضائي / النطاق الإداري', across: 'في كل أنحاء / عبر', la: 'لوس أنجلوس (LA)', county: 'مقاطعة', ordinance: 'قرار بلدي / لائحة محلية', zoning: 'تصنيف استخدام الأراضي / تقسيم المناطق', clerk: 'موظف', certify: 'يصادق / يعتمد رسمياً', hand: 'يسلم / يدي باليد', consulate: 'قنصلية'
 };
 
 const WORD_STEMS = {
@@ -1119,7 +1157,17 @@ const CONTEXT_WORD_DICT = {
   285: { fast: 'تصوم', heading: '(heading in = رايح)', in: '(heading in)' },
   286: { make: '(make sure = اتأكد)' },
   289: { keep: '(keep up with = حافظ على)', up: '(keep up with = حافظ على)', dry: 'ناشف / جاف' },
-  290: { bounce: '(bounce back = تتعافى وترجع لنشاطك)', back: '(bounce back = تتعافى)' }
+  290: { bounce: '(bounce back = تتعافى وترجع لنشاطك)', back: '(bounce back = تتعافى)' },
+  291: { book: 'احجز', head: 'تروح' },
+  292: { make: '(make sure = اتأكد)', kick: '(kick in = تبدأ تنزل عليك)', in: '(kick in)' },
+  293: { fight: 'تعترض عليها (في المحكمة)', comes: '(comes up = ييجي ميعاده)', up: '(comes up)' },
+  294: { hit: '(got hit with = جالك / نزلت عليك)' },
+  295: { grab: 'تروح لـ / تجيب', sign: '(sign off on = يعتمد ويمضي)', off: '(sign off on)', power: '(power of attorney = توكيل رسمي)', attorney: '(power of attorney = توكيل رسمي)' },
+  296: { make: '(make sure = اتأكد)', back: '(back up = يدعم / يثبت)', up: '(back up)', claim: 'طلبك / ادعاؤك' },
+  297: { heads: '(heads up = خلي بالك / تنبيه)' },
+  298: { sweeping: 'تنظيف / كنس' },
+  299: { blocks: 'الشوارع / المربعات السكنية', signs: 'يافطات / لافتات' },
+  300: { hand: '(hand it in = تقدمها / تسلمها)', in: '(hand it in)' }
 };
 
 const WORD_SPOKEN_ALIAS = {
