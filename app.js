@@ -512,66 +512,12 @@ const LIBRARY = [
       { n: 309, t: "Set up a payment plan so you can knock out those tax arrears slowly." },
       { n: 310, t: "Always do a quick redaction of your SSN before you upload any document." }
     ]
-  },
-  {
-    name: "32 · Day 15 – Taxes, Credit & Billing – Part 1 (311–320)",
-    tr: [
-      "ظبط الاستقطاع الضريبي من مرتبك بدري عشان متلاقيش عليك فاتورة ضرايب ضخمة.",
-      "تابع بريدك، الشركات عادةً بتبعت نموذج W-2 على أواخر شهر يناير.",
-      "لو شغال شغل حر، هيجيلك نموذج 1099 عشان تقدم بيه إقرارك الضريبي.",
-      "سجل الأميال اللي بتسوقها في الشغل عشان ده خصم ضريبي مهم جداً للسواقين.",
-      "خلي دايماً معاك فواتيرك واضحة ومنظمة احتياطي لو جالك تدقيق من مصلحة الضرايب.",
-      "اسأل الورشة لو تقدر تقسم فاتورة التصليح دي على 3 أقساط شهرية.",
-      "سدد رصيدك بدري عشان متلبسش في فوايد سنوية (APR) عالية.",
-      "حاول تخلي صرفك أقل من 30% من الحد الائتماني بتاع الكارت.",
-      "خلي بالك، استخدام نسبة كبيرة من الكارت ممكن ينزل التقييم الائتماني بتاعك مؤقتاً.",
-      "كلم البنك على طول واعمل اعتراض لو شفت أي خصم غريب على حسابك."
-    ],
-    sentences: [
-      { n: 311, t: "Adjust your withholding early so you don't get stuck owing a huge tax bill." },
-      { n: 312, t: "Watch your mail—employers usually send out your W-2 by late January." },
-      { n: 313, t: "If you're doing gig work, you'll get a 1099 form to file your taxes." },
-      { n: 314, t: "Track your business mileage because it's a super common deduction for drivers." },
-      { n: 315, t: "Always hang on to clean receipts just in case you ever face an IRS audit." },
-      { n: 316, t: "Ask the shop if you can split that repair bill into three monthly installments." },
-      { n: 317, t: "Pay off your balance early so you don't get hit with crazy APR charges." },
-      { n: 318, t: "Try to keep your spending below 30% of your total credit limit." },
-      { n: 319, t: "Heads up, high credit utilization can temporarily knock down your score." },
-      { n: 320, t: "Call your bank right away and file a dispute if you spot any weird charges." }
-    ]
-  },
-  {
-    name: "33 · Day 15 – Taxes, Credit & Billing – Part 2 (321–330)",
-    tr: [
-      "خلي إثبات التسليم معاك عشان متخسرش فلوسك لو المشتري عمل استرداد عبر البطاقة.",
-      "فعل الدفع التلقائي لفاتورة موبايلك عشان متلبسش غرامات تأخير أبداً.",
-      "ادفع المبلغ كامل خلال فترة السماح عشان تتفادى أي فوايد.",
-      "متسيبش أي حساب يتأخر في السداد، عشان ده بيضر فرصك في القروض بعدين.",
-      "خلص الفاتورة دي بسرعة قبل ما تتحول لشركات تحصيل الديون.",
-      "للمعلومية بس، ضرايب العقار عادةً بتتدفع أوتوماتيك من حساب الضمان (Escrow).",
-      "كل ما بتسدد جزء من القرض، صافي ملكيتك في البيت بيزيد أكتر.",
-      "اعمل حساب إهلاك العربية وإنت بتحسب مكسبك الحقيقي.",
-      "خلي دايماً معاك سيولة كفاية عشان تغطي أي تصليحات مفاجئة للعربية.",
-      "إنك تحافظ على تدفق فلوسك ثابت هو اللي بيحمي قدرتك المالية على المدى الطويل."
-    ],
-    sentences: [
-      { n: 321, t: "Keep delivery proof handy so you don't lose out if a buyer files a chargeback." },
-      { n: 322, t: "Turn on autopay for your phone bill so you never get dinged with late fees." },
-      { n: 323, t: "Pay the whole thing off during the grace period and you'll skip the interest." },
-      { n: 324, t: "Don't let an account go delinquent—it really hurts your chances to borrow later." },
-      { n: 325, t: "Sort that bill out ASAP before it gets sent over to collections." },
-      { n: 326, t: "Just so you know, property taxes usually get paid straight from your escrow account." },
-      { n: 327, t: "Every time you pay down the loan, you're building more equity in your place." },
-      { n: 328, t: "Factor in vehicle depreciation when you're figuring out your real profit." },
-      { n: 329, t: "Always keep enough liquidity on hand to cover surprise car repairs." },
-      { n: 330, t: "Keeping your cash flow steady is what protects your long-term solvency." }
-    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v1.2.3', APP_DATE = '29 Dec 2026';
-const LIB_VERSION = 24;
+const APP_VERSION = 'v1.3.0', APP_DATE = '29 Dec 2026';
+const LIB_VERSION = 22;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -885,27 +831,7 @@ const WORDS = {
   307: ["Consulate", "قنصلية"],
   308: ["Exemption", "إعفاء"],
   309: ["Arrears", "متأخرات مستحقة"],
-  310: ["Redaction", "حجب / طمس البيانات الحساسة"],
-  311: ["Withholding", "الاستقطاع الضريبي من الراتب"],
-  312: ["W-2", "نموذج بيانات الأجور والضرائب"],
-  313: ["1099", "نموذج دخل العمل الحر / المقاولين"],
-  314: ["Deduction", "خصم ضريبي"],
-  315: ["Audit", "مراجعة / تدقيق ضريبي"],
-  316: ["Installment", "قسط"],
-  317: ["APR", "معدل الفائدة السنوي"],
-  318: ["Credit limit", "الحد الائتماني للبطاقة"],
-  319: ["Utilization", "نسبة استخدام الائتمان"],
-  320: ["Dispute", "اعتراض / نزاع على معاملة"],
-  321: ["Chargeback", "استرداد قسري للمبلغ عبر البطاقة"],
-  322: ["Autopay", "الدفع التلقائي"],
-  323: ["Grace period", "فترة سماح دون فوائد"],
-  324: ["Delinquent", "متأخر عن السداد"],
-  325: ["Collections", "تحصيل الديون المتأخرة"],
-  326: ["Escrow", "حساب ضمان / وسيط مالي"],
-  327: ["Equity", "صافي الملكية / القيمة الصافية"],
-  328: ["Depreciation", "إهلاك / انخفاض قيمة الأصل"],
-  329: ["Liquidity", "سيولة نقدية"],
-  330: ["Solvency", "ملاءة مالية / قدرة على الوفاء"]
+  310: ["Redaction", "حجب / طمس البيانات الحساسة"]
 };
 
 function validateLibrary() {
@@ -1132,37 +1058,7 @@ const WORD_DICT = {
   totally: 'تمامًا / عادي خالص', split: 'يقسم', plate: 'طبق', portion: 'حصة / كمية الوجبة', sizes: 'أحجام / مقاسات', huge: 'ضخم / كبير أوي', seasoning: 'تتبيلة / بهارات', side: 'جنب', too: 'زيادة عن اللزوم', spicy: 'حراق / مشطشط', napkins: 'مناديل', condiments: 'صلصات وتوابل مرافقة', question: 'سؤال', combo: 'وجبة كومبو / عرض', beverage: 'مشروب', bistro: 'مقهى ومطعم صغير', avenue: 'شارع رئيسي / جادة', courier: 'مندوب توصيل', dropped: 'ساب / نزل', mailroom: 'غرفة البريد', dry: 'جاف', cleaning: 'تنظيف', turnaround: 'مدة الإنجاز / التسليم', throw: 'يرمي / يحط', coat: 'بالطو / معطف', washer: 'غسالة', needs: 'بيحتاج', cleaned: 'يتنضف', tailor: 'ترزي', knocked: 'خلص / أنجز', hem: 'طرف / تَنية البنطلون', alteration: 'تعديل / تقصير ملابس', breath: 'نَفَس', haggle: 'مساومة / فصال', prices: 'أسعار', chain: 'سلسلة محلات', stores: 'محلات',
   twentydollar: 'عشرين دولار', copay: 'مبلغ التحمل الثابت للزيارة', only: 'بس / فقط', deductible: 'المبلغ المقتطع السنوي قبل التغطية', primary: 'أساسي / أولي', doctor: 'دكتور', referral: 'تحويل طبي لمتخصص', dermatologist: 'دكتور جلدية', lab: 'معمل تحاليل', surprise: 'مفاجئ / فجأة', generic: 'بديل (دواء بنفس المادة الفعالة)', meds: 'أدوية', outofpocket: 'الدفع المباشر من جيبك', costs: 'تكاليف / مصاريف', low: 'قليل / منخفض', pharmacy: 'صيدلية', pings: 'يبعت تنبيه / إشعار', prescription: 'وصفة طبية / روشتة', tap: 'افتح / دوس على', refill: 'إعادة صرف الدواء', pharmacist: 'صيدلي', dosage: 'الجرعة المحددة', meals: 'وجبات / أكل', drowsiness: 'نعاس / دوخة بسيطة', possible: 'محتمل / ممكن', effects: 'آثار / أعراض', med: 'دواء', skip: 'فكك من / سيّبك من', er: 'الطوارئ (ER)', care: 'رعاية', sprains: 'التواءات',
   intake: 'تسجيل / إدخال بيانات', symptom: 'عرض مرضي', triage: 'فرز الحالات حسب الأولوية', decides: 'بيحدد / بيقرر', who: 'مين / اللي', seen: 'يتشاف / يدخل للدكتور', checkup: 'فحص دوري', member: 'عضو / مشترك', portal: 'بوابة / موقع إلكتروني', dental: 'أسنان', coverage: 'التغطية التأمينية', stress: 'يقلق / يتوتر', denial: 'رفض', hydration: 'ترطيب الجسم بالسوائل', heat: 'حر / حرارة', recovery: 'تعافٍ / فترة استشفاء', bounce: 'يرجع / يقوم تاني',
-  either: 'يا إما / أي منهما', fight: 'يعترض على / يقاوم', citation: 'مخالفة مرورية / استدعاء', court: 'محكمة', ignore: 'طنّش / تجاهل', spam: 'رسايل مزعجة / وهمية', claiming: 'بتدّعي / بتقول', legal: 'قانوني / رسمي', subpoena: 'أمر استدعاء رسمي', notary: 'موثق رسمي', attorney: 'محامي / وكيل قانوني', attach: 'يرفق', affidavit: 'إقرار مشفوع بالقسم', rules: 'قوانين / قواعد', jurisdiction: 'الاختصاص القضائي / النطاق الإداري', across: 'في كل أنحاء / عبر', la: 'لوس أنجلوس (LA)', county: 'مقاطعة', ordinance: 'قرار بلدي / لائحة محلية', zoning: 'تصنيف استخدام الأراضي / تقسيم المناطق', clerk: 'موظف', certify: 'يصادق / يعتمد رسمياً', hand: 'يسلم / يدي باليد', consulate: 'قنصلية', certified: 'مسجل / معتمد', mail: 'بريد / جوابات', po: 'بريد (PO Box = صندوق بريد)', sitting: 'قاعد / موجود', forwarding: 'تحويل البريد', sleep: 'ينام / يكسل', jury: 'هيئة محلفين', duty: 'واجب / خدمة', summons: 'استدعاء رسمي', respond: 'يرد / يستجيب', ballot: 'بطاقة اقتراع / ورقة تصويت', official: 'رسمي', voter: 'ناخب', guide: 'دليل / إرشاد', polling: 'تصويت / اقتراع', precinct: 'دائرة انتخابية / لجنة', passport: 'جواز سفر / باسبور', stuck: 'متعطل / محشور', qualifies: 'يستحق / ينطبق عليه', exemption: 'إعفاء', arrears: 'متأخرات مستحقة', slowly: 'ببطء / واحدة واحدة', redaction: 'حجب / طمس بيانات حساسة', ssn: 'رقم الضمان الاجتماعي (SSN)', upload: 'يرفع (ملف على النت)', adjust: 'يظبط / يعدّل', withholding: 'الاستقطاع الضريبي من الراتب', owing: 'مديون بـ / عليه فلوس', employers: 'أصحاب العمل / الشركات', w2: 'نموذج بيانات الأجور والضرائب (W-2)', january: 'شهر يناير', gig: 'شغل حر / بالطلب', mileage: 'عدد الأميال المقطوعة', common: 'شائع / منتشر', deduction: 'خصم ضريبي', hang: 'يحتفظ / يعلّق', face: 'يواجه / وش', irs: 'مصلحة الضرايب الأمريكية (IRS)', audit: 'مراجعة / تدقيق ضريبي', installments: 'أقساط', apr: 'معدل الفائدة السنوي (APR)', spending: 'صرف / إنفاق', below: 'أقل من / تحت', utilization: 'نسبة استخدام الائتمان', temporarily: 'مؤقتاً', score: 'تقييم / درجة ائتمانية', dispute: 'اعتراض / نزاع على معاملة', weird: 'غريب',
-  handy: 'جاهز / في متناول إيدك',
-  lose: 'يخسر',
-  buyer: 'مشتري',
-  chargeback: 'استرداد قسري للمبلغ عبر البطاقة',
-  dinged: 'يتغرم / يتعاقب بغرامة',
-  grace: 'سماح',
-  period: 'فترة / مدة',
-  interest: 'فائدة / فوايد',
-  delinquent: 'متأخر عن السداد',
-  hurts: 'يضر / يأذي',
-  chances: 'فرص',
-  borrow: 'يستلف / ياخد قرض',
-  asap: 'بأسرع وقت ممكن (ASAP)',
-  sent: 'اتبعت / اتحول',
-  collections: 'تحصيل الديون المتأخرة',
-  property: 'عقار / ملك',
-  escrow: 'حساب ضمان / وسيط مالي',
-  loan: 'قرض',
-  equity: 'صافي الملكية / القيمة الصافية',
-  place: 'مكان / بيت',
-  factor: 'عامل / اعمل حساب',
-  depreciation: 'إهلاك / انخفاض قيمة الأصل',
-  real: 'حقيقي',
-  profit: 'مكسب / ربح',
-  liquidity: 'سيولة نقدية',
-  flow: 'تدفق',
-  steady: 'ثابت / مستقر',
-  protects: 'يحمي',
-  longterm: 'على المدى الطويل',
-  solvency: 'ملاءة مالية / قدرة على الوفاء'
+  either: 'يا إما / أي منهما', fight: 'يعترض على / يقاوم', citation: 'مخالفة مرورية / استدعاء', court: 'محكمة', ignore: 'طنّش / تجاهل', spam: 'رسايل مزعجة / وهمية', claiming: 'بتدّعي / بتقول', legal: 'قانوني / رسمي', subpoena: 'أمر استدعاء رسمي', notary: 'موثق رسمي', attorney: 'محامي / وكيل قانوني', attach: 'يرفق', affidavit: 'إقرار مشفوع بالقسم', rules: 'قوانين / قواعد', jurisdiction: 'الاختصاص القضائي / النطاق الإداري', across: 'في كل أنحاء / عبر', la: 'لوس أنجلوس (LA)', county: 'مقاطعة', ordinance: 'قرار بلدي / لائحة محلية', zoning: 'تصنيف استخدام الأراضي / تقسيم المناطق', clerk: 'موظف', certify: 'يصادق / يعتمد رسمياً', hand: 'يسلم / يدي باليد', consulate: 'قنصلية', certified: 'مسجل / معتمد', mail: 'بريد / جوابات', po: 'بريد (PO Box = صندوق بريد)', sitting: 'قاعد / موجود', forwarding: 'تحويل البريد', sleep: 'ينام / يكسل', jury: 'هيئة محلفين', duty: 'واجب / خدمة', summons: 'استدعاء رسمي', respond: 'يرد / يستجيب', ballot: 'بطاقة اقتراع / ورقة تصويت', official: 'رسمي', voter: 'ناخب', guide: 'دليل / إرشاد', polling: 'تصويت / اقتراع', precinct: 'دائرة انتخابية / لجنة', passport: 'جواز سفر / باسبور', stuck: 'متعطل / محشور', qualifies: 'يستحق / ينطبق عليه', exemption: 'إعفاء', arrears: 'متأخرات مستحقة', slowly: 'ببطء / واحدة واحدة', redaction: 'حجب / طمس بيانات حساسة', ssn: 'رقم الضمان الاجتماعي (SSN)', upload: 'يرفع (ملف على النت)'
 };
 
 const WORD_STEMS = {
@@ -1318,27 +1214,7 @@ const CONTEXT_WORD_DICT = {
   307: { portal: 'بوابة إلكترونية / موقع', stuck: '(get stuck = تتعطل)' },
   308: { go: '(go ahead = اسأل / اتفضل)', ahead: '(go ahead)' },
   309: { knock: '(knock out = تخلص / تسدد)', slowly: 'واحدة واحدة / بالتدريج' },
-  310: { ssn: 'رقم الضمان الاجتماعي (Social Security Number)' },
-  311: { stuck: '(get stuck owing = تلاقي عليك مبلغ متراكم)' },
-  312: { send: '(send out = تبعت)' },
-  313: { gig: '(gig work = شغل حر / بالطلب)', file: '(file your taxes = تقدم إقرارك الضريبي)' },
-  314: { super: 'مهم / شائع جداً', common: 'شائع / منتشر' },
-  315: { hang: '(hang on to = خلي معاك / احتفظ بـ)', on: '(hang on to)', clean: 'واضحة ومنظمة' },
-  316: { shop: 'الورشة' },
-  317: { pay: '(pay off = سدد بالكامل)', off: '(pay off)', hit: '(get hit with = تلبس في / تنزل عليك)', crazy: 'عالية جداً' },
-  318: { credit: '(credit limit = الحد الائتماني)', limit: '(credit limit = الحد الائتماني)' },
-  319: { heads: '(heads up = خلي بالك / تنبيه)', knock: '(knock down = ينزل / يقلل)', down: '(knock down)' },
-  320: { file: '(file a dispute = اعمل اعتراض رسمي)', spot: 'تشوف / تلاحظ', right: '(right away = على طول / فوراً)' },
-  321: { lose: '(lose out = تخسر حقك / فلوسك)', handy: 'جاهز / في متناول إيدك', buyer: 'مشتري', chargeback: 'استرداد قسري للمبلغ عبر البطاقة' },
-  322: { dinged: '(get dinged with = تتغرم / تلبس غرامة)', turn: '(turn on = فعل / شغل)', autopay: 'الدفع التلقائي' },
-  323: { whole: 'كامل / كله على بعضه', off: '(pay off = تسدد كامل)', grace: '(grace period = فترة سماح دون فوائد)', skip: 'تتفادى / تتجنب', interest: 'فوايد' },
-  324: { go: '(go delinquent = يتأخر عن السداد)', delinquent: 'متأخر عن السداد', borrow: 'تستلف / تاخد قرض' },
-  325: { sort: '(sort out = خلّص / ظبّط)', asap: 'بأسرع وقت ممكن (ASAP)', collections: 'تحصيل الديون المتأخرة' },
-  326: { just: '(just so you know = للمعلومية بس)', property: 'عقار / ملك', straight: 'مباشرة / على طول', escrow: 'حساب ضمان / وسيط مالي' },
-  327: { down: '(pay down = تسدد جزء من)', equity: 'صافي الملكية / القيمة الصافية', place: 'بيتك / مكانك' },
-  328: { factor: '(factor in = اعمل حساب / خد في الاعتبار)', figuring: '(figuring out = تحسب / تفهم)', depreciation: 'إهلاك / انخفاض قيمة الأصل' },
-  329: { liquidity: 'سيولة نقدية', hand: '(on hand = متوفر معاك)', surprise: 'مفاجئ' },
-  330: { cash: '(cash flow = تدفق الفلوس)', steady: 'ثابت / مستقر', longterm: '(long-term = على المدى الطويل)', solvency: 'ملاءة مالية / قدرة على الوفاء' }
+  310: { ssn: 'رقم الضمان الاجتماعي (Social Security Number)' }
 };
 
 const WORD_SPOKEN_ALIAS = {
@@ -2203,13 +2079,27 @@ function voiceChoices() {
   }));
 }
 
+/* Sentences, Words removed, Level and Mode: shown when a file is tapped. Same controls, same saved choices. */
+function practiceHtml() {
+  const dd = (id, vals, cur) => `<div class="c-dd" id="${id}" data-value="${esc(String(cur))}"><button type="button" class="c-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="c-dd-val">${esc(String(cur))}</span><span class="c-dd-arr">▾</span></button><div class="c-dd-menu" role="listbox">${vals.map(v => `<button type="button" role="option" aria-selected="${String(v) === String(cur)}" class="c-dd-opt${String(v) === String(cur) ? ' selected' : ''}" data-val="${esc(String(v))}">${esc(String(v))}</button>`).join('')}</div></div>`;
+  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div></div>`;
+}
+function openPicker(title, start) {
+  const box = document.createElement('div');
+  box.className = 'picker';
+  box.innerHTML = `<div class="picker-box card" role="dialog" aria-modal="true"><div class="picker-head"><b>${esc(title)}</b><button type="button" class="sec" data-x aria-label="Close">✕</button></div>${practiceHtml()}<button type="button" class="picker-go" data-go>▶ Start</button></div>`;
+  app.appendChild(box);
+  bindSettings();
+  box.onclick = e => { if (e.target === box || e.target.closest('[data-x]')) box.remove(); };
+  box.querySelector('[data-go]').onclick = () => { box.remove(); start(); };
+}
 function settingsHtml() {
   const voices = voiceChoices(), voiceNow = (voices.find(x => x[1] === voiceCfg.name) || voices[0])[0];
   const dd = (id, vals, cur) => {
     const opts = vals.map(v => `<button type="button" role="option" aria-selected="${String(v) === String(cur)}" class="c-dd-opt${String(v) === String(cur) ? ' selected' : ''}" data-val="${esc(String(v))}">${esc(String(v))}</button>`).join('');
     return `<div class="c-dd" id="${id}" data-value="${esc(String(cur))}"><button type="button" class="c-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="c-dd-val">${esc(String(cur))}</span><span class="c-dd-arr">▾</span></button><div class="c-dd-menu" role="listbox">${opts}</div></div>`;
   };
-  return `<div class="setgrid"><div class="setitem"><span>Sentences</span>${dd('cnt', OPTS.count, cfg.count)}</div><div class="setitem"><span>Words removed</span>${dd('wds', OPTS.words, cfg.words)}</div><div class="setitem"><span>Level</span>${dd('lvl', OPTS.level, cfg.level)}</div><div class="setitem"><span>Mode</span>${dd('mde', OPTS.mode, cfg.mode)}</div><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div>${elevenOn() ? '' : `<div class="setitem"><span>Voice</span>${dd('vce', voices.map(x => x[0]), voiceNow)}</div>`}</div><div class="actions"><button class="sec ico" id="elv" type="button">App voice (ElevenLabs)</button></div>`;
+  return `<div class="setgrid"><div class="setitem"><span>Touch</span>${dd('tch', ['Normal', 'Firm'], prog.touch === 'firm' ? 'Firm' : 'Normal')}</div><div class="setitem"><span>Dark color</span>${dd('dkc', Object.keys(DARK_COLORS), prog.dark || 'Violet')}</div>${elevenOn() ? '' : `<div class="setitem"><span>Voice</span>${dd('vce', voices.map(x => x[0]), voiceNow)}</div>`}</div><div class="actions"><button class="sec ico" id="elv" type="button">App voice (ElevenLabs)</button></div>`;
 }
 function bindSettings() {
   const setDdDisabled = (id, disabled) => {
@@ -2472,7 +2362,7 @@ function pdfTitle(n) {
   const i = PDF_NUMS().indexOf(n);
   return i < 0 ? '' : LIBRARY[i].name.replace(/^\d+\s*\u00b7\s*/, '');
 }
-const settingsSummary = () => `${cfg.count} sentences · ${cfg.words} words removed · ${cfg.level} · ${cfg.mode}`;
+const settingsSummary = () => 'Color · Touch · Voice';
 function fileListHtml() {
   const q = searchQ.trim().toLowerCase();
   const items = LIBRARY.map((f, i) => ({ f, i })).filter(x => !q || x.f.name.toLowerCase().includes(q) || (/^\d+$/.test(q) && x.f.sentences.some(s => String(s.n) === q)));
@@ -2488,10 +2378,12 @@ function bindFiles() {
   app.querySelectorAll('[data-f]').forEach(b => {
     b.onclick = () => {
       const E = LIBRARY[+b.dataset.f];
-      sentences = withMeta(E);
-      baseLabel = E.name;
-      rounds = [];
-      startQuiz(sentences.map(s => ({ s, forced: [], dictOnly: cfg.mode === 'Dictation' })), baseLabel);
+      openPicker(E.name, () => {
+        sentences = withMeta(E);
+        baseLabel = E.name;
+        rounds = [];
+        startQuiz(sentences.map(s => ({ s, forced: [], dictOnly: cfg.mode === 'Dictation' })), baseLabel);
+      });
     };
   });
 }
@@ -2525,10 +2417,12 @@ function home() {
   document.getElementById('due').onclick = () => {
     const d = dueList();
     if (!d.length) return;
-    sentences = d;
-    baseLabel = 'Due';
-    rounds = [];
-    startQuiz(sentences.map(s => ({ s, forced: [], dictOnly: cfg.mode === 'Dictation' })), baseLabel);
+    openPicker('Due today', () => {
+      sentences = d;
+      baseLabel = 'Due';
+      rounds = [];
+      startQuiz(sentences.map(s => ({ s, forced: [], dictOnly: cfg.mode === 'Dictation' })), baseLabel);
+    });
   };
   const sq = document.getElementById('sq');
   document.getElementById('stg').onclick = () => {
@@ -2548,7 +2442,7 @@ function home() {
 let revSel = new Set();
 function reviewSelect() {
   scrollTopApp();
-  app.innerHTML = `<div class="card"><h2>Review — choose the PDFs to mix</h2><input id="rq" class="field" type="search" placeholder="Search by file name…" autocomplete="off"><div class="review-toolbar"><button class="sec ico" id="rall" type="button">Select all</button><button class="sec ico" id="rnone" type="button">Clear</button></div><div id="rlist"></div><p class="note" id="rcount"></p></div><div class="card"><h2>Settings</h2>${settingsHtml()}</div><div class="actions"><button class="main" id="rgo" type="button">Start review</button><button class="sec" id="rback" type="button">Back</button></div>`;
+  app.innerHTML = `<div class="card"><h2>Review — choose the PDFs to mix</h2><input id="rq" class="field" type="search" placeholder="Search by file name…" autocomplete="off"><div class="review-toolbar"><button class="sec ico" id="rall" type="button">Select all</button><button class="sec ico" id="rnone" type="button">Clear</button></div><div id="rlist"></div><p class="note" id="rcount"></p>${practiceHtml()}</div><div class="card"><h2>Settings</h2>${settingsHtml()}</div><div class="actions"><button class="main" id="rgo" type="button">Start review</button><button class="sec" id="rback" type="button">Back</button></div>`;
   bindSettings();
   const draw = () => {
     const f = document.getElementById('rq').value.trim().toLowerCase();
