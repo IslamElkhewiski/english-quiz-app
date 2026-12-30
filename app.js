@@ -512,12 +512,39 @@ const LIBRARY = [
       { n: 309, t: "Set up a payment plan so you can knock out those tax arrears slowly." },
       { n: 310, t: "Always do a quick redaction of your SSN before you upload any document." }
     ]
+  },
+  {
+    name: "32 · Day 15 – Taxes, Credit & Billing – Part 1 (311–320)",
+    tr: [
+      "ظبط الاستقطاع الضريبي من مرتبك بدري عشان متلاقيش عليك فاتورة ضرايب ضخمة.",
+      "تابع بريدك، الشركات عادةً بتبعت نموذج W-2 على أواخر شهر يناير.",
+      "لو شغال شغل حر، هيجيلك نموذج 1099 عشان تقدم بيه إقرارك الضريبي.",
+      "سجل الأميال اللي بتسوقها في الشغل عشان ده خصم ضريبي مهم جداً للسواقين.",
+      "خلي دايماً معاك فواتيرك واضحة ومنظمة احتياطي لو جالك تدقيق من مصلحة الضرايب.",
+      "اسأل الورشة لو تقدر تقسم فاتورة التصليح دي على 3 أقساط شهرية.",
+      "سدد رصيدك بدري عشان متلبسش في فوايد سنوية (APR) عالية.",
+      "حاول تخلي صرفك أقل من 30% من الحد الائتماني بتاع الكارت.",
+      "خلي بالك، استخدام نسبة كبيرة من الكارت ممكن ينزل التقييم الائتماني بتاعك مؤقتاً.",
+      "كلم البنك على طول واعمل اعتراض لو شفت أي خصم غريب على حسابك."
+    ],
+    sentences: [
+      { n: 311, t: "Adjust your withholding early so you don't get stuck owing a huge tax bill." },
+      { n: 312, t: "Watch your mail—employers usually send out your W-2 by late January." },
+      { n: 313, t: "If you're doing gig work, you'll get a 1099 form to file your taxes." },
+      { n: 314, t: "Track your business mileage because it's a super common deduction for drivers." },
+      { n: 315, t: "Always hang on to clean receipts just in case you ever face an IRS audit." },
+      { n: 316, t: "Ask the shop if you can split that repair bill into three monthly installments." },
+      { n: 317, t: "Pay off your balance early so you don't get hit with crazy APR charges." },
+      { n: 318, t: "Try to keep your spending below 30% of your total credit limit." },
+      { n: 319, t: "Heads up, high credit utilization can temporarily knock down your score." },
+      { n: 320, t: "Call your bank right away and file a dispute if you spot any weird charges." }
+    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v1.2.1', APP_DATE = '29 Dec 2026';
-const LIB_VERSION = 22;
+const APP_VERSION = 'v1.2.2', APP_DATE = '29 Dec 2026';
+const LIB_VERSION = 23;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -831,7 +858,17 @@ const WORDS = {
   307: ["Consulate", "قنصلية"],
   308: ["Exemption", "إعفاء"],
   309: ["Arrears", "متأخرات مستحقة"],
-  310: ["Redaction", "حجب / طمس البيانات الحساسة"]
+  310: ["Redaction", "حجب / طمس البيانات الحساسة"],
+  311: ["Withholding", "الاستقطاع الضريبي من الراتب"],
+  312: ["W-2", "نموذج بيانات الأجور والضرائب"],
+  313: ["1099", "نموذج دخل العمل الحر / المقاولين"],
+  314: ["Deduction", "خصم ضريبي"],
+  315: ["Audit", "مراجعة / تدقيق ضريبي"],
+  316: ["Installment", "قسط"],
+  317: ["APR", "معدل الفائدة السنوي"],
+  318: ["Credit limit", "الحد الائتماني للبطاقة"],
+  319: ["Utilization", "نسبة استخدام الائتمان"],
+  320: ["Dispute", "اعتراض / نزاع على معاملة"]
 };
 
 function validateLibrary() {
@@ -1058,7 +1095,7 @@ const WORD_DICT = {
   totally: 'تمامًا / عادي خالص', split: 'يقسم', plate: 'طبق', portion: 'حصة / كمية الوجبة', sizes: 'أحجام / مقاسات', huge: 'ضخم / كبير أوي', seasoning: 'تتبيلة / بهارات', side: 'جنب', too: 'زيادة عن اللزوم', spicy: 'حراق / مشطشط', napkins: 'مناديل', condiments: 'صلصات وتوابل مرافقة', question: 'سؤال', combo: 'وجبة كومبو / عرض', beverage: 'مشروب', bistro: 'مقهى ومطعم صغير', avenue: 'شارع رئيسي / جادة', courier: 'مندوب توصيل', dropped: 'ساب / نزل', mailroom: 'غرفة البريد', dry: 'جاف', cleaning: 'تنظيف', turnaround: 'مدة الإنجاز / التسليم', throw: 'يرمي / يحط', coat: 'بالطو / معطف', washer: 'غسالة', needs: 'بيحتاج', cleaned: 'يتنضف', tailor: 'ترزي', knocked: 'خلص / أنجز', hem: 'طرف / تَنية البنطلون', alteration: 'تعديل / تقصير ملابس', breath: 'نَفَس', haggle: 'مساومة / فصال', prices: 'أسعار', chain: 'سلسلة محلات', stores: 'محلات',
   twentydollar: 'عشرين دولار', copay: 'مبلغ التحمل الثابت للزيارة', only: 'بس / فقط', deductible: 'المبلغ المقتطع السنوي قبل التغطية', primary: 'أساسي / أولي', doctor: 'دكتور', referral: 'تحويل طبي لمتخصص', dermatologist: 'دكتور جلدية', lab: 'معمل تحاليل', surprise: 'مفاجئ / فجأة', generic: 'بديل (دواء بنفس المادة الفعالة)', meds: 'أدوية', outofpocket: 'الدفع المباشر من جيبك', costs: 'تكاليف / مصاريف', low: 'قليل / منخفض', pharmacy: 'صيدلية', pings: 'يبعت تنبيه / إشعار', prescription: 'وصفة طبية / روشتة', tap: 'افتح / دوس على', refill: 'إعادة صرف الدواء', pharmacist: 'صيدلي', dosage: 'الجرعة المحددة', meals: 'وجبات / أكل', drowsiness: 'نعاس / دوخة بسيطة', possible: 'محتمل / ممكن', effects: 'آثار / أعراض', med: 'دواء', skip: 'فكك من / سيّبك من', er: 'الطوارئ (ER)', care: 'رعاية', sprains: 'التواءات',
   intake: 'تسجيل / إدخال بيانات', symptom: 'عرض مرضي', triage: 'فرز الحالات حسب الأولوية', decides: 'بيحدد / بيقرر', who: 'مين / اللي', seen: 'يتشاف / يدخل للدكتور', checkup: 'فحص دوري', member: 'عضو / مشترك', portal: 'بوابة / موقع إلكتروني', dental: 'أسنان', coverage: 'التغطية التأمينية', stress: 'يقلق / يتوتر', denial: 'رفض', hydration: 'ترطيب الجسم بالسوائل', heat: 'حر / حرارة', recovery: 'تعافٍ / فترة استشفاء', bounce: 'يرجع / يقوم تاني',
-  either: 'يا إما / أي منهما', fight: 'يعترض على / يقاوم', citation: 'مخالفة مرورية / استدعاء', court: 'محكمة', ignore: 'طنّش / تجاهل', spam: 'رسايل مزعجة / وهمية', claiming: 'بتدّعي / بتقول', legal: 'قانوني / رسمي', subpoena: 'أمر استدعاء رسمي', notary: 'موثق رسمي', attorney: 'محامي / وكيل قانوني', attach: 'يرفق', affidavit: 'إقرار مشفوع بالقسم', rules: 'قوانين / قواعد', jurisdiction: 'الاختصاص القضائي / النطاق الإداري', across: 'في كل أنحاء / عبر', la: 'لوس أنجلوس (LA)', county: 'مقاطعة', ordinance: 'قرار بلدي / لائحة محلية', zoning: 'تصنيف استخدام الأراضي / تقسيم المناطق', clerk: 'موظف', certify: 'يصادق / يعتمد رسمياً', hand: 'يسلم / يدي باليد', consulate: 'قنصلية', certified: 'مسجل / معتمد', mail: 'بريد / جوابات', po: 'بريد (PO Box = صندوق بريد)', sitting: 'قاعد / موجود', forwarding: 'تحويل البريد', sleep: 'ينام / يكسل', jury: 'هيئة محلفين', duty: 'واجب / خدمة', summons: 'استدعاء رسمي', respond: 'يرد / يستجيب', ballot: 'بطاقة اقتراع / ورقة تصويت', official: 'رسمي', voter: 'ناخب', guide: 'دليل / إرشاد', polling: 'تصويت / اقتراع', precinct: 'دائرة انتخابية / لجنة', passport: 'جواز سفر / باسبور', stuck: 'متعطل / محشور', qualifies: 'يستحق / ينطبق عليه', exemption: 'إعفاء', arrears: 'متأخرات مستحقة', slowly: 'ببطء / واحدة واحدة', redaction: 'حجب / طمس بيانات حساسة', ssn: 'رقم الضمان الاجتماعي (SSN)', upload: 'يرفع (ملف على النت)'
+  either: 'يا إما / أي منهما', fight: 'يعترض على / يقاوم', citation: 'مخالفة مرورية / استدعاء', court: 'محكمة', ignore: 'طنّش / تجاهل', spam: 'رسايل مزعجة / وهمية', claiming: 'بتدّعي / بتقول', legal: 'قانوني / رسمي', subpoena: 'أمر استدعاء رسمي', notary: 'موثق رسمي', attorney: 'محامي / وكيل قانوني', attach: 'يرفق', affidavit: 'إقرار مشفوع بالقسم', rules: 'قوانين / قواعد', jurisdiction: 'الاختصاص القضائي / النطاق الإداري', across: 'في كل أنحاء / عبر', la: 'لوس أنجلوس (LA)', county: 'مقاطعة', ordinance: 'قرار بلدي / لائحة محلية', zoning: 'تصنيف استخدام الأراضي / تقسيم المناطق', clerk: 'موظف', certify: 'يصادق / يعتمد رسمياً', hand: 'يسلم / يدي باليد', consulate: 'قنصلية', certified: 'مسجل / معتمد', mail: 'بريد / جوابات', po: 'بريد (PO Box = صندوق بريد)', sitting: 'قاعد / موجود', forwarding: 'تحويل البريد', sleep: 'ينام / يكسل', jury: 'هيئة محلفين', duty: 'واجب / خدمة', summons: 'استدعاء رسمي', respond: 'يرد / يستجيب', ballot: 'بطاقة اقتراع / ورقة تصويت', official: 'رسمي', voter: 'ناخب', guide: 'دليل / إرشاد', polling: 'تصويت / اقتراع', precinct: 'دائرة انتخابية / لجنة', passport: 'جواز سفر / باسبور', stuck: 'متعطل / محشور', qualifies: 'يستحق / ينطبق عليه', exemption: 'إعفاء', arrears: 'متأخرات مستحقة', slowly: 'ببطء / واحدة واحدة', redaction: 'حجب / طمس بيانات حساسة', ssn: 'رقم الضمان الاجتماعي (SSN)', upload: 'يرفع (ملف على النت)', adjust: 'يظبط / يعدّل', withholding: 'الاستقطاع الضريبي من الراتب', owing: 'مديون بـ / عليه فلوس', employers: 'أصحاب العمل / الشركات', w2: 'نموذج بيانات الأجور والضرائب (W-2)', january: 'شهر يناير', gig: 'شغل حر / بالطلب', mileage: 'عدد الأميال المقطوعة', common: 'شائع / منتشر', deduction: 'خصم ضريبي', hang: 'يحتفظ / يعلّق', face: 'يواجه / وش', irs: 'مصلحة الضرايب الأمريكية (IRS)', audit: 'مراجعة / تدقيق ضريبي', installments: 'أقساط', apr: 'معدل الفائدة السنوي (APR)', spending: 'صرف / إنفاق', below: 'أقل من / تحت', utilization: 'نسبة استخدام الائتمان', temporarily: 'مؤقتاً', score: 'تقييم / درجة ائتمانية', dispute: 'اعتراض / نزاع على معاملة', weird: 'غريب'
 };
 
 const WORD_STEMS = {
@@ -1214,7 +1251,17 @@ const CONTEXT_WORD_DICT = {
   307: { portal: 'بوابة إلكترونية / موقع', stuck: '(get stuck = تتعطل)' },
   308: { go: '(go ahead = اسأل / اتفضل)', ahead: '(go ahead)' },
   309: { knock: '(knock out = تخلص / تسدد)', slowly: 'واحدة واحدة / بالتدريج' },
-  310: { ssn: 'رقم الضمان الاجتماعي (Social Security Number)' }
+  310: { ssn: 'رقم الضمان الاجتماعي (Social Security Number)' },
+  311: { stuck: '(get stuck owing = تلاقي عليك مبلغ متراكم)' },
+  312: { send: '(send out = تبعت)' },
+  313: { gig: '(gig work = شغل حر / بالطلب)', file: '(file your taxes = تقدم إقرارك الضريبي)' },
+  314: { super: 'مهم / شائع جداً', common: 'شائع / منتشر' },
+  315: { hang: '(hang on to = خلي معاك / احتفظ بـ)', on: '(hang on to)', clean: 'واضحة ومنظمة' },
+  316: { shop: 'الورشة' },
+  317: { pay: '(pay off = سدد بالكامل)', off: '(pay off)', hit: '(get hit with = تلبس في / تنزل عليك)', crazy: 'عالية جداً' },
+  318: { credit: '(credit limit = الحد الائتماني)', limit: '(credit limit = الحد الائتماني)' },
+  319: { heads: '(heads up = خلي بالك / تنبيه)', knock: '(knock down = ينزل / يقلل)', down: '(knock down)' },
+  320: { file: '(file a dispute = اعمل اعتراض رسمي)', spot: 'تشوف / تلاحظ', right: '(right away = على طول / فوراً)' }
 };
 
 const WORD_SPOKEN_ALIAS = {
