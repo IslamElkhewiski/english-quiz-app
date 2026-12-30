@@ -36,8 +36,9 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 | 30 | 30 · Day 14 – Government, Mail & Civic Life – Part 1 (291–300) | 291–300 | 30.pdf |
 | 31 | 31 · Day 14 – Government, Mail & Civic Life – Part 2 (301–310) | 301–310 | 31.pdf |
 | 32 | 32 · Day 15 – Taxes, Credit & Billing – Part 1 (311–320) | 311–320 | 32.pdf |
+| 33 | 33 · Day 15 – Taxes, Credit & Billing – Part 2 (321–330) | 321–330 | 33.pdf |
 
-**Next one to add:** 33 — sentences 321–330
+**Next one to add:** 34 — sentences 331–340
 
 ## Checklist for adding the next PDF
 

@@ -539,12 +539,39 @@ const LIBRARY = [
       { n: 319, t: "Heads up, high credit utilization can temporarily knock down your score." },
       { n: 320, t: "Call your bank right away and file a dispute if you spot any weird charges." }
     ]
+  },
+  {
+    name: "33 · Day 15 – Taxes, Credit & Billing – Part 2 (321–330)",
+    tr: [
+      "خلي إثبات التسليم معاك عشان متخسرش فلوسك لو المشتري عمل استرداد عبر البطاقة.",
+      "فعل الدفع التلقائي لفاتورة موبايلك عشان متلبسش غرامات تأخير أبداً.",
+      "ادفع المبلغ كامل خلال فترة السماح عشان تتفادى أي فوايد.",
+      "متسيبش أي حساب يتأخر في السداد، عشان ده بيضر فرصك في القروض بعدين.",
+      "خلص الفاتورة دي بسرعة قبل ما تتحول لشركات تحصيل الديون.",
+      "للمعلومية بس، ضرايب العقار عادةً بتتدفع أوتوماتيك من حساب الضمان (Escrow).",
+      "كل ما بتسدد جزء من القرض، صافي ملكيتك في البيت بيزيد أكتر.",
+      "اعمل حساب إهلاك العربية وإنت بتحسب مكسبك الحقيقي.",
+      "خلي دايماً معاك سيولة كفاية عشان تغطي أي تصليحات مفاجئة للعربية.",
+      "إنك تحافظ على تدفق فلوسك ثابت هو اللي بيحمي قدرتك المالية على المدى الطويل."
+    ],
+    sentences: [
+      { n: 321, t: "Keep delivery proof handy so you don't lose out if a buyer files a chargeback." },
+      { n: 322, t: "Turn on autopay for your phone bill so you never get dinged with late fees." },
+      { n: 323, t: "Pay the whole thing off during the grace period and you'll skip the interest." },
+      { n: 324, t: "Don't let an account go delinquent—it really hurts your chances to borrow later." },
+      { n: 325, t: "Sort that bill out ASAP before it gets sent over to collections." },
+      { n: 326, t: "Just so you know, property taxes usually get paid straight from your escrow account." },
+      { n: 327, t: "Every time you pay down the loan, you're building more equity in your place." },
+      { n: 328, t: "Factor in vehicle depreciation when you're figuring out your real profit." },
+      { n: 329, t: "Always keep enough liquidity on hand to cover surprise car repairs." },
+      { n: 330, t: "Keeping your cash flow steady is what protects your long-term solvency." }
+    ]
   }
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v1.2.2', APP_DATE = '29 Dec 2026';
-const LIB_VERSION = 23;
+const APP_VERSION = 'v1.2.3', APP_DATE = '29 Dec 2026';
+const LIB_VERSION = 24;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
    Used by Mode -> Words. 1-50: meanings written by Claude (the PDFs list the words without meanings); 51+ from the PDFs. */
@@ -868,7 +895,17 @@ const WORDS = {
   317: ["APR", "معدل الفائدة السنوي"],
   318: ["Credit limit", "الحد الائتماني للبطاقة"],
   319: ["Utilization", "نسبة استخدام الائتمان"],
-  320: ["Dispute", "اعتراض / نزاع على معاملة"]
+  320: ["Dispute", "اعتراض / نزاع على معاملة"],
+  321: ["Chargeback", "استرداد قسري للمبلغ عبر البطاقة"],
+  322: ["Autopay", "الدفع التلقائي"],
+  323: ["Grace period", "فترة سماح دون فوائد"],
+  324: ["Delinquent", "متأخر عن السداد"],
+  325: ["Collections", "تحصيل الديون المتأخرة"],
+  326: ["Escrow", "حساب ضمان / وسيط مالي"],
+  327: ["Equity", "صافي الملكية / القيمة الصافية"],
+  328: ["Depreciation", "إهلاك / انخفاض قيمة الأصل"],
+  329: ["Liquidity", "سيولة نقدية"],
+  330: ["Solvency", "ملاءة مالية / قدرة على الوفاء"]
 };
 
 function validateLibrary() {
@@ -1095,7 +1132,37 @@ const WORD_DICT = {
   totally: 'تمامًا / عادي خالص', split: 'يقسم', plate: 'طبق', portion: 'حصة / كمية الوجبة', sizes: 'أحجام / مقاسات', huge: 'ضخم / كبير أوي', seasoning: 'تتبيلة / بهارات', side: 'جنب', too: 'زيادة عن اللزوم', spicy: 'حراق / مشطشط', napkins: 'مناديل', condiments: 'صلصات وتوابل مرافقة', question: 'سؤال', combo: 'وجبة كومبو / عرض', beverage: 'مشروب', bistro: 'مقهى ومطعم صغير', avenue: 'شارع رئيسي / جادة', courier: 'مندوب توصيل', dropped: 'ساب / نزل', mailroom: 'غرفة البريد', dry: 'جاف', cleaning: 'تنظيف', turnaround: 'مدة الإنجاز / التسليم', throw: 'يرمي / يحط', coat: 'بالطو / معطف', washer: 'غسالة', needs: 'بيحتاج', cleaned: 'يتنضف', tailor: 'ترزي', knocked: 'خلص / أنجز', hem: 'طرف / تَنية البنطلون', alteration: 'تعديل / تقصير ملابس', breath: 'نَفَس', haggle: 'مساومة / فصال', prices: 'أسعار', chain: 'سلسلة محلات', stores: 'محلات',
   twentydollar: 'عشرين دولار', copay: 'مبلغ التحمل الثابت للزيارة', only: 'بس / فقط', deductible: 'المبلغ المقتطع السنوي قبل التغطية', primary: 'أساسي / أولي', doctor: 'دكتور', referral: 'تحويل طبي لمتخصص', dermatologist: 'دكتور جلدية', lab: 'معمل تحاليل', surprise: 'مفاجئ / فجأة', generic: 'بديل (دواء بنفس المادة الفعالة)', meds: 'أدوية', outofpocket: 'الدفع المباشر من جيبك', costs: 'تكاليف / مصاريف', low: 'قليل / منخفض', pharmacy: 'صيدلية', pings: 'يبعت تنبيه / إشعار', prescription: 'وصفة طبية / روشتة', tap: 'افتح / دوس على', refill: 'إعادة صرف الدواء', pharmacist: 'صيدلي', dosage: 'الجرعة المحددة', meals: 'وجبات / أكل', drowsiness: 'نعاس / دوخة بسيطة', possible: 'محتمل / ممكن', effects: 'آثار / أعراض', med: 'دواء', skip: 'فكك من / سيّبك من', er: 'الطوارئ (ER)', care: 'رعاية', sprains: 'التواءات',
   intake: 'تسجيل / إدخال بيانات', symptom: 'عرض مرضي', triage: 'فرز الحالات حسب الأولوية', decides: 'بيحدد / بيقرر', who: 'مين / اللي', seen: 'يتشاف / يدخل للدكتور', checkup: 'فحص دوري', member: 'عضو / مشترك', portal: 'بوابة / موقع إلكتروني', dental: 'أسنان', coverage: 'التغطية التأمينية', stress: 'يقلق / يتوتر', denial: 'رفض', hydration: 'ترطيب الجسم بالسوائل', heat: 'حر / حرارة', recovery: 'تعافٍ / فترة استشفاء', bounce: 'يرجع / يقوم تاني',
-  either: 'يا إما / أي منهما', fight: 'يعترض على / يقاوم', citation: 'مخالفة مرورية / استدعاء', court: 'محكمة', ignore: 'طنّش / تجاهل', spam: 'رسايل مزعجة / وهمية', claiming: 'بتدّعي / بتقول', legal: 'قانوني / رسمي', subpoena: 'أمر استدعاء رسمي', notary: 'موثق رسمي', attorney: 'محامي / وكيل قانوني', attach: 'يرفق', affidavit: 'إقرار مشفوع بالقسم', rules: 'قوانين / قواعد', jurisdiction: 'الاختصاص القضائي / النطاق الإداري', across: 'في كل أنحاء / عبر', la: 'لوس أنجلوس (LA)', county: 'مقاطعة', ordinance: 'قرار بلدي / لائحة محلية', zoning: 'تصنيف استخدام الأراضي / تقسيم المناطق', clerk: 'موظف', certify: 'يصادق / يعتمد رسمياً', hand: 'يسلم / يدي باليد', consulate: 'قنصلية', certified: 'مسجل / معتمد', mail: 'بريد / جوابات', po: 'بريد (PO Box = صندوق بريد)', sitting: 'قاعد / موجود', forwarding: 'تحويل البريد', sleep: 'ينام / يكسل', jury: 'هيئة محلفين', duty: 'واجب / خدمة', summons: 'استدعاء رسمي', respond: 'يرد / يستجيب', ballot: 'بطاقة اقتراع / ورقة تصويت', official: 'رسمي', voter: 'ناخب', guide: 'دليل / إرشاد', polling: 'تصويت / اقتراع', precinct: 'دائرة انتخابية / لجنة', passport: 'جواز سفر / باسبور', stuck: 'متعطل / محشور', qualifies: 'يستحق / ينطبق عليه', exemption: 'إعفاء', arrears: 'متأخرات مستحقة', slowly: 'ببطء / واحدة واحدة', redaction: 'حجب / طمس بيانات حساسة', ssn: 'رقم الضمان الاجتماعي (SSN)', upload: 'يرفع (ملف على النت)', adjust: 'يظبط / يعدّل', withholding: 'الاستقطاع الضريبي من الراتب', owing: 'مديون بـ / عليه فلوس', employers: 'أصحاب العمل / الشركات', w2: 'نموذج بيانات الأجور والضرائب (W-2)', january: 'شهر يناير', gig: 'شغل حر / بالطلب', mileage: 'عدد الأميال المقطوعة', common: 'شائع / منتشر', deduction: 'خصم ضريبي', hang: 'يحتفظ / يعلّق', face: 'يواجه / وش', irs: 'مصلحة الضرايب الأمريكية (IRS)', audit: 'مراجعة / تدقيق ضريبي', installments: 'أقساط', apr: 'معدل الفائدة السنوي (APR)', spending: 'صرف / إنفاق', below: 'أقل من / تحت', utilization: 'نسبة استخدام الائتمان', temporarily: 'مؤقتاً', score: 'تقييم / درجة ائتمانية', dispute: 'اعتراض / نزاع على معاملة', weird: 'غريب'
+  either: 'يا إما / أي منهما', fight: 'يعترض على / يقاوم', citation: 'مخالفة مرورية / استدعاء', court: 'محكمة', ignore: 'طنّش / تجاهل', spam: 'رسايل مزعجة / وهمية', claiming: 'بتدّعي / بتقول', legal: 'قانوني / رسمي', subpoena: 'أمر استدعاء رسمي', notary: 'موثق رسمي', attorney: 'محامي / وكيل قانوني', attach: 'يرفق', affidavit: 'إقرار مشفوع بالقسم', rules: 'قوانين / قواعد', jurisdiction: 'الاختصاص القضائي / النطاق الإداري', across: 'في كل أنحاء / عبر', la: 'لوس أنجلوس (LA)', county: 'مقاطعة', ordinance: 'قرار بلدي / لائحة محلية', zoning: 'تصنيف استخدام الأراضي / تقسيم المناطق', clerk: 'موظف', certify: 'يصادق / يعتمد رسمياً', hand: 'يسلم / يدي باليد', consulate: 'قنصلية', certified: 'مسجل / معتمد', mail: 'بريد / جوابات', po: 'بريد (PO Box = صندوق بريد)', sitting: 'قاعد / موجود', forwarding: 'تحويل البريد', sleep: 'ينام / يكسل', jury: 'هيئة محلفين', duty: 'واجب / خدمة', summons: 'استدعاء رسمي', respond: 'يرد / يستجيب', ballot: 'بطاقة اقتراع / ورقة تصويت', official: 'رسمي', voter: 'ناخب', guide: 'دليل / إرشاد', polling: 'تصويت / اقتراع', precinct: 'دائرة انتخابية / لجنة', passport: 'جواز سفر / باسبور', stuck: 'متعطل / محشور', qualifies: 'يستحق / ينطبق عليه', exemption: 'إعفاء', arrears: 'متأخرات مستحقة', slowly: 'ببطء / واحدة واحدة', redaction: 'حجب / طمس بيانات حساسة', ssn: 'رقم الضمان الاجتماعي (SSN)', upload: 'يرفع (ملف على النت)', adjust: 'يظبط / يعدّل', withholding: 'الاستقطاع الضريبي من الراتب', owing: 'مديون بـ / عليه فلوس', employers: 'أصحاب العمل / الشركات', w2: 'نموذج بيانات الأجور والضرائب (W-2)', january: 'شهر يناير', gig: 'شغل حر / بالطلب', mileage: 'عدد الأميال المقطوعة', common: 'شائع / منتشر', deduction: 'خصم ضريبي', hang: 'يحتفظ / يعلّق', face: 'يواجه / وش', irs: 'مصلحة الضرايب الأمريكية (IRS)', audit: 'مراجعة / تدقيق ضريبي', installments: 'أقساط', apr: 'معدل الفائدة السنوي (APR)', spending: 'صرف / إنفاق', below: 'أقل من / تحت', utilization: 'نسبة استخدام الائتمان', temporarily: 'مؤقتاً', score: 'تقييم / درجة ائتمانية', dispute: 'اعتراض / نزاع على معاملة', weird: 'غريب',
+  handy: 'جاهز / في متناول إيدك',
+  lose: 'يخسر',
+  buyer: 'مشتري',
+  chargeback: 'استرداد قسري للمبلغ عبر البطاقة',
+  dinged: 'يتغرم / يتعاقب بغرامة',
+  grace: 'سماح',
+  period: 'فترة / مدة',
+  interest: 'فائدة / فوايد',
+  delinquent: 'متأخر عن السداد',
+  hurts: 'يضر / يأذي',
+  chances: 'فرص',
+  borrow: 'يستلف / ياخد قرض',
+  asap: 'بأسرع وقت ممكن (ASAP)',
+  sent: 'اتبعت / اتحول',
+  collections: 'تحصيل الديون المتأخرة',
+  property: 'عقار / ملك',
+  escrow: 'حساب ضمان / وسيط مالي',
+  loan: 'قرض',
+  equity: 'صافي الملكية / القيمة الصافية',
+  place: 'مكان / بيت',
+  factor: 'عامل / اعمل حساب',
+  depreciation: 'إهلاك / انخفاض قيمة الأصل',
+  real: 'حقيقي',
+  profit: 'مكسب / ربح',
+  liquidity: 'سيولة نقدية',
+  flow: 'تدفق',
+  steady: 'ثابت / مستقر',
+  protects: 'يحمي',
+  longterm: 'على المدى الطويل',
+  solvency: 'ملاءة مالية / قدرة على الوفاء'
 };
 
 const WORD_STEMS = {
@@ -1261,7 +1328,17 @@ const CONTEXT_WORD_DICT = {
   317: { pay: '(pay off = سدد بالكامل)', off: '(pay off)', hit: '(get hit with = تلبس في / تنزل عليك)', crazy: 'عالية جداً' },
   318: { credit: '(credit limit = الحد الائتماني)', limit: '(credit limit = الحد الائتماني)' },
   319: { heads: '(heads up = خلي بالك / تنبيه)', knock: '(knock down = ينزل / يقلل)', down: '(knock down)' },
-  320: { file: '(file a dispute = اعمل اعتراض رسمي)', spot: 'تشوف / تلاحظ', right: '(right away = على طول / فوراً)' }
+  320: { file: '(file a dispute = اعمل اعتراض رسمي)', spot: 'تشوف / تلاحظ', right: '(right away = على طول / فوراً)' },
+  321: { lose: '(lose out = تخسر حقك / فلوسك)', handy: 'جاهز / في متناول إيدك', buyer: 'مشتري', chargeback: 'استرداد قسري للمبلغ عبر البطاقة' },
+  322: { dinged: '(get dinged with = تتغرم / تلبس غرامة)', turn: '(turn on = فعل / شغل)', autopay: 'الدفع التلقائي' },
+  323: { whole: 'كامل / كله على بعضه', off: '(pay off = تسدد كامل)', grace: '(grace period = فترة سماح دون فوائد)', skip: 'تتفادى / تتجنب', interest: 'فوايد' },
+  324: { go: '(go delinquent = يتأخر عن السداد)', delinquent: 'متأخر عن السداد', borrow: 'تستلف / تاخد قرض' },
+  325: { sort: '(sort out = خلّص / ظبّط)', asap: 'بأسرع وقت ممكن (ASAP)', collections: 'تحصيل الديون المتأخرة' },
+  326: { just: '(just so you know = للمعلومية بس)', property: 'عقار / ملك', straight: 'مباشرة / على طول', escrow: 'حساب ضمان / وسيط مالي' },
+  327: { down: '(pay down = تسدد جزء من)', equity: 'صافي الملكية / القيمة الصافية', place: 'بيتك / مكانك' },
+  328: { factor: '(factor in = اعمل حساب / خد في الاعتبار)', figuring: '(figuring out = تحسب / تفهم)', depreciation: 'إهلاك / انخفاض قيمة الأصل' },
+  329: { liquidity: 'سيولة نقدية', hand: '(on hand = متوفر معاك)', surprise: 'مفاجئ' },
+  330: { cash: '(cash flow = تدفق الفلوس)', steady: 'ثابت / مستقر', longterm: '(long-term = على المدى الطويل)', solvency: 'ملاءة مالية / قدرة على الوفاء' }
 };
 
 const WORD_SPOKEN_ALIAS = {
