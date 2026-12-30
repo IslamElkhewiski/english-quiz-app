@@ -1476,3 +1476,13 @@ button#arr[aria-expanded="true"], button#sarr[aria-expanded="true"] {
 @media (pointer: coarse) {
     body::after { animation: none; will-change: auto }
 }
+
+/* The long PDF list scrolls inside its own box. */
+#flist {
+    max-height: 55vh;
+    max-height: 55dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px;
+}
+#flist > * { flex-shrink: 0 }

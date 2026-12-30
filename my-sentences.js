@@ -43,7 +43,7 @@
       const files = typeof LIBRARY === 'object' ? LIBRARY : [];
       const two = n => String(n).padStart(2, '0');
       const groups = [['all', '🔀 Mix all']];
-      for (let a = 0; a < files.length; a += 10) groups.push([String(a), '📚 ' + two(a + 1) + (a + 1 < files.length ? '–' + two(Math.min(a + 10, files.length)) : '')]);
+      for (let a = 0; a + 10 <= files.length; a += 10) groups.push([String(a), '📚 ' + two(a + 1) + (a + 1 < files.length ? '–' + two(Math.min(a + 10, files.length)) : '')]);
       let group = 'all';
       try { group = localStorage.getItem('sq-word-group') || 'all'; } catch (e) { }
       if (!groups.some(g => g[0] === group)) group = 'all';

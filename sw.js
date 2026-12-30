@@ -1,7 +1,7 @@
 /* Sentence Quiz. Copyright (c) 2026 Black Stone. All rights reserved. */
 /* Sentence Quiz — service worker
    - App files: cache first (opens instantly), refreshed in the background. */
-const VERSION = 'sq-app-1.1.9';
+const VERSION = 'sq-app-1.2.1';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {

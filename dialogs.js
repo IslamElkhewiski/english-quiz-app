@@ -39,14 +39,14 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const follow = (node, at) => { if (Date.now() - touched > 4000) node.scrollIntoView({ block: at }); };   // never fight the user's own scrolling
   const lastPick = {}, done = new Set();
   const SCENE = { Beginner: ['🌅', 'The kitchen, 7:00 in the morning', '#f59e0b,#ec4899'], Intermediate: ['🚚', 'On the road, before a delivery', '#0ea5e9,#4f46e5'], Advanced: ['🚨', 'At work: a customer wants a refund', '#7c3aed,#be123c'] };
-  const star = en => { done.add(en); const m = box.querySelector('.meter'), all = SETS[set].data[level].turns.flatMap(t => t.slice(1)), n = all.filter(x => done.has(x[0])).length;
+  const star = en => { done.add(en); const m = box.querySelector('.meter'), all = SETS[set].data[level].turns.map(t => t[1]), n = all.filter(x => done.has(x[0])).length;
     if (m) { m.firstChild.style.width = n / all.length * 100 + '%'; m.nextSibling.textContent = '⭐ ' + n + ' / ' + all.length + (n === all.length ? ' · Scene complete 🎉' : ''); }
     box.querySelectorAll('.s').forEach(x => x.classList.toggle('won', done.has(x.dataset.en))); };
   const player = (i, n, cur) => { const p = box && box.querySelector('.player'); if (!p) return; const on = i !== undefined; p.classList.toggle('on', on);
     const node = on && cur, who = node && node.closest('.turn').dataset.who;
     p.querySelector('.pbtn').textContent = on ? '■' : '▶';
     p.querySelector('.now').textContent = !on ? (role ? '🎭 You are Sam' : '🎬 Play the whole scene') : FACE[who] + ' ' + who + ' is speaking';
-    p.querySelector('.say').textContent = on ? note || node.textContent : (role ? 'Answer Maya in the gaps' : '10 scenes · or play one scene');
+    p.querySelector('.say').textContent = on ? note || node.textContent : (role ? 'Answer Maya in the gaps' : SETS[set].data[level].turns.filter(t => t[2]).length + ' scenes · or play one scene');
     p.querySelector('.bar i').style.width = on ? (i + 1) / n * 100 + '%' : '0'; p.querySelector('.count').textContent = on ? (i + 1) + ' / ' + n : ''; };
   const halt = () => { awake(false); player(); run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (box) box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
   const busy = () => !getAu().paused || !!(window.speechSynthesis && speechSynthesis.speaking);
@@ -298,9 +298,17 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
       if (role && who === 'Sam') turn.append(btn('👀 Show my line', () => text.querySelectorAll('.s').forEach(x => x.classList.remove('hide2'))));
       body.append(turn);
     });
-    const tabs = $('div', 'tabs', ...Object.keys(SETS[set].data).map(l => btn(l, () => { level = l; draw(); }, l === level ? 'on' : '')));
-    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · ' + APP_VERSION)), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), tabs,
-      $('div', 'tabs', ...SETS.map((x, i) => btn('📚 Files ' + x.label, () => { set = i; if (!x.data[level]) level = 'Beginner'; draw(); }, i === set ? 'on' : ''))),
+    // Drop-down menu: the current choice on top, the options open under it.
+    const drop = (label, now, items) => {
+      const d = $('details', 'dd', $('summary', '', $('small', '', label), $('b', '', now)),
+        $('div', 'menu', ...items.map(([text, on, pick]) => btn((on ? '✓ ' : '') + text, pick, on ? 'on' : ''))));
+      d.ontoggle = () => { if (d.open) box.querySelectorAll('details.dd').forEach(o => { if (o !== d) o.open = false; }); };
+      return d;
+    };
+    const picks = $('div', 'picks',
+      drop('📚 Files', SETS[set].label, SETS.map((x, i) => [x.label, i === set, () => { set = i; if (!x.data[level]) level = 'Beginner'; draw(); }])),
+      drop('🎯 Level', level, Object.keys(SETS[set].data).map(l => [l, l === level, () => { level = l; draw(); }])));
+    const head = $('div', 'head', $('div', 'top', $('div', '', $('h2', '', SETS[set].data[level].title), $('small', '', 'Topics from files ' + SETS[set].label + ' · ' + APP_VERSION)), btn('✕', () => { halt(); setRate(appRate); box.remove(); })), picks,
       $('div', 'tools', btn('🎙 Voices', () => voices(box.querySelector('.vbox'))), btn(role ? '🎭 Role-play: on' : '🎭 Be Sam', () => { role = !role; draw(); }, role ? 'on' : '')),
       $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
     const [icon, place, colors] = set === 2 ? ['📦', 'Business, home, health and city', '#d97706,#be123c'] : set ? ['🏙️', 'A new day: road, bank and business', '#059669,#2563eb'] : SCENE[level], cover = $('div', 'cover', $('div', 'icon', icon), $('b', '', place));
@@ -310,13 +318,22 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     head.append($('div', 'vbox'), cover, pl, speed(), $('div', 'meter', $('i', '')), $('small', '', ''));
     box.replaceChildren(head, body); box.scrollTop = 0; star(''); player();
     box.addEventListener('click', box.outside || (box.outside = e => {
-      if (e.target.closest('.panel,.s,.cont,.pbtn,.pscene')) return;
+      if (e.target.closest('.panel,.s,.cont,.pbtn,.pscene,.dd')) return;
       box.current && box.current(!e.target.closest('button,input'));
     }), true);
     box.current = ask => closePanel(all, ask);
   }
   const css = document.createElement('style');
-  css.textContent = `#dlg{--bg:#f6f7fb;--card:#fff;--ink:#1c1e33;--soft:#6b6f8a;--line:#e3e5f0;--acc:#4f46e5;--hi:#ecebff;position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top,0px) 14px calc(40px + env(safe-area-inset-bottom,0px))}
+  css.textContent = `#dlg .picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;position:relative;z-index:5}
+#dlg .dd{position:relative}
+#dlg .dd summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 4px 14px rgba(30,30,80,.08)}
+#dlg .dd summary::-webkit-details-marker{display:none}
+#dlg .dd summary small{grid-column:1}#dlg .dd summary b{grid-column:1}
+#dlg .dd summary::after{content:'▾';grid-column:2;grid-row:1/span 2;color:var(--acc);font-size:20px;transition:transform .2s}
+#dlg .dd[open] summary{border-color:var(--acc)}#dlg .dd[open] summary::after{transform:rotate(180deg)}
+#dlg .dd .menu{position:absolute;left:0;right:0;top:calc(100% + 6px);display:grid;gap:4px;padding:8px;max-height:45vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 36px rgba(10,10,40,.28)}
+#dlg .dd .menu button{width:100%;text-align:left;border-radius:12px;margin:0}
+#dlg{--bg:#f6f7fb;--card:#fff;--ink:#1c1e33;--soft:#6b6f8a;--line:#e3e5f0;--acc:#4f46e5;--hi:#ecebff;position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top,0px) 14px calc(40px + env(safe-area-inset-bottom,0px))}
 #dlg.dk{--bg:#0f1020;--card:#191a2e;--ink:#eef0ff;--soft:#9da1c2;--line:#2c2e4a;--acc:#8b8dff;--hi:#2a2b52}
 #dlg .head,#dlg .paper{max-width:680px;margin:0 auto}#dlg .head{padding:12px 0}#dlg .top{display:flex;justify-content:space-between;align-items:center}#dlg h2{margin:0;font-size:20px;color:var(--ink);text-transform:none;letter-spacing:0}
 #dlg button{font:600 14px Inter,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;box-shadow:none;width:auto;min-height:0;margin:0;cursor:pointer}
