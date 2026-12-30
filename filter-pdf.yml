@@ -1,0 +1,43 @@
+# Put this file in the repository as .github/workflows/filter-pdf.yml
+# Then upload a new PDF to the incoming/ folder, named with its number (24.pdf).
+name: Filter new PDF
+on:
+  push:
+    paths: ['incoming/*.pdf']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  filter:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-liberation fonts-dejavu-core
+          pip install pymupdf==1.24.14 pdfplumber==0.11.11 arabic-reshaper==3.0.0 python-bidi==0.6.3
+      - name: Filter repeated words
+        run: |
+          shopt -s nullglob
+          for f in incoming/*.pdf; do
+            n=$(basename "$f" .pdf)
+            if ! [[ $n =~ ^[0-9]+$ ]]; then echo "::error::Name the file with its number only, like 24.pdf (got $f)"; exit 1; fi
+            if [ -e "pdf/$(printf %02d $((10#$n))).pdf" ]; then echo "::error::pdf number $n already exists, use the next number"; exit 1; fi
+            code=0; python3 filter-pdf.py "$f" $((10#$n)) app.js || code=$?
+            out=new-words-$(printf %02d $((10#$n))).txt
+            if [ ! -f "$out" ]; then echo "::error::Could not process $f"; exit 1; fi
+            { echo "### PDF $n"; cat "$out"; } >> "$GITHUB_STEP_SUMMARY"
+            if [ $code != 0 ]; then echo "::warning::Some words need your own choice, see the summary"; fi
+            rm "$f"
+            rm -f "$out"   # the report is already in the run summary
+          done
+      - name: Save the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f new-words-*.txt   # clears the old reports too
+          git add -A incoming pdf
+          git add -u
+          git diff --cached --quiet || git commit -m "Filtered new PDF"
+          git push
