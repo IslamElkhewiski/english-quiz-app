@@ -516,7 +516,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v1.1.7', APP_DATE = '29 Dec 2026';
+const APP_VERSION = 'v1.1.8', APP_DATE = '29 Dec 2026';
 const LIB_VERSION = 22;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
@@ -2809,5 +2809,5 @@ home();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { }); });
 }
-loadSharedVoice();
+setTimeout(loadSharedVoice, 1500);   // let the screen appear and respond first
 checkUpdate();

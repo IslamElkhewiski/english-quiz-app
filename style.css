@@ -1471,3 +1471,8 @@ button#arr[aria-expanded="true"], button#sarr[aria-expanded="true"] {
     #pbar button{padding:8px 10px}
     #zlab{min-width:40px!important}
 }
+
+/* Phones and iPads: a still background is much lighter to draw. */
+@media (pointer: coarse) {
+    body::after { animation: none; will-change: auto }
+}

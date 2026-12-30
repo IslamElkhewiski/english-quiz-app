@@ -1,7 +1,7 @@
 /* Sentence Quiz. Copyright (c) 2026 Black Stone. All rights reserved. */
 /* Sentence Quiz — service worker
    - App files: network first (so edits show up immediately), cache as the offline fallback. */
-const VERSION = 'sq-app-1.1.7';
+const VERSION = 'sq-app-1.1.8';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
@@ -39,6 +39,8 @@ async function networkFirst(e) {
   const cache = await caches.open(VERSION);
   const hit = (await cache.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await cache.match('index.html') : null);
   if (!hit) return net;
+  // Big voice files: open from the phone at once, refresh quietly for next time.
+  if (/\/voice-[^/]*\.json$/.test(new URL(req.url).pathname) && req.cache !== 'no-store') return hit;
   return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(() => ok(hit), NET_WAIT))]);
 }
 
