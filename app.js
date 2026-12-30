@@ -516,7 +516,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v1.1.8', APP_DATE = '29 Dec 2026';
+const APP_VERSION = 'v1.1.9', APP_DATE = '29 Dec 2026';
 const LIB_VERSION = 22;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
@@ -2278,7 +2278,7 @@ function showGuide() {
 
 /* ===================== Last update + Refresh ===================== */
 // The date comes from the server (GitHub Pages), so it changes by itself after every upload.
-const APP_FILES = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js'];
+const APP_FILES = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'my-sentences.js'];
 let loadedStamp = 0;
 async function serverStamp() {
   try {

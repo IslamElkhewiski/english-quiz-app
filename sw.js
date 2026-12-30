@@ -1,11 +1,11 @@
 /* Sentence Quiz. Copyright (c) 2026 Black Stone. All rights reserved. */
 /* Sentence Quiz — service worker
-   - App files: network first (so edits show up immediately), cache as the offline fallback. */
-const VERSION = 'sq-app-1.1.8';
+   - App files: cache first (opens instantly), refreshed in the background. */
+const VERSION = 'sq-app-1.1.9';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'dialogs.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL).then(() => Promise.all(['icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/blackstone-logo.png', 'voice-words.json', 'my-sentences.js'].map(u => c.add(u).catch(() => { }))))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))).then(() => Promise.all(['icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/blackstone-logo.png', 'voice-words.json', 'my-sentences.js'].map(u => c.add(u).catch(() => { }))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -21,27 +21,22 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    e.respondWith(networkFirst(e));
+    e.respondWith(cacheFirst(e));
   } else if (/(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
     e.respondWith(staleWhileRevalidate(req));
   }
 });
 
-const NET_WAIT = 2500;   // slow connection: open from the cache after this, and keep updating it in the background
-
-async function networkFirst(e) {
-  const req = e.request;
-  const net = caches.open(VERSION).then(cache => {
-    const res = fetch(req, { cache: 'no-cache' });
-    e.waitUntil(res.then(r => (r.status === 200 ? cache.put(req, r.clone()) : null)).catch(() => { }));
-    return res;
-  });
+/* Open from the phone at once, and fetch the newer copy in the background for next time.
+   The Update button deletes the saved copies first, so it still gets the new version immediately. */
+async function cacheFirst(e) {
+  const req = e.request, page = req.mode === 'navigate';
   const cache = await caches.open(VERSION);
-  const hit = (await cache.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await cache.match('index.html') : null);
-  if (!hit) return net;
-  // Big voice files: open from the phone at once, refresh quietly for next time.
-  if (/\/voice-[^/]*\.json$/.test(new URL(req.url).pathname) && req.cache !== 'no-store') return hit;
-  return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(() => ok(hit), NET_WAIT))]);
+  const hit = await cache.match(page ? 'index.html' : req, { ignoreSearch: true });
+  const net = fetch(req, { cache: 'no-cache' });
+  e.waitUntil(net.then(r => (r.status === 200 ? cache.put(page ? 'index.html' : req, r.clone()) : null)).catch(() => { }));
+  // The voice builder asks for 'no-store' files: it must get the server's copy.
+  return hit && req.cache !== 'no-store' ? hit : net.catch(err => { if (hit) return hit; throw err; });
 }
 
 async function staleWhileRevalidate(req) {
