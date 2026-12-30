@@ -48,10 +48,10 @@
       try { group = localStorage.getItem('sq-word-group') || 'all'; } catch (e) { }
       if (!groups.some(g => g[0] === group)) group = 'all';
       const wordsIn = () => {
-        const all = typeof WORDS === 'object' ? Object.values(WORDS).flat() : [];
+        const all = typeof WORDS === 'object' ? Object.values(WORDS) : [];
         if (group === 'all') return all;
         const textOf = files.slice(+group, +group + 10).flatMap(f => f.sentences.map(x => x.t)).join(' \n ').toLowerCase().replace(/’/g, "'");
-        return all.filter(w => new RegExp('(^|[^a-z])' + String(w[0]).toLowerCase().replace(/’/g, "'").replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)').test(textOf));
+        return all.filter(w => String(w[0]).split('/').some(part => new RegExp('(^|[^a-z])' + part.trim().toLowerCase().replace(/’/g, "'").replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)').test(textOf)));
       };
       let deck = [];   // every word comes once before any word repeats
       const picker = el('div', 'margin:14px 0 0');
