@@ -516,7 +516,7 @@ const LIBRARY = [
 ];
 
 /* App version, shown at the top of the app and printed on the add-file guide. Raise it on every update. */
-const APP_VERSION = 'v1.3.0', APP_DATE = '29 Dec 2026';
+const APP_VERSION = 'v1.3.1', APP_DATE = '29 Dec 2026';
 const LIB_VERSION = 22;
 
 /* Target word/phrase of every sentence, by sentence number: [word, Arabic meaning].
