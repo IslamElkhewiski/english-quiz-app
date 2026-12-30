@@ -39,9 +39,31 @@
       let current = '', run = 0;
       const done = new Map();   // same sentence again: instant, no quota used
       const hint = document.createElement('link'); hint.rel = 'preconnect'; hint.href = 'https://generativelanguage.googleapis.com'; hint.crossOrigin = 'anonymous'; document.head.append(hint);
+      /* Choose which files the words come from: 01–10, 11–20, … or all mixed. */
+      const files = typeof LIBRARY === 'object' ? LIBRARY : [];
+      const two = n => String(n).padStart(2, '0');
+      const groups = [['all', '🔀 Mix all']];
+      for (let a = 0; a < files.length; a += 10) groups.push([String(a), '📚 ' + two(a + 1) + (a + 1 < files.length ? '–' + two(Math.min(a + 10, files.length)) : '')]);
+      let group = 'all';
+      try { group = localStorage.getItem('sq-word-group') || 'all'; } catch (e) { }
+      if (!groups.some(g => g[0] === group)) group = 'all';
+      const wordsIn = () => {
+        const all = typeof WORDS === 'object' ? Object.values(WORDS).flat() : [];
+        if (group === 'all') return all;
+        const textOf = files.slice(+group, +group + 10).flatMap(f => f.sentences.map(x => x.t)).join(' \n ').toLowerCase().replace(/’/g, "'");
+        return all.filter(w => new RegExp('(^|[^a-z])' + String(w[0]).toLowerCase().replace(/’/g, "'").replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)').test(textOf));
+      };
+      let deck = [];   // every word comes once before any word repeats
+      const picker = el('div', 'margin:14px 0 0');
+      const paint = () => picker.replaceChildren(...groups.map(([id, label]) => {
+        const b = button(label, () => { group = id; deck = []; try { localStorage.setItem('sq-word-group', id); } catch (e) { } paint(); next(); });
+        b.setAttribute('aria-pressed', id === group);
+        if (id === group) { b.style.background = '#4f46e5'; b.style.color = '#fff'; }
+        return b;
+      }), el('div', 'font-size:13px;opacity:.7', wordsIn().length + ' words'));
       const next = () => {
-        const all = typeof WORDS === 'object' ? Object.values(WORDS) : [];
-        current = all.length ? all[Math.floor(Math.random() * all.length)][0] : '';
+        if (!deck.length) deck = [...new Set(wordsIn().map(w => w[0]))].sort(() => Math.random() - 0.5);
+        current = deck.pop() || '';
         word.replaceChildren(el('div', 'font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.85', current ? '🎯 USE THIS WORD' : 'WRITE ANY SENTENCE'),
           el('div', 'font-size:30px;font-weight:800;margin-top:4px;overflow-wrap:anywhere', current));
         text.value = ''; out.style.display = 'none'; run++; check.disabled = false;
@@ -94,8 +116,8 @@
       page.append(el('h2', 'margin:0', 'My sentences (test)'), button('Back', () => { run++; box.remove(); }),
         key, help, button('Delete key', () => { key.value = ''; store(''); }),
         el('p', 'opacity:.7;font-size:13px', 'On the free plan Google may use what you send, so do not write private details.'),
-        word, text, check, button('Another word', () => next()), out);
-      box.append(page); document.body.append(box); next();
+        picker, word, text, check, button('Another word', () => next()), out);
+      box.append(page); document.body.append(box); paint(); next();
     }
     const b = el('button', '', '✍️ My sentences'); b.type = 'button'; b.className = 'sec ico'; b.onclick = () => { try { open(); } catch (e) { console.error(e); } };
     actions.prepend(b);
