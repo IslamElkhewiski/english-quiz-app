@@ -48,11 +48,11 @@ with sync_playwright() as p:
             for name, js in SCREENS.items():
                 where = '%s / %s%s' % (device, name, ' / with key' if key else '')
                 root = '#dlg' if name == 'dialogue' else 'body'
-                page.evaluate("document.querySelector('#dlg')?.remove()")
+                page.evaluate("document.querySelectorAll('#dlg, body > div:not([id])').forEach(e => e.remove())")
                 page.evaluate(js); page.wait_for_timeout(150)
                 total = page.locator(root + ' button:visible').count()
                 for i in range(min(total, 32)):
-                    page.evaluate("document.querySelector('#dlg')?.remove()")
+                    page.evaluate("document.querySelectorAll('#dlg, body > div:not([id])').forEach(e => e.remove())")
                     if key: page.evaluate("localStorage.setItem('sentencequiz-eleven', JSON.stringify({key:'k',voice:'v'}))")
                     page.evaluate(js); page.wait_for_timeout(40)
                     b = page.locator(root + ' button:visible').nth(i)

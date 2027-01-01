@@ -40,11 +40,13 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 
 **Next one to add:** 34 — sentences 331–340
 
+Content (`LIBRARY`, `WORDS`, dictionaries) is in `data.js`; the code and versions are in `app.js`.
+
 ## Checklist for adding the next PDF
 
 There are **no recordings** in this app. Never add an `audio` field or an `audio/` folder.
 
-1. Add the new entry at the end of `LIBRARY` in `app.js` (`name`, `tr`, `sentences`; numbers continue from the last one).
+1. Add the new entry at the end of `LIBRARY` in `data.js` (`name`, `tr`, `sentences`; numbers continue from the last one).
 2. Add each sentence's target word to `WORDS`: `NNN: ['word or phrase', 'Arabic meaning']`. Take it from the PDF's word column; if there is no meaning, write a short one and say so.
    - **No repeated key words:** a single word may be a key word only once in the whole app (phrases of two words or more may repeat). If a new one repeats, keep the older one and pick another word from the new sentence, keep the sentence, write its Arabic meaning, apply the same change to the word column of the new PDF and its page image, and list every change to the owner.
    - First run `python3 filter-pdf.py NEW.pdf NN` (keep NEW.pdf outside `pdf/`): it replaces repeated key words and writes `pdf/NN.pdf`, the page image and `new-words-NN.txt`. Use those words in `WORDS`. Review each choice; override with `ROW=Word:meaning`.
@@ -52,7 +54,8 @@ There are **no recordings** in this app. Never add an `audio` field or an `audio
 4. Add the row to the table above and update **Next one to add**.
 5. Bump `LIB_VERSION` in `app.js` and `VERSION` in `sw.js`.
 - **Version:** raise `APP_VERSION` and `APP_DATE` in `app.js` (same number as `VERSION` in `sw.js`, e.g. v60 and sq-app-60), and tell the owner the new version.
-6. Run `python3 check-words.py app.js` until it prints `ALL GOOD`. Missing words go in `WORD_DICT` (sentence-specific meanings in `CONTEXT_WORD_DICT`) in simple Egyptian Arabic. Notes about PDFs missing from your local copy are expected for old files.
+6. Run `python3 check-words.py` until it prints `ALL GOOD`. Missing words go in `WORD_DICT` (sentence-specific meanings in `CONTEXT_WORD_DICT`) in simple Egyptian Arabic. Notes about PDFs missing from your local copy are expected for old files.
+- **How to use:** if an update changes how the app looks or works, update How to use (`showGuide` and `GUIDE_MORE` in `app.js`) in both English and Arabic.
 7. Do not change `dialogs.js`, the Black Stone logo and footer, or the copyright lines.
 
 ## Original PDFs inside the app (`pdf/NN.pdf`)
