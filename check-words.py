@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Run after adding a PDF:  python3 check-words.py [path/to/app.js]
+"""Run after adding a PDF:  python3 check-words.py 
 Checks (0) every sentence has a WORDS entry [word, Arabic meaning], (1) every word of every sentence has an Arabic meaning (no "كلمة (...)"),
 (2) each LIBRARY entry has equal numbers of sentences and translations (no audio recordings are needed),
 (3) sentence numbers continue without gaps,
 (4) no single key word is repeated."""
 import sys, subprocess, tempfile, os
-p = sys.argv[1] if len(sys.argv) > 1 else 'app.js'
-L = open(p, encoding='utf-8').read().split('\n')
+here = os.path.dirname(os.path.abspath(__file__))
+p = os.path.join(here, 'data.js')
+text = open(p, encoding='utf-8').read() + '\n' + open(os.path.join(here, 'app.js'), encoding='utf-8').read()
+L = text.split('\n')
 def find(prefix): return next(i for i, l in enumerate(L) if l.startswith(prefix))
-a, b = find('const LIBRARY'), find('const LIB_VERSION')
-we = next(i for i in range(b, len(L)) if L[i] == '};')   # end of the WORDS table
+a = find('const LIBRARY')
+b = next(i for i in range(a, len(L)) if L[i] == '];') + 1
+w = find('const WORDS')
+we = next(i for i in range(w, len(L)) if L[i] == '};')
 c, d = find('const WORD_DICT'), find('const CONTRACTIONS')
 e = next(i for i in range(d, len(L)) if L[i] == '};')
 h, f, g = find('const plain'), find('function stdWord'), find('function renderClickableSentence')
-js = "\n".join(L[a:b] + L[b+1:we+1] + L[c:e+1] + L[h:h+2] + L[f:g]) + r"""
+js = "\n".join(L[a:b] + L[w:we+1] + L[c:e+1] + L[h:h+2] + L[f:g]) + r"""
 let bad = 0, prev = 0, tokens = 0; const missing = {};
 LIBRARY.forEach((e, k) => {
   const n = e.sentences.length;
@@ -45,8 +49,12 @@ open(t, 'w', encoding='utf-8').write(js)
 rc = subprocess.call(['node', t])
 import re
 base = os.path.dirname(os.path.abspath(p))
-nums = re.findall(r"name: '(\d+) \u00b7", open(p, encoding='utf-8').read())
+nums = re.findall(r"name: ['\"](\d+) \u00b7", open(p, encoding='utf-8').read())
 miss = [n for n in nums if not os.path.exists(os.path.join(base, 'pdf', n + '.pdf'))]
+pd = os.path.join(base, 'pdf')
+extra = sorted(f[:-4] for f in (os.listdir(pd) if os.path.isdir(pd) else []) if f.endswith('.pdf') and f[:-4] not in nums)
+if extra:
+    print('PROBLEM: PDF files that are not in the app (add them to data.js): ' + ', '.join(extra)); rc = 1
 if miss: print('NOTE: original PDF not found (Settings > Original PDF will say so): ' + ', '.join('pdf/%s.pdf' % n for n in miss))
 missimg = [n for n in nums if not os.path.exists(os.path.join(base, 'pdf', n + '-1.png'))]
 if missimg: print('NOTE: page image not found (viewer will show the plain PDF, no zoom): ' + ', '.join('pdf/%s-1.png' % n for n in missimg))

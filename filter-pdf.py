@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Filter repeated key words in a new PDF.   python3 filter-pdf.py NEW.pdf NN [app.js] [ROW=Word:meaning ...]
+"""Filter repeated key words in a new PDF.   python3 filter-pdf.py NEW.pdf NN [data.js] [ROW=Word:meaning ...]
 NN = the number of this PDF in the app (24, 25 ...). Writes pdf/NN.pdf, pdf/NN-1.png and new-words-NN.txt.
 A replacement is chosen from the same sentence; override it with e.g.  3=Review:يراجع
 Needs:  pip install pymupdf pdfplumber arabic-reshaper python-bidi   (and node)"""
@@ -9,7 +9,7 @@ from bidi.algorithm import get_display
 logging.disable(logging.CRITICAL)
 args = [a for a in sys.argv[1:] if not re.match(r'\d+=', a)]
 if len(args) < 2: sys.exit(__doc__)
-src, num, app = args[0], int(args[1]), args[2] if len(args) > 2 else 'app.js'
+src, num, app = args[0], int(args[1]), args[2] if len(args) > 2 else 'data.js'
 over = {int(a.split('=')[0]): a.split('=', 1)[1].split(':', 1) for a in sys.argv[1:] if re.match(r'\d+=', a)}
 FONT = next((f for f in ['C:/Windows/Fonts/arialbd.ttf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
              '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'] if os.path.exists(f)), None)
