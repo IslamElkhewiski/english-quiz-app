@@ -33,6 +33,20 @@
   const quiet = sec => new Float32Array(Math.round(sec * RATE));
 
   // A clip saved on this phone for your voice (includes Fix voice), else the published one. Never calls ElevenLabs.
+  // Joins clips into one track: [{ blob, gap(seconds of clip) }] -> { blob, starts (seconds) }.
+  window.joinTrack = async items => {
+    const ctx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, RATE), parts = [], starts = [];
+    let n = 0;
+    for (const it of items) {
+      const buf = await it.blob.arrayBuffer();
+      const d = await new Promise((ok, no) => ctx.decodeAudioData(buf, a => ok(a.getChannelData(0)), no));
+      const q = quiet(it.gap(d.length / RATE));
+      starts.push(n / RATE); parts.push(d, q); n += d.length + q.length;
+    }
+    return { blob: wav(parts), starts };
+  };
+  window.silentTrack = () => wav([quiet(0.2)]);
+
   const clip = async t => (elevenOn() && await localBlob(elevenCfg().voice, t)) || sharedBlob(t);
 
   async function build(i) {
@@ -95,6 +109,7 @@
     if (!sel.size) { status('Choose at least one PDF.'); return; }
     stop(); stopAudio();
     queue = [...sel].sort((a, b) => a - b);
+    controls();
     if (!au) {
       au = new Audio();
       au.onended = () => {
@@ -122,10 +137,12 @@
     au.pause(); token++;
     playAt((pos + step + queue.length) % queue.length, round, token);
   }
-  if ('mediaSession' in navigator) {
+  function controls() {   // lock screen buttons; set on every start because the dialogue uses them too
+    if (!('mediaSession' in navigator)) return;
     const on = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) { } };
     on('play', toggle); on('pause', toggle); on('nexttrack', () => skip(1)); on('previoustrack', () => skip(-1));
   }
+  window.stopListen = stop;
 
   window.showListen = function () {
     stop(); stopAudio(); scrollTopApp();

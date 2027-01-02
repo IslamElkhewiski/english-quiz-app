@@ -48,7 +48,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
     p.querySelector('.now').textContent = !on ? (role ? '🎭 You are Sam' : '🎬 Play the whole scene') : FACE[who] + ' ' + who + ' is speaking';
     p.querySelector('.say').textContent = on ? note || node.textContent : (role ? 'Answer Maya in the gaps' : SETS[set].data[level].turns.filter(t => t[2]).length + ' scenes · or play one scene');
     p.querySelector('.bar i').style.width = on ? (i + 1) / n * 100 + '%' : '0'; p.querySelector('.count').textContent = on ? (i + 1) + ' / ' + n : ''; };
-  const halt = () => { awake(false); player(); run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (box) box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
+  const halt = () => { endTrack(); awake(false); player(); run++; stopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (box) box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
   const busy = () => !getAu().paused || !!(window.speechSynthesis && speechSynthesis.speaking);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   async function hear(en, who, mine) {   // say one line; if the voice gets stuck (common on iPhone), restart it once, then move on
@@ -71,8 +71,67 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   }
   let lock = null;   // keep the screen on while playing, a locked phone cuts the voice
   const awake = async on => { try { if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; }; } else if (!on && lock) { await lock.release(); lock = null; } } catch (e) { lock = null; } };
+  /* ---- Background playing: the lines are joined into one long track, which keeps going when the app is minimised ---- */
+  let track = null, trackAu = null, dRep = 'once';
+  const endTrack = () => { if (!track) return; URL.revokeObjectURL(track.url); track = null; trackAu.pause();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) { } };
+  async function lineClip(text, who) {   // same voice as on screen, but only clips that already exist (no credit used)
+    who = AS[who] || who;
+    const key = elevenCfg().key, mine = picked()[who], theirs = pub.cast[who], id = mine || theirs || auto[who] || elevenCfg().voice;
+    const shared = (!key || !mine || !theirs || mine === theirs) ? b64Blob(pub.clips[who + '|' + voiceKey(text)]) : null;
+    return (key && id && await localBlob(id, text)) || shared || (key ? null : sharedBlob(text));
+  }
+  const pbtn = () => { const b = box && box.querySelector('.player .pbtn'); if (b && track) b.textContent = trackAu.paused ? '▶' : '⏸'; };
+  const toggleTrack = () => { if (!track) return; if (trackAu.paused) trackAu.play().catch(() => { }); else trackAu.pause(); };
+  function mark(list) {   // light up the line being said
+    const t = track; if (!t) return;
+    let k = 0; while (k + 1 < t.starts.length && t.starts[k + 1] <= trackAu.currentTime) k++;
+    const node = t.nodes[k]; if (k === t.at) return;
+    t.at = k; box.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); node.classList.add('playing');
+    if (list.length > 1) player(k, t.starts.length, node);
+    pbtn(); follow(node, 'nearest');
+  }
+  async function background(list, times, mine) {
+    if (!trackAu) trackAu = new Audio();
+    trackAu.onended = trackAu.onplay = trackAu.onpause = trackAu.ontimeupdate = null; trackAu.loop = false;
+    const quietUrl = URL.createObjectURL(window.silentTrack());   // iPhone: sound must start from the tap itself
+    trackAu.src = quietUrl; trackAu.play().catch(() => { });
+    await loadPub(); if (voiceLoading) await voiceLoading;
+    const items = [], nodes = [];
+    for (const [node, en] of list) {
+      const blob = await lineClip(en, whoOf(node));
+      if (run !== mine) return true;
+      if (!blob) return false;
+      for (let t = 0; t < times; t++) { items.push({ blob, gap: d => times > 1 ? d + 1 : 0.35 }); nodes.push(node); }
+    }
+    let made;
+    try { made = await window.joinTrack(items); } catch (e) { return false; }
+    if (run !== mine) return true;
+    let passes = 0;
+    track = { url: URL.createObjectURL(made.blob), starts: made.starts, nodes, at: -1 };
+    trackAu.onplay = trackAu.onpause = pbtn;
+    trackAu.ontimeupdate = () => mark(list);
+    trackAu.onended = () => {
+      if (!track) return;
+      if (dRep === 'twice' && !passes++) { track.at = -1; trackAu.currentTime = 0; trackAu.play().catch(() => { }); return; }
+      halt();
+    };
+    trackAu.src = track.url; trackAu.loop = dRep === 'always';
+    trackAu.defaultPlaybackRate = trackAu.playbackRate = dlgRate();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+    if ('mediaSession' in navigator) {
+      const on = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) { } };
+      on('play', toggleTrack); on('pause', toggleTrack); on('nexttrack', null); on('previoustrack', null);
+      if (window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: SETS[set].data[level].title, artist: 'English Quiz' });
+    }
+    awake(true); trackAu.play().catch(pbtn);
+    return true;
+  }
   async function play(list, times = 1) {          // list of [element, english]
     halt(); note = ''; const mine = run;
+    if (await background(list, times, mine) || run !== mine) return;
+    trackAu.pause();
+    note = '⚠️ Some lines have no saved voice: keep the app on screen';
     for (const [k, [node, en]] of list.entries()) for (let t = 0; t < times; t++) {
       if (list.length > 1) player(k, list.length, node);
       node.classList.add('playing'); follow(node, 'nearest');
@@ -267,12 +326,19 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const RK = 'sentencequiz-dlg-rate';
   let appRate = null;
   const dlgRate = () => { try { return Number(localStorage.getItem(RK)) || 0.85; } catch (e) { return 0.85; } };
-  const setRate = v => { voiceCfg.rate = v; getAu().defaultPlaybackRate = getAu().playbackRate = v; };
+  const setRate = v => { voiceCfg.rate = v; getAu().defaultPlaybackRate = getAu().playbackRate = v; if (trackAu) trackAu.defaultPlaybackRate = trackAu.playbackRate = v; };
   function speed() {
     const x = $('input', ''), out = $('b', '', dlgRate().toFixed(2) + 'x');
     x.type = 'range'; x.min = 0.6; x.max = 1.2; x.step = 0.05; x.value = dlgRate();
     x.oninput = () => { const v = Number(x.value); out.textContent = v.toFixed(2) + 'x'; setRate(v); try { localStorage.setItem(RK, v); } catch (e) { } };
     return $('div', 'speed', $('span', '', '🐢'), x, $('span', '', '🐇'), out);
+  }
+  function repeats() {
+    const row = $('div', 'tools');
+    const paint = () => row.replaceChildren(...[['once', 'Once'], ['twice', 'Twice'], ['always', 'Non-stop']].map(([v, t]) =>
+      btn(t, () => { dRep = v; if (trackAu) trackAu.loop = v === 'always'; paint(); }, v === dRep ? 'on' : '')), btn('⏹ Stop', halt));
+    paint();
+    return row;
   }
   function draw() {
     halt();
@@ -313,9 +379,9 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
       $('small', '', 'Tap a sentence for tools. Tap a word in it for its meaning.'));
     const [icon, place, colors] = set === 2 ? ['📦', 'Business, home, health and city', '#d97706,#be123c'] : set ? ['🏙️', 'A new day: road, bank and business', '#059669,#2563eb'] : SCENE[level], cover = $('div', 'cover', $('div', 'icon', icon), $('b', '', place));
     cover.style.background = 'linear-gradient(135deg,' + colors + ')';
-    const pl = $('div', 'player', $('div', 'pring', btn('▶', () => { if (pl.classList.contains('on')) return halt(); closePanel(all); role ? acting(all) : play(all); }, 'pbtn')),
+    const pl = $('div', 'player', $('div', 'pring', btn('▶', () => { if (track) return toggleTrack(); if (pl.classList.contains('on')) return halt(); closePanel(all); role ? acting(all) : play(all); }, 'pbtn')),
       $('div', 'pinfo', $('b', 'now'), $('div', 'say'), $('div', 'bar', $('i', '')), $('div', 'foot', $('div', 'eq', ...Array.from({ length: 9 }, () => $('i', ''))), $('span', 'count'))));
-    head.append($('div', 'vbox'), cover, pl, speed(), $('div', 'meter', $('i', '')), $('small', '', ''));
+    head.append($('div', 'vbox'), cover, pl, repeats(), speed(), $('div', 'meter', $('i', '')), $('small', '', ''));
     box.replaceChildren(head, body); box.scrollTop = 0; star(''); player();
     box.addEventListener('click', box.outside || (box.outside = e => {
       if (e.target.closest('.panel,.s,.cont,.pbtn,.pscene,.dd')) return;
@@ -375,6 +441,7 @@ const GLOSS = {"acting":"act up = يعمل مشاكل","worrying":"يقلق","am
   const open = btn('💬 Dialogue', () => {
     box = $('div', document.documentElement.dataset.theme === 'dark' ? 'dk' : ''); box.id = 'dlg';
     ['touchstart', 'touchmove', 'wheel'].forEach(t => box.addEventListener(t, () => { touched = Date.now(); }, { passive: true }));
+    if (window.stopListen) window.stopListen();
     document.body.append(box); appRate = voiceCfg.rate; setRate(dlgRate()); draw(); loadPub(); autoCast();
   }, 'sec ico');
   document.querySelector('.top-actions').prepend(open);
