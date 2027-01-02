@@ -40,7 +40,7 @@ Every PDF gets the next running number (01, 02, 03 ...), whatever its file name 
 
 **Next one to add:** 34 — sentences 331–340
 
-Content (`LIBRARY`, `WORDS`, dictionaries) is in `data.js`; the code and versions are in `app.js`.
+Content (`LIBRARY`, `WORDS`, dictionaries) is in `data.js`; the code and versions are in `app.js`. Listen mode is in `listen.js`.
 
 ## Checklist for adding the next PDF
 

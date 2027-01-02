@@ -1,13 +1,13 @@
 /* Sentence Quiz. Copyright (c) 2026 Black Stone. All rights reserved. */
 /* Sentence Quiz — service worker
    - App files: cache first (opens instantly), refreshed in the background. */
-const VERSION = 'sq-app-1.4.0';
+const VERSION = 'sq-app-1.5.0';
 /* Voice files live in their own cache. Its name must not start with "sq-", so updates never delete it. */
 const VOICE = 'quiz-voice', VOICE_FILE = /\/voice-(words|dialog|tap)(-\d+)?\.json$/;
 const SHELL = ['./', 'index.html', 'style.css', 'data.js', 'app.js', 'dialogs.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))).then(() => Promise.all(['icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/blackstone-logo.png', 'my-sentences.js'].map(u => c.add(u).catch(() => { }))))).then(() => saveOldVoice()).then(() => caches.open(VOICE)).then(v => Promise.all(['voice-words.json', 'voice-tap.json'].map(u => v.match(u).then(hit => hit || v.add(u)).catch(() => { })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))).then(() => Promise.all(['icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/blackstone-logo.png', 'my-sentences.js', 'listen.js'].map(u => c.add(u).catch(() => { }))))).then(() => saveOldVoice()).then(() => caches.open(VOICE)).then(v => Promise.all(['voice-words.json', 'voice-tap.json'].map(u => v.match(u).then(hit => hit || v.add(u)).catch(() => { })))).then(() => self.skipWaiting()));
 });
 
 /* Older versions kept the voice files with the app: copy them over before the old cache is deleted. */
