@@ -8,7 +8,16 @@
 
   const $ = id => document.getElementById(id);
   const status = t => { if ($('lstat')) $('lstat').textContent = t; };
-  const label = () => { if ($('lpause')) $('lpause').textContent = au && au.paused && queue.length ? '▶ Resume' : '⏸ Pause'; };
+  const ICON = { play: 'M8 5v14l11-7z', pause: 'M7 5h4v14H7zM13 5h4v14h-4z', prev: 'M6 5h3v14H6zM20 5v14L10 12z', next: 'M15 5h3v14h-3zM4 5l10 7-10 7z', stop: 'M7 7h10v10H7z' };
+  const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+  const bars = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+  const label = () => {   // one round button plays and pauses; the bars move only while sound is on
+    const b = $('lplay'), on = !!(au && !au.paused && queue.length);
+    if (!b) return;
+    b.innerHTML = svg(on ? 'pause' : 'play');
+    b.setAttribute('aria-label', on ? 'Pause' : 'Play');
+    $('ldeck').classList.toggle('on', on);
+  };
 
   function wav(parts) {
     const n = parts.reduce((s, p) => s + p.length, 0), v = new DataView(new ArrayBuffer(44 + n * 2));
@@ -86,7 +95,6 @@
     if (!sel.size) { status('Choose at least one PDF.'); return; }
     stop(); stopAudio();
     queue = [...sel].sort((a, b) => a - b);
-    repeat = $('lrep').value;
     if (!au) {
       au = new Audio();
       au.onended = () => {
@@ -106,7 +114,7 @@
     token++; queue = []; ready.clear();
     if (au) au.pause();
     try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) { }
-    label(); status('');
+    label(); status(sel.size ? sel.size + ' PDF(s) selected' : 'Choose PDFs below.');
   }
   function toggle() { if (!au || !queue.length) return; if (au.paused) au.play().catch(() => { }); else au.pause(); }
   function skip(step) {
@@ -121,14 +129,18 @@
 
   window.showListen = function () {
     stop(); stopAudio(); scrollTopApp();
-    app.innerHTML = `<div class="card"><h2>🎧 Listen mode</h2><p class="muted">Word, sentence, then a pause to repeat it. Set it up before you drive.</p><div class="actions"><button class="main" type="button" id="lplay">▶ Play</button><button class="sec" type="button" id="lpause">⏸ Pause</button><button class="sec" type="button" id="lprev">⏮ Previous</button><button class="sec" type="button" id="lnext">⏭ Next</button><button class="sec" type="button" id="lstop">⏹ Stop</button></div><p id="lstat" role="status"></p><label for="lrep">Repeat</label><select class="field" id="lrep"><option value="once">Play one time</option><option value="twice">Repeat one more time</option><option value="always">Repeat until I stop</option></select><div class="review-toolbar"><button class="sec ico" type="button" id="lall">Select all</button><button class="sec ico" type="button" id="lnone">Clear</button></div>${LIBRARY.map((e, i) => `<label class="chk"><input type="checkbox" data-l="${i}"${sel.has(i) ? ' checked' : ''}><span>${esc(e.name)}</span></label>`).join('')}<div class="actions"><button class="sec" type="button" id="lback">Back</button></div></div>`;
+    const btn = (id, cls, icon, name) => `<button class="${cls}" type="button" id="${id}" aria-label="${name}">${svg(icon)}</button>`;
+    const rep = [['once', 'Once'], ['twice', 'Twice'], ['always', 'Non-stop']].map(([v, t]) => `<button class="seg-b" type="button" data-rep="${v}" aria-pressed="${repeat === v}">${t}</button>`).join('');
+    app.innerHTML = `<div class="card deck" id="ldeck"><h2>Listen mode</h2>${bars}<p id="lstat" role="status">Choose PDFs below, then press play before you drive.</p><div class="transport">${btn('lprev', 'sec round', 'prev', 'Previous PDF')}${btn('lplay', 'round big', 'play', 'Play')}${btn('lnext', 'sec round', 'next', 'Next PDF')}${btn('lstop', 'sec round', 'stop', 'Stop')}</div><div class="seg" role="group" aria-label="Repeat">${rep}</div></div><div class="card"><div class="review-toolbar"><button class="sec ico" type="button" id="lall">Select all</button><button class="sec ico" type="button" id="lnone">Clear</button></div>${LIBRARY.map((e, i) => `<label class="pick"><input type="checkbox" data-l="${i}"${sel.has(i) ? ' checked' : ''}><span class="tick">✓</span><span>${esc(e.name)}</span></label>`).join('')}<div class="actions"><button class="sec" type="button" id="lback">Back</button></div></div>`;
     const boxes = () => app.querySelectorAll('[data-l]');
-    boxes().forEach(c => c.onchange = () => { if (c.checked) sel.add(+c.dataset.l); else sel.delete(+c.dataset.l); });
-    $('lrep').value = repeat;
-    $('lrep').onchange = () => { repeat = $('lrep').value; };
-    $('lall').onclick = () => boxes().forEach(c => { c.checked = true; sel.add(+c.dataset.l); });
-    $('lnone').onclick = () => { boxes().forEach(c => { c.checked = false; }); sel.clear(); };
-    $('lplay').onclick = start; $('lpause').onclick = toggle; $('lstop').onclick = stop;
+    boxes().forEach(c => c.onchange = () => { if (c.checked) sel.add(+c.dataset.l); else sel.delete(+c.dataset.l); stop(); });
+    app.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => {
+      repeat = b.dataset.rep;
+      app.querySelectorAll('[data-rep]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    });
+    $('lall').onclick = () => { boxes().forEach(c => { c.checked = true; sel.add(+c.dataset.l); }); stop(); };
+    $('lnone').onclick = () => { boxes().forEach(c => { c.checked = false; }); sel.clear(); stop(); };
+    $('lplay').onclick = () => queue.length ? toggle() : start(); $('lstop').onclick = stop;
     $('lprev').onclick = () => skip(-1); $('lnext').onclick = () => skip(1);
     $('lback').onclick = () => { stop(); home(); };
   };
