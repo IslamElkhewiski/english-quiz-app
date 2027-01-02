@@ -1530,3 +1530,7 @@ button.seg-b[aria-pressed="false"] { background: var(--glass); color: var(--acce
 .pick:has(input:checked) { background: var(--accent-soft); border-color: var(--accent) }
 .pick input:checked + .tick { background: linear-gradient(135deg, var(--b1), var(--b2)); border-color: transparent; color: #fff }
 .pick input:focus-visible + .tick { outline: 3px solid var(--accent); outline-offset: 2px }
+.picklist { max-height: 48vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-right: 10px; margin: 10px 0; scrollbar-width: thin; scrollbar-color: var(--accent) var(--accent-soft) }
+.picklist::-webkit-scrollbar { width: 8px }
+.picklist::-webkit-scrollbar-track { background: var(--accent-soft); border-radius: 8px }
+.picklist::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 8px }

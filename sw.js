@@ -1,7 +1,7 @@
 /* Sentence Quiz. Copyright (c) 2026 Black Stone. All rights reserved. */
 /* Sentence Quiz — service worker
    - App files: cache first (opens instantly), refreshed in the background. */
-const VERSION = 'sq-app-1.6.0';
+const VERSION = 'sq-app-1.6.1';
 /* Voice files live in their own cache. Its name must not start with "sq-", so updates never delete it. */
 const VOICE = 'quiz-voice', VOICE_FILE = /\/voice-(words|dialog|tap)(-\d+)?\.json$/;
 const SHELL = ['./', 'index.html', 'style.css', 'data.js', 'app.js', 'dialogs.js', 'manifest.json', 'icon.svg'];
